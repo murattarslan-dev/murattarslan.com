@@ -7,6 +7,13 @@
   <description>Murat Arslan — Software Developer. Android, Kotlin ve Flutter ile mobil geliştirme; uygulama güvenliği, CI/CD ve öğrendiklerim üzerine notlar.</description>
   <language>tr</language>
   <item>
+    <title>En büyük model, en iyi sonuç değil</title>
+    <link>https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/</link>
+    <guid>https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/</guid>
+    <pubDate>Sun, 23 Aug 2026 09:00:00 +0300</pubDate>
+    <description>Agent&#x27;lara tüm işi tek prompt&#x27;la devretmiyorum: işi mikro parçalara bölmek, küçük bir modelle daha okunabilir kod ve çok daha az token harcamak demek.</description>
+  </item>
+  <item>
     <title>Mobil CI/CD: kurduğum mimari ve verdiğim kararlar</title>
     <link>https://www.murattarslan.com/blog/mobil-cicd-mimari/</link>
     <guid>https://www.murattarslan.com/blog/mobil-cicd-mimari/</guid>
