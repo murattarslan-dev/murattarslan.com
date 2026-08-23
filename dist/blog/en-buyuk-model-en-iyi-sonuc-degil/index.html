@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>En büyük model, en iyi sonuç değil · Murat Arslan</title>
-  <meta name="description" content="Agent'lara tüm işi tek prompt'la devretmiyorum: işi mikro parçalara bölmek, küçük bir modelle daha okunabilir kod ve çok daha az token harcamak demek.">
+  <meta name="description" content="Tek kompleks modele her şeyi yüklemek mi, işi mikro parçalara bölüp küçük modelle koşturmak mı? Maliyet, hız, yönetim ve okunabilirlik ekseninde kendi pratiğim.">
   <meta name="author" content="Murat Arslan">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101013">
@@ -18,21 +18,21 @@
   <meta property="og:site_name" content="Murat Arslan">
   <meta property="og:type" content="article">
   <meta property="og:title" content="En büyük model, en iyi sonuç değil">
-  <meta property="og:description" content="Agent'lara tüm işi tek prompt'la devretmiyorum: işi mikro parçalara bölmek, küçük bir modelle daha okunabilir kod ve çok daha az token harcamak demek.">
+  <meta property="og:description" content="Tek kompleks modele her şeyi yüklemek mi, işi mikro parçalara bölüp küçük modelle koşturmak mı? Maliyet, hız, yönetim ve okunabilirlik ekseninde kendi pratiğim.">
   <meta property="og:url" content="https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/">
   
   
-  <meta property="og:image" content="https://www.murattarslan.com/assets/og.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://www.murattarslan.com/assets/covers/en-buyuk-model-en-iyi-sonuc-degil.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="En büyük model, en iyi sonuç değil">
+  <meta property="og:image:height" content="655">
+  <meta property="og:image:alt" content="Tek kompleks LLM ile işi bölüşmüş basit agent'ların karşılaştırması: maliyet, yanıt süresi, yönetim zorluğu ve ölçeklenebilirlik eksenleri">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="En büyük model, en iyi sonuç değil">
-  <meta name="twitter:description" content="Agent'lara tüm işi tek prompt'la devretmiyorum: işi mikro parçalara bölmek, küçük bir modelle daha okunabilir kod ve çok daha az token harcamak demek.">
-  <meta name="twitter:image" content="https://www.murattarslan.com/assets/og.png">
-  <meta name="twitter:image:alt" content="En büyük model, en iyi sonuç değil">
+  <meta name="twitter:description" content="Tek kompleks modele her şeyi yüklemek mi, işi mikro parçalara bölüp küçük modelle koşturmak mı? Maliyet, hız, yönetim ve okunabilirlik ekseninde kendi pratiğim.">
+  <meta name="twitter:image" content="https://www.murattarslan.com/assets/covers/en-buyuk-model-en-iyi-sonuc-degil.jpg">
+  <meta name="twitter:image:alt" content="Tek kompleks LLM ile işi bölüşmüş basit agent'ların karşılaştırması: maliyet, yanıt süresi, yönetim zorluğu ve ölçeklenebilirlik eksenleri">
   
   
   <meta property="article:published_time" content="2026-08-23">
@@ -43,7 +43,7 @@
   <meta property="article:tag" content="mimari">
   
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","headline":"En b\u00fcy\u00fck model, en iyi sonu\u00e7 de\u011fil","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"tr-TR","image":"https://www.murattarslan.com/assets/og.png","author":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com","sameAs":["https://github.com/murattarslan-dev","https://www.linkedin.com/in/murattarslan"]},"publisher":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com"},"description":"Agent\u0027lara t\u00fcm i\u015fi tek prompt\u0027la devretmiyorum: i\u015fi mikro par\u00e7alara b\u00f6lmek, k\u00fc\u00e7\u00fck bir modelle daha okunabilir kod ve \u00e7ok daha az token harcamak demek.","keywords":"llm, agent, mimari","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/"}}
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"En b\u00fcy\u00fck model, en iyi sonu\u00e7 de\u011fil","datePublished":"2026-08-23","dateModified":"2026-08-23","inLanguage":"tr-TR","image":"https://www.murattarslan.com/assets/covers/en-buyuk-model-en-iyi-sonuc-degil.jpg","author":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com","sameAs":["https://github.com/murattarslan-dev","https://www.linkedin.com/in/murattarslan"]},"publisher":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com"},"description":"Tek kompleks modele her \u015feyi y\u00fcklemek mi, i\u015fi mikro par\u00e7alara b\u00f6l\u00fcp k\u00fc\u00e7\u00fck modelle ko\u015fturmak m\u0131? Maliyet, h\u0131z, y\u00f6netim ve okunabilirlik ekseninde kendi prati\u011fim.","keywords":"llm, agent, mimari","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://www.murattarslan.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.murattarslan.com/blog/"},{"@type":"ListItem","position":3,"name":"En b\u00fcy\u00fck model, en iyi sonu\u00e7 de\u011fil","item":"https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/"}]}
@@ -86,14 +86,19 @@
   
 <article class="post">
   
-  <header class="post-head">
-    <div class="card-meta"><time datetime="2026-08-23">23 Ağustos 2026</time> · 3 dk okuma</div>
+  <figure class="post-cover">
+    <img src="/assets/covers/en-buyuk-model-en-iyi-sonuc-degil.jpg" alt="Tek kompleks LLM ile işi bölüşmüş basit agent'ların karşılaştırması: maliyet, yanıt süresi, yönetim zorluğu ve ölçeklenebilirlik eksenleri" width="1200" height="655" fetchpriority="high" decoding="async">
+  </figure>
+  
+  <header class="post-head has-cover">
+    <div class="card-meta"><time datetime="2026-08-23">23 Ağustos 2026</time> · 4 dk okuma</div>
     <h1>En büyük model, en iyi sonuç değil</h1>
     <div class="tags"><span class="tag">#llm</span><span class="tag">#agent</span><span class="tag">#mimari</span></div>
   </header>
   <div class="prose">
     <p>Bugünlerde kod yazma, araştırma, rapor çıkarma ve seçenek sunma işlerini agent&rsquo;lar yapıyor. Ben bu sırada mimariyi kurguluyorum ve agent çalışırken yanlış yaptığında müdahale edebilmek için takip ediyorum.</p>
 <p>Bu yazı, o takibin neden gerekli olduğu ve neden en büyük modele tek prompt&rsquo;la her şeyi vermediğim üzerine.</p>
+<p>Kabaca iki yaklaşım var: tek bir kompleks modele işin tamamını yüklemek, ya da işi küçük ve sınırı belli parçalara bölüp her parçayı ayrı ayrı koşturmak. İkisini de denedim; ikincisinde kaldım.</p>
 <p>Baştan söyleyeyim: büyük modeller gerçekten çok iyi. Kapsamlı bir tek prompt ile bir MVP bile çıkarabilirler. Teknik bilgisini konuşturmak istemeyen ya da teknik bilgisine güvenmeyen biri, token&rsquo;ı gözden çıkarıp kapsamlı ürünler çıkarmaya pekâlâ devam edebilir. İtirazım modelin kapasitesine değil.</p>
 <h2 id="agent-neyi-optimize-ediyor">Agent neyi optimize ediyor?</h2>
 <p>Agent çalışan bir sistem kurmak istiyor. Onun gözünde başka hiçbir şeyin önemi yok.</p>
@@ -106,6 +111,38 @@
 <p>Bu yüzden işleri mikro parçalara bölüyorum. Her parça tek başına anlaşılır, tek başına bitirilebilir ve bittiği tartışmasız belli oluyor. Bu şekilde en küçük modelle bile harika işler çıkıyor.</p>
 <p>Aradaki fark sadece kalitede de değil. En büyük modeli kullandığım dönemde token limitim iki saatte biterdi. Şu an daha küçük bir modele aynı işi aynı sürede yaptırıyorum ve limitim bitmeye yaklaşmıyor bile.</p>
 <p>Ortaya çıkan şey de aynı ürün değil: biri çalışıyor, diğeri çalışıyor <em>ve</em> okunabiliyor.</p>
+<p>Kendi pratiğimde iki yaklaşımın farkı şuraya oturuyor:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tek kompleks model</th>
+<th>İşi bölüp küçük model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token</td>
+<td>İki saatte limit doluyordu</td>
+<td>Limite yaklaşmıyorum</td>
+</tr>
+<tr>
+<td>Görev tamamlama</td>
+<td>Yarısına bakmadan &ldquo;bitti&rdquo; diyor</td>
+<td>Her parçanın bittiği tartışmasız</td>
+</tr>
+<tr>
+<td>Bağlam</td>
+<td>Codebase&rsquo;i her seferinde yeniden keşfediyor</td>
+<td>Parçanın sınırı baştan belli</td>
+</tr>
+<tr>
+<td>Çıktı</td>
+<td>Çalışıyor</td>
+<td>Çalışıyor ve okunabiliyor</td>
+</tr>
+</tbody>
+</table>
 <p>Bunu yapan tek kişi olmadığımı da düşünüyorum.</p>
 <h2 id="madem-bolmek-iyi-en-iyi-bolucuye-boldursene">&ldquo;Madem bölmek iyi, en iyi bölücüye böldürsene&rdquo;</h2>
 <p>Haklı bir soru. Kapsamlı bir tek prompt verip büyük modele bu işi parçalatabilir, hatta her parçayı eş zamanlı geliştirtebilirim. Teknik olarak mümkün ve muhtemelen daha hızlı biter.</p>
@@ -116,6 +153,9 @@
 <p>Agent bazen basit bir sorunun cevabını bulabilmek için tüm codebase&rsquo;i gezmek istiyor. O sırada durdurup aradığı cevabı veriyorum, böylece fazladan token harcamasına engel oluyorum.</p>
 <p>Burada olan şey token tasarrufundan fazlası. Agent projeyi her seferinde sıfırdan keşfediyor; bende ise projenin haritası zaten var. İşi mikro parçalara bölebilmemi sağlayan şey de bu harita — hangi parçanın nerede biteceğini bilmek, mimariyi bilmek demek.</p>
 <p>Rolüm tam olarak bu farkın üzerine kuruluyor.</p>
+<h2 id="buyuk-model-hic-mi-gerekmiyor">Büyük model hiç mi gerekmiyor?</h2>
+<p>Gerekiyor. Sınırı belirsiz, keşif gerektiren işlerde — &ldquo;bu davranışın sebebi nerede&rdquo;, &ldquo;bu tasarımın alternatifleri neler&rdquo; gibi — geniş bakış işe yarıyor. Orada zaten bölünecek net bir görev yok; olsaydı bölerdim.</p>
+<p>Ayırt etmek için kendime tek bir soru soruyorum: bu işin bittiğini nasıl anlayacağım? Cevabı net veremiyorsam iş henüz bölünmeye hazır değil, önce büyük modelle konuşup netleştiriyorum. Cevap netse, bölünmüş hâli her seferinde hem daha ucuza hem daha temiz çıkıyor.</p>
 <h2 id="peki-neden-bu-kadar-ugrasyorum">Peki neden bu kadar uğraşıyorum?</h2>
 <p>Günümüzde herkes agent kullanıyor, kullanmayanı dövüyorlar zaten. Agent kullandıktan sonra da kod okunabilir olmasa ne olur ki, nasılsa kimse okumayacak(!)</p>
 <p>İşte tam bu noktada tüm işi agent&rsquo;lara devretmeye karşı çıkıyorum.</p>
