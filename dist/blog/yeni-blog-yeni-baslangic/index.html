@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yeni blog, yeni başlangıç · Murat Arslan</title>
-  <meta name="description" content="murattarslan.com'u sıfırdan yeniledim — markdown tabanlı statik bir site, Cloudflare Workers üzerinde. İşte nasıl ve neden.">
+  <meta name="description" content="murattarslan.com'u sıfırdan yeniledim: markdown tabanlı statik bir site, Cloudflare Workers üzerinde. İşte nasıl ve neden.">
   <meta name="author" content="Murat Arslan">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101013">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Murat Arslan">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Yeni blog, yeni başlangıç">
-  <meta property="og:description" content="murattarslan.com'u sıfırdan yeniledim — markdown tabanlı statik bir site, Cloudflare Workers üzerinde. İşte nasıl ve neden.">
+  <meta property="og:description" content="murattarslan.com'u sıfırdan yeniledim: markdown tabanlı statik bir site, Cloudflare Workers üzerinde. İşte nasıl ve neden.">
   <meta property="og:url" content="https://www.murattarslan.com/blog/yeni-blog-yeni-baslangic/">
   
   
@@ -30,7 +30,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yeni blog, yeni başlangıç">
-  <meta name="twitter:description" content="murattarslan.com'u sıfırdan yeniledim — markdown tabanlı statik bir site, Cloudflare Workers üzerinde. İşte nasıl ve neden.">
+  <meta name="twitter:description" content="murattarslan.com'u sıfırdan yeniledim: markdown tabanlı statik bir site, Cloudflare Workers üzerinde. İşte nasıl ve neden.">
   <meta name="twitter:image" content="https://www.murattarslan.com/assets/og.png">
   <meta name="twitter:image:alt" content="Yeni blog, yeni başlangıç">
   
@@ -43,7 +43,7 @@
   <meta property="article:tag" content="python">
   
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","headline":"Yeni blog, yeni ba\u015flang\u0131\u00e7","datePublished":"2026-08-08","dateModified":"2026-08-08","inLanguage":"tr-TR","image":"https://www.murattarslan.com/assets/og.png","author":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com","sameAs":["https://github.com/murattarslan-dev","https://www.linkedin.com/in/murattarslan"]},"publisher":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com"},"description":"murattarslan.com\u0027u s\u0131f\u0131rdan yeniledim \u2014 markdown tabanl\u0131 statik bir site, Cloudflare Workers \u00fczerinde. \u0130\u015fte nas\u0131l ve neden.","keywords":"blog, cloudflare, python","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.murattarslan.com/blog/yeni-blog-yeni-baslangic/"}}
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"Yeni blog, yeni ba\u015flang\u0131\u00e7","datePublished":"2026-08-08","dateModified":"2026-08-08","inLanguage":"tr-TR","image":"https://www.murattarslan.com/assets/og.png","author":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com","sameAs":["https://github.com/murattarslan-dev","https://www.linkedin.com/in/murattarslan"]},"publisher":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com"},"description":"murattarslan.com\u0027u s\u0131f\u0131rdan yeniledim: markdown tabanl\u0131 statik bir site, Cloudflare Workers \u00fczerinde. \u0130\u015fte nas\u0131l ve neden.","keywords":"blog, cloudflare, python","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.murattarslan.com/blog/yeni-blog-yeni-baslangic/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://www.murattarslan.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.murattarslan.com/blog/"},{"@type":"ListItem","position":3,"name":"Yeni blog, yeni ba\u015flang\u0131\u00e7","item":"https://www.murattarslan.com/blog/yeni-blog-yeni-baslangic/"}]}
@@ -96,9 +96,9 @@
 <h2 id="neden-statik-site">Neden statik site?</h2>
 <p>Blog dediğin şey aslında çok basit: yazılar, bir liste sayfası ve biraz stil. Bunun için koca bir framework taşımaya gerek yok. Statik sitenin avantajları:</p>
 <ul>
-<li><strong>Hız</strong> — sunucuda hiçbir şey çalışmıyor, her sayfa hazır HTML.</li>
-<li><strong>SEO</strong> — içerik doğrudan HTML&rsquo;de, arama motorları için hazır.</li>
-<li><strong>Bakım</strong> — veritabanı yok, güvenlik yaması yok, kırılacak şey yok.</li>
+<li><strong>Hız:</strong> sunucuda hiçbir şey çalışmıyor, her sayfa hazır HTML.</li>
+<li><strong>SEO:</strong> içerik doğrudan HTML&rsquo;de, arama motorları için hazır.</li>
+<li><strong>Bakım:</strong> veritabanı yok, güvenlik yaması yok, kırılacak şey yok.</li>
 </ul>
 <h2 id="nasl-calsyor">Nasıl çalışıyor?</h2>
 <p>Yazılar <code>content/posts/</code> klasöründe birer markdown dosyası. Küçük bir Python betiği bunları okuyup Jinja2 şablonlarıyla HTML&rsquo;e çeviriyor:</p>
@@ -107,7 +107,7 @@
     <span class="n">html</span> <span class="o">=</span> <span class="n">markdown</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;fenced_code&quot;</span><span class="p">])</span>
 </code></pre></div>
 
-<p>Çıktı <code>dist/</code> klasörüne gidiyor ve <strong>Cloudflare Workers</strong> static assets olarak yayınlanıyor. Dünyanın her yerinde, uçta (edge) sunuluyor — Türkiye&rsquo;den de, Japonya&rsquo;dan da milisaniyeler içinde açılıyor.</p>
+<p>Çıktı <code>dist/</code> klasörüne gidiyor ve <strong>Cloudflare Workers</strong> static assets olarak yayınlanıyor. Dünyanın her yerinde, uçta (edge) sunuluyor; Türkiye&rsquo;den de, Japonya&rsquo;dan da milisaniyeler içinde açılıyor.</p>
 <h2 id="yeni-yaz-eklemek">Yeni yazı eklemek</h2>
 <p>Tek yapmam gereken yeni bir <code>.md</code> dosyası oluşturup deploy etmek:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>build.py<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npx<span class="w"> </span>wrangler<span class="w"> </span>deploy

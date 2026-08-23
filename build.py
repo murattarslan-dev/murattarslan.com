@@ -168,7 +168,7 @@ def main():
            page={"url": "/", "title": None, "description": site["description"]})
     render("blog.html", "blog/index.html", posts=posts, all_tags=all_tags,
            page={"url": "/blog/", "title": "Blog",
-                 "description": "Mobil geliştirme, uygulama güvenliği ve CI/CD üzerine yazdıklarım — "
+                 "description": "Mobil geliştirme, uygulama güvenliği ve CI/CD üzerine yazdıklarım; "
                                 "Android, Kotlin, Flutter ve GitLab deneyimlerimden çıkan notlar."})
     for p in posts:
         render("post.html", f"blog/{p['slug']}/index.html", post=p,

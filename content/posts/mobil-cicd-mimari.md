@@ -20,7 +20,7 @@ Sır yönetimi konusunda okuduğum her şey bana aynı noktayı gösterdi: önce
 
 Benim cevabım şöyle oldu:
 
-- **Repoya güvenmiyoruz.** Repo herkese açıktır — en azından ekipteki herkese. Ve repo geçmişi kalıcıdır.
+- **Repoya güvenmiyoruz.** Repo herkese açıktır, en azından ekipteki herkese. Ve repo geçmişi kalıcıdır.
 - **Geliştiricinin lokaline güvenmiyoruz.** Lokal makine kaybolur, formatlanır, işten ayrılan kişiyle birlikte gider.
 - **GitLab'ın erişim kontrolüne güveniyoruz.** Zaten koda erişimi orada yönetiyoruz; sırları da aynı yerde yönetmek fazladan bir güven varsayımı eklemiyor.
 
@@ -34,13 +34,13 @@ Aşağıdaki kararların hepsi bu üç maddeden çıktı.
 
 Bunun yerine hem dev hem prod sürümler dağıtılırken imzalama CI variables üzerinden yapılıyor. JKS dosyası hiçbir zaman geliştiricinin lokaline inmiyor; dolayısıyla orada kalması da mümkün değil. API key'lerin bulunduğu env dosyası ve dev konfigürasyonları da aynı şekilde CI variables içinden alınıyor.
 
-Buradaki asıl kazanç güvenlik değil bence — süreklilik. Sır tek bir kişinin diskinde değil, projenin kendisinde duruyor.
+Buradaki asıl kazanç güvenlik değil bence, süreklilik. Sır tek bir kişinin diskinde değil, projenin kendisinde duruyor.
 
 ## Karar 2: Dosyaları base64'leyip variable'a gömmek yerine Package Registry
 
 Sır yönetiminde en yaygın çözüm dosyayı base64'leyip bir CI variable'ın içine koymak. İşe yarıyor, ama tek yönlü bir çözüm: pipeline o dosyaya ulaşabiliyor, geliştirici ulaşamıyor.
 
-Oysa geliştiricinin de zaman zaman o dosyalara ihtiyacı oluyor. Bu yüzden dosyaları GitLab Package Registry içinde tuttum. Böylece ihtiyacı olan geliştirici, ihtiyacı olan dosyayı rahatlıkla alabiliyor — ve bunu bir başkasına "şu dosyayı bana atar mısın" diye yazmadan, kayıt altında olan bir yerden yapıyor.
+Oysa geliştiricinin de zaman zaman o dosyalara ihtiyacı oluyor. Bu yüzden dosyaları GitLab Package Registry içinde tuttum. Böylece ihtiyacı olan geliştirici, ihtiyacı olan dosyayı rahatlıkla alabiliyor; üstelik bunu bir başkasına "şu dosyayı bana atar mısın" diye yazmadan, kayıt altında olan bir yerden yapıyor.
 
 Kabaca ayrım şu hâle geldi: **küçük ve metinsel olan sırlar CI variables'ta, dosya olanlar Package Registry'de.** Keystore'u registry'ye koyup pipeline içinde nasıl çektiğimi, Android imzalamayı anlattığım ayrı bir yazıda adım adım göstereceğim.
 
@@ -52,7 +52,7 @@ Her branch için geçerli olmak üzere, commit sonrası unit testler otomatik ç
 
 Bu kısım şimdilik manuel. Çünkü commit atmak, geliştirmenin bittiği anlamına gelmiyor. Gün içinde defalarca commit atıyorum ve bunların çoğu "bu iş bitti" demek değil, "bu ara kaydı kaybetmeyeyim" demek. Merge'i otomatikleştirmek, bu ikisini birbirine karıştırmak olurdu.
 
-Bir tag yardımıyla bu kısmı da otomatikleştirmek mümkün. İleride yapabilirim. Şu an bilinçli olarak yapmıyorum — bu, çözemediğim bir eksik değil, ertelediğim bir karar.
+Bir tag yardımıyla bu kısmı da otomatikleştirmek mümkün. İleride yapabilirim. Şu an bilinçli olarak yapmıyorum; bu, çözemediğim bir eksik değil, ertelediğim bir karar.
 
 Yazıyı yazarken fark ettim ki tag'li otomatikleştirmeyi hiç denememişim bile. Bu seri bittiğinde bir bakacağım.
 
@@ -83,7 +83,7 @@ Seçenek ikiye iniyordu: bulutta bir macOS runner kiralamak ya da mevcut bir Mac
 
 Runner'ı doğrudan makinenin üzerinde çalıştırmak istemedim. Bunun yerine **Tart** ile oluşturduğum, RAM ve CPU sınırları tanımlı bir sanal makinenin içinde koşuyor. İki kazancı var: pipeline gün içinde kullandığım makinenin kaynaklarını sömürmüyor ve build ortamı lokalimden yalıtılmış oluyor. Yani build, benim makinemde çalışıyor ama benim kurulumumla çalışmıyor.
 
-Sonuçta commit attığımda GitLab yine gelip benim cihazımda build alıyor ve uygulamayı dağıtıyor. Akışın geri kalanı — testler, kurallar, sırlar — hiç değişmiyor; değişen tek şey o adımın nerede koştuğu.
+Sonuçta commit attığımda GitLab yine gelip benim cihazımda build alıyor ve uygulamayı dağıtıyor. Akışın geri kalanı (testler, kurallar, sırlar) hiç değişmiyor; değişen tek şey o adımın nerede koştuğu.
 
 Bu yapının bugünkü hâlinde açık bir zayıflık var: tek cihaz. Makinem kapalıysa iOS build'i de yok. Bu yüzden sıradaki adım aynı runner'ı birkaç Mac'te daha kurmak; hem yük dağılacak hem de cihazlardan biri kapalıyken pipeline çalışmaya devam edecek.
 
@@ -93,4 +93,4 @@ Bunu bir eksik olarak yazmam tesadüf değil. Yazının başında reddettiğim �
 
 Kurduğum yapının özeti tek cümleyle şu: **sırlar projenin kendisinde durur, kurallar pipeline'da yazar, sürümün kimliği build anında belirlenir.**
 
-Bu üçü oturduktan sonra sürüm vermek yarım saatlik bir iş olmaktan çıkıp bir butona basmaya dönüştü. Asıl kazanç kazanılan yarım saat de değil bence — sürüm vermenin artık dikkat gerektiren bir iş olmaması.
+Bu üçü oturduktan sonra sürüm vermek yarım saatlik bir iş olmaktan çıkıp bir butona basmaya dönüştü. Asıl kazanç kazanılan yarım saat de değil bence, sürüm vermenin artık dikkat gerektiren bir iş olmaması.

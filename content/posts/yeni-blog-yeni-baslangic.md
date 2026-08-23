@@ -2,7 +2,7 @@
 title: Yeni blog, yeni başlangıç
 slug: yeni-blog-yeni-baslangic
 date: 2026-08-08
-description: murattarslan.com'u sıfırdan yeniledim — markdown tabanlı statik bir site, Cloudflare Workers üzerinde. İşte nasıl ve neden.
+description: "murattarslan.com'u sıfırdan yeniledim: markdown tabanlı statik bir site, Cloudflare Workers üzerinde. İşte nasıl ve neden."
 tags: [blog, cloudflare, python]
 ---
 
@@ -12,9 +12,9 @@ Bir süredir aklımdaydı: kendime düzenli yazabileceğim, hızlı ve bakımı 
 
 Blog dediğin şey aslında çok basit: yazılar, bir liste sayfası ve biraz stil. Bunun için koca bir framework taşımaya gerek yok. Statik sitenin avantajları:
 
-- **Hız** — sunucuda hiçbir şey çalışmıyor, her sayfa hazır HTML.
-- **SEO** — içerik doğrudan HTML'de, arama motorları için hazır.
-- **Bakım** — veritabanı yok, güvenlik yaması yok, kırılacak şey yok.
+- **Hız:** sunucuda hiçbir şey çalışmıyor, her sayfa hazır HTML.
+- **SEO:** içerik doğrudan HTML'de, arama motorları için hazır.
+- **Bakım:** veritabanı yok, güvenlik yaması yok, kırılacak şey yok.
 
 ## Nasıl çalışıyor?
 
@@ -26,7 +26,7 @@ for f in (CONTENT / "posts").glob("*.md"):
     html = markdown.markdown(body, extensions=["fenced_code"])
 ```
 
-Çıktı `dist/` klasörüne gidiyor ve **Cloudflare Workers** static assets olarak yayınlanıyor. Dünyanın her yerinde, uçta (edge) sunuluyor — Türkiye'den de, Japonya'dan da milisaniyeler içinde açılıyor.
+Çıktı `dist/` klasörüne gidiyor ve **Cloudflare Workers** static assets olarak yayınlanıyor. Dünyanın her yerinde, uçta (edge) sunuluyor; Türkiye'den de, Japonya'dan da milisaniyeler içinde açılıyor.
 
 ## Yeni yazı eklemek
 

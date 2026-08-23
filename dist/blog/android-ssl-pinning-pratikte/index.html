@@ -99,7 +99,7 @@
     <p>Kurumsal projelerde kullanıcı verisi taşıyan uygulamalar geliştirirken güvenlik bir &ldquo;ek özellik&rdquo; olmaktan çıkıyor. SSL pinning de bu listenin başında geliyor: fikir olarak beş dakikada anlatılır, ama üretimde yanlış kurarsan uygulamayı <strong>uzaktan kapatma düğmesine</strong> dönüşebilir. Bu yazıda hem nasıl kurulacağını hem de asıl önemlisi, nerede tökezlendiğini yazıyorum.</p>
 <h2 id="pinning-tam-olarak-neyi-cozuyor">Pinning tam olarak neyi çözüyor?</h2>
 <p>HTTPS zaten sunucunun sertifikasını doğruluyor. Ama neye göre? Cihazdaki <strong>güvenilen kök sertifika listesine</strong> göre. Yani o listedeki herhangi bir otorite senin alan adın için bir sertifika üretebilirse, uygulaman bunu sorunsuz kabul eder.</p>
-<p>Pinning bu güveni daraltıyor: &ldquo;bu alan adı için sadece <em>şu</em> açık anahtarı kabul ediyorum&rdquo; diyorsun. Kurumsal proxy&rsquo;ler, cihaza elle kurulmuş sertifikalar, Burp/mitmproxy gibi araçlar — hepsi bu noktada duvara çarpıyor.</p>
+<p>Pinning bu güveni daraltıyor: &ldquo;bu alan adı için sadece <em>şu</em> açık anahtarı kabul ediyorum&rdquo; diyorsun. Kurumsal proxy&rsquo;ler, cihaza elle kurulmuş sertifikalar, Burp/mitmproxy gibi araçlar, hepsi bu noktada duvara çarpıyor.</p>
 <p>Ama bir nüansı baştan söylemek lazım: <strong>Android 7.0&rsquo;dan (API 24) itibaren</strong> uygulamalar kullanıcının elle kurduğu sertifika otoritelerine varsayılan olarak güvenmiyor. Yani &ldquo;telefona sertifika kurup trafiği dinlemek&rdquo; senaryosunun büyük kısmı, sen hiçbir şey yapmadan zaten kapalı. Pinning&rsquo;in sana kattığı şey daha çok şu: güvenilen otoritelerden birinin ele geçirilmesi ya da kötüye kullanılması durumunda da korunmak.</p>
 <h2 id="nasl-kurulur-uc-yaklasm">Nasıl kurulur: üç yaklaşım</h2>
 <h3 id="1-network-security-config-platform-seviyesi">1. Network Security Config (platform seviyesi)</h3>
@@ -121,7 +121,7 @@
 </code></pre></div>
 
 <p>Avantajı: tek yerde tanımlıyorsun, sistem trust manager&rsquo;ını kullanan bütün istemcileri kapsıyor. Kod yazmıyorsun.</p>
-<p>Buradaki <code>expiration</code> alanı bence en değerli detay: o tarih geçtiğinde pinning <strong>kontrol edilmez hale geliyor</strong>. Kulağa güvenlik açığı gibi geliyor, ama aslında bilinçli bir tasarım — pinlerin eskidiği ve senin güncelleme çıkaramadığın bir durumda uygulamanın tamamen çalışmaz hale gelmesini engelliyor. Bunu bir kaza değil, <strong>sigorta</strong> olarak düşün.</p>
+<p>Buradaki <code>expiration</code> alanı bence en değerli detay: o tarih geçtiğinde pinning <strong>kontrol edilmez hale geliyor</strong>. Kulağa güvenlik açığı gibi geliyor, ama aslında bilinçli bir tasarım: pinlerin eskidiği ve senin güncelleme çıkaramadığın bir durumda uygulamanın tamamen çalışmaz hale gelmesini engelliyor. Bunu bir kaza değil, <strong>sigorta</strong> olarak düşün.</p>
 <h3 id="2-okhttp-certificatepinner-kod-seviyesi">2. OkHttp CertificatePinner (kod seviyesi)</h3>
 <div class="highlight"><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pinner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CertificatePinner</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;api.example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sha256/k3XnEYQCK79AtL9GYnT/nyhsabas+HrbBg==&quot;</span><span class="p">)</span>
@@ -134,9 +134,9 @@
 </code></pre></div>
 
 <p>Avantajı: API seviyesinden bağımsız çalışıyor, pinleri uzaktan yönetilebilir hale getirmek (remote config) mümkün, hata durumunu kodda yakalayıp raporlayabiliyorsun.</p>
-<p>Dezavantajı ve gözden kaçan kısım: bu pinning <strong>sadece o OkHttp istemcisinden geçen trafiği</strong> kapsıyor. Uygulamandaki WebView, üçüncü parti bir SDK&rsquo;nın kendi ağ katmanı ya da başka bir kütüphane bundan habersiz. Pinlediğini düşündüğün uygulamanın yarısı pinsiz olabilir — bunu ayrıca doğrulaman gerekiyor.</p>
+<p>Dezavantajı ve gözden kaçan kısım: bu pinning <strong>sadece o OkHttp istemcisinden geçen trafiği</strong> kapsıyor. Uygulamandaki WebView, üçüncü parti bir SDK&rsquo;nın kendi ağ katmanı ya da başka bir kütüphane bundan habersiz. Pinlediğini düşündüğün uygulamanın yarısı pinsiz olabilir, bunu ayrıca doğrulaman gerekiyor.</p>
 <h3 id="3-sertifikann-kendisini-gommek-resraw">3. Sertifikanın kendisini gömmek (<code>res/raw</code>)</h3>
-<p>Yukarıdaki iki yol sertifikanın <strong>özetini</strong> gömüyor. Bir üçüncü yol daha var: sertifikanın <strong>kendisini</strong> uygulamaya koyup güven zincirini doğrudan oradan kurmak. Kurumsal projelerde sık karşılaşılan bir durumda — API&rsquo;yi kendi iç CA&rsquo;nızla imzalıyorsanız — pratikte tek makul yol bu, çünkü cihazdaki kök sertifika listesinde sizin CA&rsquo;nız zaten yok.</p>
+<p>Yukarıdaki iki yol sertifikanın <strong>özetini</strong> gömüyor. Bir üçüncü yol daha var: sertifikanın <strong>kendisini</strong> uygulamaya koyup güven zincirini doğrudan oradan kurmak. Kurumsal projelerde sık karşılaşılan bir durumda (API&rsquo;yi kendi iç CA&rsquo;nızla imzalıyorsanız) pratikte tek makul yol bu, çünkü cihazdaki kök sertifika listesinde sizin CA&rsquo;nız zaten yok.</p>
 <p>Sertifikayı <code>res/raw/api_ca.crt</code> olarak koyuyorsun (PEM ya da DER olabilir), sonra Network Security Config&rsquo;te güven çıpası olarak gösteriyorsun:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;domain-config&gt;</span>
 <span class="w">    </span><span class="nt">&lt;domain</span><span class="w"> </span><span class="na">includeSubdomains=</span><span class="s">&quot;true&quot;</span><span class="nt">&gt;</span>api.example.com<span class="nt">&lt;/domain&gt;</span>
@@ -168,7 +168,7 @@
 <span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
 </code></pre></div>
 
-<p>Buradaki tuzağı özellikle işaretlemek istiyorum: <code>addTrustedCertificate</code> tek başına kullanıldığında <strong>platform CA&rsquo;ları devrede olmuyor</strong>. Aynı istemciden analitik, harita, görsel CDN&rsquo;i gibi başka istekler de geçiyorsa hepsi bir anda bağlanamaz hale gelir. Ya <code>addPlatformTrustedCertificates()</code> ekleyeceksin ya da bu istemciyi sadece kendi API&rsquo;n için ayıracaksın — ikincisi daha temiz bir kurgu.</p>
+<p>Buradaki tuzağı özellikle işaretlemek istiyorum: <code>addTrustedCertificate</code> tek başına kullanıldığında <strong>platform CA&rsquo;ları devrede olmuyor</strong>. Aynı istemciden analitik, harita, görsel CDN&rsquo;i gibi başka istekler de geçiyorsa hepsi bir anda bağlanamaz hale gelir. Ya <code>addPlatformTrustedCertificates()</code> ekleyeceksin ya da bu istemciyi sadece kendi API&rsquo;n için ayıracaksın; ikincisi daha temiz bir kurgu.</p>
 <h3 id="pin-mi-sertifika-dosyas-m">Pin mi, sertifika dosyası mı?</h3>
 <table>
 <thead>
@@ -206,7 +206,7 @@
 </tr>
 </tbody>
 </table>
-<p>Kaba bir kural: <strong>halka açık bir CA&rsquo;dan sertifika alıyorsan pin</strong>, <strong>kendi PKI&rsquo;ını işletiyorsan gömülü sertifika</strong>. Bunlar birbirinin alternatifi değil, farklı problemleri çözüyorlar — ve gerektiğinde birlikte de kullanılabilirler.</p>
+<p>Kaba bir kural: <strong>halka açık bir CA&rsquo;dan sertifika alıyorsan pin</strong>, <strong>kendi PKI&rsquo;ını işletiyorsan gömülü sertifika</strong>. Bunlar birbirinin alternatifi değil, farklı problemleri çözüyorlar; gerektiğinde birlikte de kullanılabilirler.</p>
 <p>Katmanları birleştirmek de makul: platform seviyesi geniş güvenlik ağı, OkHttp seviyesi ise kontrol ve gözlemlenebilirlik için.</p>
 <h2 id="pin-degerini-nasl-bulursun">Pin değerini nasıl bulursun?</h2>
 <p>Pinlediğin şey sertifikanın kendisi değil, <strong>açık anahtarın (SPKI) SHA-256 özeti</strong>. Bu ayrım önemli: sertifika yenilendiğinde anahtar aynı kalıyorsa pin&rsquo;in bozulmuyor.</p>
@@ -231,7 +231,7 @@
 <tbody>
 <tr>
 <td>Yaprak (leaf) sertifika</td>
-<td>Kısa — 90 gün olabilir</td>
+<td>Kısa, 90 gün olabilir</td>
 <td>En sıkı</td>
 </tr>
 <tr>
@@ -244,12 +244,12 @@
 <p>Yaprak sertifikayı pinlemek en güvenli olan, ama sertifika her yenilendiğinde yeni sürüm çıkarmak zorunda kalırsın. Ara CA&rsquo;yı pinlemek yıllarca dayanır, ancak o CA&rsquo;dan sertifika alabilen herkes pinini geçer.</p>
 <p>Benim tercihim ortada duruyor: <strong>anahtarı pinle, en az iki pin gönder.</strong> Biri aktif, biri henüz kullanılmayan yedek anahtar (offline saklanan). Sertifika yenilenirken yedeğe geçiyorsun, uygulama hiç kırılmıyor, sonraki sürümde yeni bir yedek ekliyorsun.</p>
 <h2 id="uygulamay-krmama-meselesi">Uygulamayı kırmama meselesi</h2>
-<p>Bu yazının asıl konusu burası. Web&rsquo;de yanlış pin bir <code>Ctrl+R</code> uzağında; mobilde değil. Store&rsquo;a yeni sürüm gönderirsin, kullanıcı güncellemeyi ne zaman alır bilmezsin — hiç almayabilir. Yanlış pin, o kullanıcı için uygulamanın <strong>tamamen çalışmaması</strong> demek.</p>
+<p>Bu yazının asıl konusu burası. Web&rsquo;de yanlış pin bir <code>Ctrl+R</code> uzağında; mobilde değil. Store&rsquo;a yeni sürüm gönderirsin, kullanıcı güncellemeyi ne zaman alır bilmezsin; hiç almayabilir. Yanlış pin, o kullanıcı için uygulamanın <strong>tamamen çalışmaması</strong> demek.</p>
 <p>Sahada işe yarayan önlemler:</p>
 <ul>
-<li><strong>Her zaman en az iki pin</strong> — biri kullanımda olmayan yedek anahtar.</li>
-<li><strong><code>expiration</code> kullan</strong> — sigortayı devrede tut.</li>
-<li><strong>Kill switch</strong> — pinning&rsquo;i sunucudan kapatabileceğin bir uzaktan yapılandırma. Bu yapılandırmanın kendisinin pinli kanaldan gelmemesi gerekiyor, yoksa kilidi kilitli kapının arkasına koymuş olursun.</li>
+<li><strong>Her zaman en az iki pin:</strong> biri kullanımda olmayan yedek anahtar.</li>
+<li><strong><code>expiration</code> kullan:</strong> sigortayı devrede tut.</li>
+<li><strong>Kill switch:</strong> pinning&rsquo;i sunucudan kapatabileceğin bir uzaktan yapılandırma. Bu yapılandırmanın kendisinin pinli kanaldan gelmemesi gerekiyor, yoksa kilidi kilitli kapının arkasına koymuş olursun.</li>
 <li><strong>Ölç.</strong> Pinning hatasını sessizce yutma:</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="p">{</span>
@@ -263,15 +263,15 @@
 
 <p>Bu log olmadan, sertifika rotasyonunu yanlış yaptığını kullanıcı yorumlarından öğrenirsin. Bunu bir kez yaşamak, bu maddeyi kalıcı olarak hatırlamak için yeterli.</p>
 <ul>
-<li><strong>Sertifika rotasyonunu takvime yaz.</strong> Pinleri kim yeniliyor, hangi sürümde çıkıyor, backend ekibi sertifikayı değiştirmeden önce kimi haberdar ediyor? Gömülü sertifika kullanıyorsan aynı takvimde onun son kullanma tarihi de olmalı — o gün geldiğinde güncellenmemiş her kurulum kırılıyor. Bu teknik değil, süreç problemi — ve pinning&rsquo;in en sık kırıldığı yer tam olarak burası.</li>
+<li><strong>Sertifika rotasyonunu takvime yaz.</strong> Pinleri kim yeniliyor, hangi sürümde çıkıyor, backend ekibi sertifikayı değiştirmeden önce kimi haberdar ediyor? Gömülü sertifika kullanıyorsan aynı takvimde onun son kullanma tarihi de olmalı; o gün geldiğinde güncellenmemiş her kurulum kırılıyor. Bu teknik değil, süreç problemi; pinning&rsquo;in en sık kırıldığı yer de tam olarak burası.</li>
 </ul>
 <h2 id="peki-gercekten-aslamaz-m">Peki gerçekten aşılamaz mı?</h2>
 <p>Hayır. Root&rsquo;lu bir cihazda Frida ile <code>CertificatePinner</code>&lsquo;ı ya da trust manager&rsquo;ı çalışma zamanında değiştirmek bilinen bir iş. Pinning, kararlı bir tersine mühendisin karşısında bir duvar değil, bir <strong>maliyet artırıcı</strong>.</p>
-<p>Bu yüzden zihinsel modeli doğru kurmak gerekiyor: pinning, <strong>kullanıcını ağ üzerindeki saldırgana karşı</strong> korur. API&rsquo;ni, uygulamanı parçalamaya çalışan birine karşı korumaz. &ldquo;Trafik pinli, o yüzden bu endpoint güvende&rdquo; cümlesi kurulduğu anda bir yerde hata var — yetkilendirme, oran sınırlama ve sunucu tarafı doğrulama pinning&rsquo;e devredilebilecek şeyler değil.</p>
+<p>Bu yüzden zihinsel modeli doğru kurmak gerekiyor: pinning, <strong>kullanıcını ağ üzerindeki saldırgana karşı</strong> korur. API&rsquo;ni, uygulamanı parçalamaya çalışan birine karşı korumaz. &ldquo;Trafik pinli, o yüzden bu endpoint güvende&rdquo; cümlesi kurulduğu anda bir yerde hata var: yetkilendirme, oran sınırlama ve sunucu tarafı doğrulama pinning&rsquo;e devredilebilecek şeyler değil.</p>
 <h2 id="flutter-tarafnda-ksa-not">Flutter tarafında kısa not</h2>
 <p><code>dio</code> ya da <code>http</code> kullanıyorsan pinning&rsquo;i <code>HttpClient</code> üzerinden, sertifikanın özetini karşılaştırarak kurabiliyorsun. Ama Android tarafında zaten Network Security Config varsa, platform seviyesindeki tanımın Dart katmanındaki <code>HttpClient</code> için de geçerli olduğunu unutma.</p>
 <hr>
-<p>Özetle: pinning kurmak kolay, <strong>yaşatmak</strong> zor. Kurarken kendine tek bir soru sor — &ldquo;sertifika beklenmedik şekilde değişirse ne olacak?&rdquo; Bu sorunun cevabı &ldquo;kullanıcının uygulaması açılmaz&rdquo; ise, kurulumun daha bitmemiş demektir.</p>
+<p>Özetle: pinning kurmak kolay, <strong>yaşatmak</strong> zor. Kurarken kendine tek bir soru sor: &ldquo;sertifika beklenmedik şekilde değişirse ne olacak?&rdquo; Bu sorunun cevabı &ldquo;kullanıcının uygulaması açılmaz&rdquo; ise, kurulumun daha bitmemiş demektir.</p>
   </div>
   
   <div class="post-share">

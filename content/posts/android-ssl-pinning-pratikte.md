@@ -14,7 +14,7 @@ Kurumsal projelerde kullanıcı verisi taşıyan uygulamalar geliştirirken güv
 
 HTTPS zaten sunucunun sertifikasını doğruluyor. Ama neye göre? Cihazdaki **güvenilen kök sertifika listesine** göre. Yani o listedeki herhangi bir otorite senin alan adın için bir sertifika üretebilirse, uygulaman bunu sorunsuz kabul eder.
 
-Pinning bu güveni daraltıyor: "bu alan adı için sadece *şu* açık anahtarı kabul ediyorum" diyorsun. Kurumsal proxy'ler, cihaza elle kurulmuş sertifikalar, Burp/mitmproxy gibi araçlar — hepsi bu noktada duvara çarpıyor.
+Pinning bu güveni daraltıyor: "bu alan adı için sadece *şu* açık anahtarı kabul ediyorum" diyorsun. Kurumsal proxy'ler, cihaza elle kurulmuş sertifikalar, Burp/mitmproxy gibi araçlar, hepsi bu noktada duvara çarpıyor.
 
 Ama bir nüansı baştan söylemek lazım: **Android 7.0'dan (API 24) itibaren** uygulamalar kullanıcının elle kurduğu sertifika otoritelerine varsayılan olarak güvenmiyor. Yani "telefona sertifika kurup trafiği dinlemek" senaryosunun büyük kısmı, sen hiçbir şey yapmadan zaten kapalı. Pinning'in sana kattığı şey daha çok şu: güvenilen otoritelerden birinin ele geçirilmesi ya da kötüye kullanılması durumunda da korunmak.
 
@@ -45,7 +45,7 @@ Manifest'te bağlıyorsun:
 
 Avantajı: tek yerde tanımlıyorsun, sistem trust manager'ını kullanan bütün istemcileri kapsıyor. Kod yazmıyorsun.
 
-Buradaki `expiration` alanı bence en değerli detay: o tarih geçtiğinde pinning **kontrol edilmez hale geliyor**. Kulağa güvenlik açığı gibi geliyor, ama aslında bilinçli bir tasarım — pinlerin eskidiği ve senin güncelleme çıkaramadığın bir durumda uygulamanın tamamen çalışmaz hale gelmesini engelliyor. Bunu bir kaza değil, **sigorta** olarak düşün.
+Buradaki `expiration` alanı bence en değerli detay: o tarih geçtiğinde pinning **kontrol edilmez hale geliyor**. Kulağa güvenlik açığı gibi geliyor, ama aslında bilinçli bir tasarım: pinlerin eskidiği ve senin güncelleme çıkaramadığın bir durumda uygulamanın tamamen çalışmaz hale gelmesini engelliyor. Bunu bir kaza değil, **sigorta** olarak düşün.
 
 ### 2. OkHttp CertificatePinner (kod seviyesi)
 
@@ -62,11 +62,11 @@ val client = OkHttpClient.Builder()
 
 Avantajı: API seviyesinden bağımsız çalışıyor, pinleri uzaktan yönetilebilir hale getirmek (remote config) mümkün, hata durumunu kodda yakalayıp raporlayabiliyorsun.
 
-Dezavantajı ve gözden kaçan kısım: bu pinning **sadece o OkHttp istemcisinden geçen trafiği** kapsıyor. Uygulamandaki WebView, üçüncü parti bir SDK'nın kendi ağ katmanı ya da başka bir kütüphane bundan habersiz. Pinlediğini düşündüğün uygulamanın yarısı pinsiz olabilir — bunu ayrıca doğrulaman gerekiyor.
+Dezavantajı ve gözden kaçan kısım: bu pinning **sadece o OkHttp istemcisinden geçen trafiği** kapsıyor. Uygulamandaki WebView, üçüncü parti bir SDK'nın kendi ağ katmanı ya da başka bir kütüphane bundan habersiz. Pinlediğini düşündüğün uygulamanın yarısı pinsiz olabilir, bunu ayrıca doğrulaman gerekiyor.
 
 ### 3. Sertifikanın kendisini gömmek (`res/raw`)
 
-Yukarıdaki iki yol sertifikanın **özetini** gömüyor. Bir üçüncü yol daha var: sertifikanın **kendisini** uygulamaya koyup güven zincirini doğrudan oradan kurmak. Kurumsal projelerde sık karşılaşılan bir durumda — API'yi kendi iç CA'nızla imzalıyorsanız — pratikte tek makul yol bu, çünkü cihazdaki kök sertifika listesinde sizin CA'nız zaten yok.
+Yukarıdaki iki yol sertifikanın **özetini** gömüyor. Bir üçüncü yol daha var: sertifikanın **kendisini** uygulamaya koyup güven zincirini doğrudan oradan kurmak. Kurumsal projelerde sık karşılaşılan bir durumda (API'yi kendi iç CA'nızla imzalıyorsanız) pratikte tek makul yol bu, çünkü cihazdaki kök sertifika listesinde sizin CA'nız zaten yok.
 
 Sertifikayı `res/raw/api_ca.crt` olarak koyuyorsun (PEM ya da DER olabilir), sonra Network Security Config'te güven çıpası olarak gösteriyorsun:
 
@@ -105,7 +105,7 @@ val client = OkHttpClient.Builder()
     .build()
 ```
 
-Buradaki tuzağı özellikle işaretlemek istiyorum: `addTrustedCertificate` tek başına kullanıldığında **platform CA'ları devrede olmuyor**. Aynı istemciden analitik, harita, görsel CDN'i gibi başka istekler de geçiyorsa hepsi bir anda bağlanamaz hale gelir. Ya `addPlatformTrustedCertificates()` ekleyeceksin ya da bu istemciyi sadece kendi API'n için ayıracaksın — ikincisi daha temiz bir kurgu.
+Buradaki tuzağı özellikle işaretlemek istiyorum: `addTrustedCertificate` tek başına kullanıldığında **platform CA'ları devrede olmuyor**. Aynı istemciden analitik, harita, görsel CDN'i gibi başka istekler de geçiyorsa hepsi bir anda bağlanamaz hale gelir. Ya `addPlatformTrustedCertificates()` ekleyeceksin ya da bu istemciyi sadece kendi API'n için ayıracaksın; ikincisi daha temiz bir kurgu.
 
 ### Pin mi, sertifika dosyası mı?
 
@@ -117,7 +117,7 @@ Buradaki tuzağı özellikle işaretlemek istiyorum: `addTrustedCertificate` tek
 | Genel CA listesi | Daraltır | Tamamen değiştirebilir |
 | En büyük riski | Yanlış/eksik pin | Gömülü sertifikanın süresinin dolması |
 
-Kaba bir kural: **halka açık bir CA'dan sertifika alıyorsan pin**, **kendi PKI'ını işletiyorsan gömülü sertifika**. Bunlar birbirinin alternatifi değil, farklı problemleri çözüyorlar — ve gerektiğinde birlikte de kullanılabilirler.
+Kaba bir kural: **halka açık bir CA'dan sertifika alıyorsan pin**, **kendi PKI'ını işletiyorsan gömülü sertifika**. Bunlar birbirinin alternatifi değil, farklı problemleri çözüyorlar; gerektiğinde birlikte de kullanılabilirler.
 
 Katmanları birleştirmek de makul: platform seviyesi geniş güvenlik ağı, OkHttp seviyesi ise kontrol ve gözlemlenebilirlik için.
 
@@ -141,7 +141,7 @@ Burada gerçek bir denge var:
 
 | Ne pinlersin | Ömür | Güvenlik |
 |--------------|------|----------|
-| Yaprak (leaf) sertifika | Kısa — 90 gün olabilir | En sıkı |
+| Yaprak (leaf) sertifika | Kısa, 90 gün olabilir | En sıkı |
 | Ara (intermediate) CA | Yıllar | Daha gevşek |
 
 Yaprak sertifikayı pinlemek en güvenli olan, ama sertifika her yenilendiğinde yeni sürüm çıkarmak zorunda kalırsın. Ara CA'yı pinlemek yıllarca dayanır, ancak o CA'dan sertifika alabilen herkes pinini geçer.
@@ -150,13 +150,13 @@ Benim tercihim ortada duruyor: **anahtarı pinle, en az iki pin gönder.** Biri 
 
 ## Uygulamayı kırmama meselesi
 
-Bu yazının asıl konusu burası. Web'de yanlış pin bir `Ctrl+R` uzağında; mobilde değil. Store'a yeni sürüm gönderirsin, kullanıcı güncellemeyi ne zaman alır bilmezsin — hiç almayabilir. Yanlış pin, o kullanıcı için uygulamanın **tamamen çalışmaması** demek.
+Bu yazının asıl konusu burası. Web'de yanlış pin bir `Ctrl+R` uzağında; mobilde değil. Store'a yeni sürüm gönderirsin, kullanıcı güncellemeyi ne zaman alır bilmezsin; hiç almayabilir. Yanlış pin, o kullanıcı için uygulamanın **tamamen çalışmaması** demek.
 
 Sahada işe yarayan önlemler:
 
-- **Her zaman en az iki pin** — biri kullanımda olmayan yedek anahtar.
-- **`expiration` kullan** — sigortayı devrede tut.
-- **Kill switch** — pinning'i sunucudan kapatabileceğin bir uzaktan yapılandırma. Bu yapılandırmanın kendisinin pinli kanaldan gelmemesi gerekiyor, yoksa kilidi kilitli kapının arkasına koymuş olursun.
+- **Her zaman en az iki pin:** biri kullanımda olmayan yedek anahtar.
+- **`expiration` kullan:** sigortayı devrede tut.
+- **Kill switch:** pinning'i sunucudan kapatabileceğin bir uzaktan yapılandırma. Bu yapılandırmanın kendisinin pinli kanaldan gelmemesi gerekiyor, yoksa kilidi kilitli kapının arkasına koymuş olursun.
 - **Ölç.** Pinning hatasını sessizce yutma:
 
 ```kotlin
@@ -171,13 +171,13 @@ try {
 
 Bu log olmadan, sertifika rotasyonunu yanlış yaptığını kullanıcı yorumlarından öğrenirsin. Bunu bir kez yaşamak, bu maddeyi kalıcı olarak hatırlamak için yeterli.
 
-- **Sertifika rotasyonunu takvime yaz.** Pinleri kim yeniliyor, hangi sürümde çıkıyor, backend ekibi sertifikayı değiştirmeden önce kimi haberdar ediyor? Gömülü sertifika kullanıyorsan aynı takvimde onun son kullanma tarihi de olmalı — o gün geldiğinde güncellenmemiş her kurulum kırılıyor. Bu teknik değil, süreç problemi — ve pinning'in en sık kırıldığı yer tam olarak burası.
+- **Sertifika rotasyonunu takvime yaz.** Pinleri kim yeniliyor, hangi sürümde çıkıyor, backend ekibi sertifikayı değiştirmeden önce kimi haberdar ediyor? Gömülü sertifika kullanıyorsan aynı takvimde onun son kullanma tarihi de olmalı; o gün geldiğinde güncellenmemiş her kurulum kırılıyor. Bu teknik değil, süreç problemi; pinning'in en sık kırıldığı yer de tam olarak burası.
 
 ## Peki gerçekten aşılamaz mı?
 
 Hayır. Root'lu bir cihazda Frida ile `CertificatePinner`'ı ya da trust manager'ı çalışma zamanında değiştirmek bilinen bir iş. Pinning, kararlı bir tersine mühendisin karşısında bir duvar değil, bir **maliyet artırıcı**.
 
-Bu yüzden zihinsel modeli doğru kurmak gerekiyor: pinning, **kullanıcını ağ üzerindeki saldırgana karşı** korur. API'ni, uygulamanı parçalamaya çalışan birine karşı korumaz. "Trafik pinli, o yüzden bu endpoint güvende" cümlesi kurulduğu anda bir yerde hata var — yetkilendirme, oran sınırlama ve sunucu tarafı doğrulama pinning'e devredilebilecek şeyler değil.
+Bu yüzden zihinsel modeli doğru kurmak gerekiyor: pinning, **kullanıcını ağ üzerindeki saldırgana karşı** korur. API'ni, uygulamanı parçalamaya çalışan birine karşı korumaz. "Trafik pinli, o yüzden bu endpoint güvende" cümlesi kurulduğu anda bir yerde hata var: yetkilendirme, oran sınırlama ve sunucu tarafı doğrulama pinning'e devredilebilecek şeyler değil.
 
 ## Flutter tarafında kısa not
 
@@ -185,4 +185,4 @@ Bu yüzden zihinsel modeli doğru kurmak gerekiyor: pinning, **kullanıcını a�
 
 ---
 
-Özetle: pinning kurmak kolay, **yaşatmak** zor. Kurarken kendine tek bir soru sor — "sertifika beklenmedik şekilde değişirse ne olacak?" Bu sorunun cevabı "kullanıcının uygulaması açılmaz" ise, kurulumun daha bitmemiş demektir.
+Özetle: pinning kurmak kolay, **yaşatmak** zor. Kurarken kendine tek bir soru sor: "sertifika beklenmedik şekilde değişirse ne olacak?" Bu sorunun cevabı "kullanıcının uygulaması açılmaz" ise, kurulumun daha bitmemiş demektir.

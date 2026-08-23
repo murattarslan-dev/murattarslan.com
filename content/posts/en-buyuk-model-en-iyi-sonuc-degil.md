@@ -20,7 +20,7 @@ Baştan söyleyeyim: büyük modeller gerçekten çok iyi. Kapsamlı bir tek pro
 
 Agent çalışan bir sistem kurmak istiyor. Onun gözünde başka hiçbir şeyin önemi yok.
 
-Somut bir örnek: bir `MockRepositoryImpl` sınıfı hazırlatıp anlık olarak UI'ı görmek istiyorum. Bunu açıkça söylemezsem agent o repository'i doğrudan endpoint'lere bağlayıp geçecek. Ürettiği kod yanlış değil — ama benim bulunduğum aşamaya ait değil.
+Somut bir örnek: bir `MockRepositoryImpl` sınıfı hazırlatıp anlık olarak UI'ı görmek istiyorum. Bunu açıkça söylemezsem agent o repository'i doğrudan endpoint'lere bağlayıp geçecek. Ürettiği kod yanlış değil, ama benim bulunduğum aşamaya ait değil.
 
 Performans optimizasyonu, güvenlik kriterleri, "şu an hangi aşamadayım" bilgisi... Bunların hiçbiri agent'ın başarı kriterinde yok. Onun için tek bir eşik var: çalışıyor mu?
 
@@ -57,19 +57,19 @@ Tercih etmiyorum. Çünkü yaygın bilinenin aksine işler çoğu zaman başlad�
 
 En başta kusursuz bir plan arayışıyla vakit kaybetmek yerine, basit bir iskelet üzerinde başlayıp iş ilerledikçe şekillenmesinden yanayım. Kusursuz yapı, planlanarak değil, kusurların yaşanarak bulunması ve çözülmesi sonucunda oluşuyor.
 
-Bu, mimariyi neden devretmediğimin de gerçek sebebi. Mesele agent'ın mimari kuramaması değil — devredilecek net bir plan zaten yok. Plan iş ilerledikçe oluşuyor ve o oluşumun içinde olmam gerekiyor.
+Bu, mimariyi neden devretmediğimin de gerçek sebebi. Mesele agent'ın mimari kuramaması değil; devredilecek net bir plan zaten yok. Plan iş ilerledikçe oluşuyor ve o oluşumun içinde olmam gerekiyor.
 
 ## Agent'ta olmayan: bağlam
 
 Agent bazen basit bir sorunun cevabını bulabilmek için tüm codebase'i gezmek istiyor. O sırada durdurup aradığı cevabı veriyorum, böylece fazladan token harcamasına engel oluyorum.
 
-Burada olan şey token tasarrufundan fazlası. Agent projeyi her seferinde sıfırdan keşfediyor; bende ise projenin haritası zaten var. İşi mikro parçalara bölebilmemi sağlayan şey de bu harita — hangi parçanın nerede biteceğini bilmek, mimariyi bilmek demek.
+Burada olan şey token tasarrufundan fazlası. Agent projeyi her seferinde sıfırdan keşfediyor; bende ise projenin haritası zaten var. İşi mikro parçalara bölebilmemi sağlayan şey de bu harita: hangi parçanın nerede biteceğini bilmek, mimariyi bilmek demek.
 
 Rolüm tam olarak bu farkın üzerine kuruluyor.
 
 ## Büyük model hiç mi gerekmiyor?
 
-Gerekiyor. Sınırı belirsiz, keşif gerektiren işlerde — "bu davranışın sebebi nerede", "bu tasarımın alternatifleri neler" gibi — geniş bakış işe yarıyor. Orada zaten bölünecek net bir görev yok; olsaydı bölerdim.
+Gerekiyor. Sınırı belirsiz, keşif gerektiren işlerde ("bu davranışın sebebi nerede", "bu tasarımın alternatifleri neler" gibi) geniş bakış işe yarıyor. Orada zaten bölünecek net bir görev yok; olsaydı bölerdim.
 
 Ayırt etmek için kendime tek bir soru soruyorum: bu işin bittiğini nasıl anlayacağım? Cevabı net veremiyorsam iş henüz bölünmeye hazır değil, önce büyük modelle konuşup netleştiriyorum. Cevap netse, bölünmüş hâli her seferinde hem daha ucuza hem daha temiz çıkıyor.
 
@@ -81,6 +81,6 @@ Günümüzde herkes agent kullanıyor, kullanmayanı dövüyorlar zaten. Agent k
 
 Ölçeklenebilir, okunabilir, anlaşılabilir ve tahmin edilebilir bir mimari gerekiyor. Sadece "çalışsın" diye yazılmış bir kod bunların hiçbirini karşılamıyor.
 
-Aradaki fark aslında zaman. Agent bugün çalışan kodu yazıyor. Ben altı ay sonra birinin açıp anlayacağı kodu istiyorum — ki o "biri" büyük ihtimalle yine ben olacağım.
+Aradaki fark aslında zaman. Agent bugün çalışan kodu yazıyor. Ben altı ay sonra birinin açıp anlayacağı kodu istiyorum. O "biri" büyük ihtimalle yine ben olacağım.
 
 Mock repository örneğindeki sorun da buydu: kodun yanlış olması değil, zamanın hesaba katılmaması.
