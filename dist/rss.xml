@@ -7,6 +7,13 @@
   <description>Murat Arslan — Software Developer. Android, Kotlin ve Flutter ile mobil geliştirme; uygulama güvenliği, CI/CD ve öğrendiklerim üzerine notlar.</description>
   <language>tr</language>
   <item>
+    <title>Bilgisayarımın başında olmadan sürüm çıkarmak</title>
+    <link>https://www.murattarslan.com/blog/bilgisayarimin-basinda-olmadan-surum-cikarmak/</link>
+    <guid>https://www.murattarslan.com/blog/bilgisayarimin-basinda-olmadan-surum-cikarmak/</guid>
+    <pubDate>Tue, 01 Sep 2026 09:00:00 +0300</pubDate>
+    <description>Tag ile tetiklenen pipeline, iki ayrı runner ve telefondan yönlendirdiğim bir agent. Geliştirmeden testçinin cihazına uzanan akışı nasıl kurduğum.</description>
+  </item>
+  <item>
     <title>En büyük model, en iyi sonuç değil</title>
     <link>https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/</link>
     <guid>https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/</guid>
