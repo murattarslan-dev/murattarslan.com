@@ -14,13 +14,14 @@
 
 <div class="post-list">
   {% for p in posts %}
-  <a class="card post-row" href="{{ p.url }}">
+  <a class="card post-row{% if p.cover %} has-cover{% endif %}" href="{{ p.url }}">
     <div class="post-row-date">{{ p.date_h }}</div>
     <div class="post-row-main">
       <h2>{{ p.title }}</h2>
       <p>{{ p.description }}</p>
       <div class="tags">{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}<span class="reading">{{ p.reading }} dk okuma</span></div>
     </div>
+    {% if p.cover %}<img class="post-row-cover" src="{{ p.cover }}" alt="{{ p.cover_alt }}"{% if p.cover_w %} width="{{ p.cover_w }}" height="{{ p.cover_h }}"{% endif %} loading="lazy">{% endif %}
   </a>
   {% else %}
   <p>Henüz yazı yok.</p>

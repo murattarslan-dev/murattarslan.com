@@ -25,7 +25,8 @@
   </div>
   <div class="card-grid">
     {% for p in posts %}
-    <a class="card post-card" href="{{ p.url }}">
+    <a class="card post-card{% if p.cover %} has-cover{% endif %}" href="{{ p.url }}">
+      {% if p.cover %}<img class="post-card-cover" src="{{ p.cover }}" alt="{{ p.cover_alt }}"{% if p.cover_w %} width="{{ p.cover_w }}" height="{{ p.cover_h }}"{% endif %} loading="lazy">{% endif %}
       <div class="card-meta">{{ p.date_h }} · {{ p.reading }} dk</div>
       <h3>{{ p.title }}</h3>
       <p>{{ p.description }}</p>

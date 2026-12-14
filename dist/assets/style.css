@@ -156,6 +156,17 @@ html.dark #theme-toggle .moon { display: inline; }
 /* ---------- blog list ---------- */
 .post-list { display: flex; flex-direction: column; gap: 18px; padding-bottom: 48px; }
 .post-row { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; }
+.post-row.has-cover { grid-template-columns: 150px 1fr 240px; }
+.post-row-cover {
+  display: block; width: 100%; height: auto; aspect-ratio: 1200 / 655; object-fit: cover;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+}
+.post-card-cover {
+  display: block; width: calc(100% + 52px); max-width: none; height: auto;
+  aspect-ratio: 1200 / 655; object-fit: cover;
+  margin: -26px -26px 18px; border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
 .post-row-date { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); padding-top: 5px; }
 .post-row h2 { margin: 0 0 6px; font-size: 1.3rem; }
 
@@ -264,6 +275,8 @@ html.dark #theme-toggle .moon { display: inline; }
   .orb { width: 180px; height: 180px; }
   .hero-mono { font-size: 3rem; }
   .post-row { grid-template-columns: 1fr; gap: 4px; }
+  .post-row.has-cover { grid-template-columns: 1fr; }
+  .post-row-cover { order: -1; margin-bottom: 10px; }
   .about-grid { grid-template-columns: 1fr; }
   .nav-links { gap: 16px; font-size: .92rem; }
   .post-share { flex-direction: column; align-items: flex-start; gap: 12px; }

@@ -94,6 +94,11 @@ skill_groups:
     items: [LLM & Agent mimarileri, On-device ML, Fotoğrafçılık]
 
 projects:
+  - name: Tayfam
+    logo: /assets/projects/tayfam.svg
+    description: "Kulüplerin ve arkadaş gruplarının etkinlik, duyuru, soru cevap ve sohbet uygulaması. Go mikroservisleri, Kubernetes, Flutter istemci ve Signal protokolüyle uçtan uca şifreli mesajlaşma. Kod açık ve MIT lisanslı."
+    link: "https://tayfam.app"
+    tags: [Flutter, Go, Kubernetes]
   - name: Hanio
     logo: /assets/projects/hanio.svg
     description: "Flutter ile geliştirdiğim mobil uygulama. Modüler mimari, tek palet tema sistemi ve nested routing ile kuruldu."
@@ -108,8 +113,3 @@ projects:
     description: "Tek bir alanda uzmanlaşmış, CPU üzerinde milisaniyeler içinde yanıt verebilen niyet tespiti ve parametre doldurma modeli. Hedef: fonksiyon çağrılarıyla aksiyon alabilen bir agent."
     link: ""
     tags: [LLM, NLP, WIP]
-  - name: Tayfam
-    logo: /assets/projects/tayfam.svg
-    description: "Kulüplerin ve arkadaş gruplarının etkinlik, duyuru, soru cevap ve sohbet uygulaması. Go mikroservisleri, Kubernetes, Flutter istemci ve Signal protokolüyle uçtan uca şifreli mesajlaşma. Kod açık ve MIT lisanslı."
-    link: "https://tayfam.app"
-    tags: [Flutter, Go, Kubernetes]
