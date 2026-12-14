@@ -1,0 +1,51 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <label class="field-label" for="json">JSON</label>
+  <textarea id="json" class="field mono" rows="12" spellcheck="false">{
+  "id": 42,
+  "first_name": "Murat",
+  "is_active": true,
+  "rating": 4.5,
+  "address": { "city": "Konya", "zip_code": "42000" },
+  "tags": ["mobil", "flutter"],
+  "orders": [
+    { "order_id": 1, "total": 120.5, "note": null },
+    { "order_id": 2, "total": 80 }
+  ]
+}</textarea>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="root">Kök sınıf adı</label>
+      <input id="root" class="field" type="text" value="User" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="lang">Çıktı</label>
+      <select id="lang" class="field">
+        <option value="dart-js">Dart · json_serializable</option>
+        <option value="dart-freezed">Dart · freezed</option>
+        <option value="kt-kx">Kotlin · kotlinx.serialization</option>
+        <option value="kt-moshi">Kotlin · Moshi</option>
+        <option value="swift">Swift · Codable</option>
+      </select>
+    </div>
+  </div>
+  <label class="check"><input id="allNullable" type="checkbox"> Bütün alanları null olabilir yap</label>
+  <p id="err" class="tool-error" role="alert" hidden></p>
+</div>
+<div id="out"></div>
+
+<div class="prose tool-notes">
+  <h2>Nasıl çalışır?</h2>
+  <ul>
+    <li>Dizilerdeki bütün nesneler birleştirilir. Bir alan bazı öğelerde yoksa ya da <code>null</code> geliyorsa null olabilir kabul edilir.</li>
+    <li>Ondalıklı sayı görülen alan <code>double</code>, 32 bit sınırını aşan tam sayı Kotlin'de <code>Long</code> olur.</li>
+    <li>snake_case alan adları camelCase'e çevrilir; özgün ad <code>@JsonKey</code>, <code>@SerialName</code>, <code>@Json</code> ya da <code>CodingKeys</code> ile korunur.</li>
+    <li>Boş dizi gibi tipi çıkarılamayan alanlar işaretlenir; onları elle düzeltmen gerekir.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/json-model.js" defer></script>
+{% endblock %}

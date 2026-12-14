@@ -1,0 +1,58 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <label class="field-label" for="text">Bağlantı ya da metin</label>
+  <textarea id="text" class="field mono" rows="3" spellcheck="false">https://murattarslan.com/araclar/</textarea>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="ecl">Hata düzeltme</label>
+      <select id="ecl" class="field">
+        <option value="L">L · %7 (en yoğun kod)</option>
+        <option value="M" selected>M · %15</option>
+        <option value="Q">Q · %25</option>
+        <option value="H">H · %30 (üstüne logo konacaksa)</option>
+      </select>
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="size">PNG boyutu: <span id="sizeVal">512</span> px</label>
+      <input id="size" type="range" min="128" max="2048" step="64" value="512">
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="fgText">Kod rengi</label>
+      <div class="color-pair"><input id="fg" type="color" value="#16151a" aria-label="Kod rengi seç"><input id="fgText" class="field mono" type="text" value="#16151A"></div>
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="bgText">Arka plan</label>
+      <div class="color-pair"><input id="bg" type="color" value="#ffffff" aria-label="Arka plan rengi seç"><input id="bgText" class="field mono" type="text" value="#FFFFFF"></div>
+    </div>
+  </div>
+  <p id="err" class="tool-warn" hidden></p>
+</div>
+
+<div class="card tool-panel qr-out">
+  <div class="qr-box"><canvas id="qr" aria-label="QR kod"></canvas></div>
+  <div>
+    <p class="field-hint" id="info"></p>
+    <div class="field-row">
+      <button id="png" type="button" class="btn btn-primary">PNG indir</button>
+      <button id="svg" type="button" class="btn btn-ghost">SVG indir</button>
+    </div>
+  </div>
+</div>
+
+<div class="prose tool-notes">
+  <h2>Mobil geliştirmede kullanım</h2>
+  <ul>
+    <li>Deep link'i test etmek için <code>ornekapp://siparis/42</code> gibi bir adresi QR'a çevirip telefonun kamerasıyla okut.</li>
+    <li>Test sürümü indirme linkini (Firebase App Distribution, TestFlight daveti) ekibe QR olarak dağıt.</li>
+    <li>Koyu kod ve açık arka plan kullan; ters renkli kodları bazı okuyucular tanımaz.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/vendor/qrcode.min.js" defer></script>
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/qr-kod.js" defer></script>
+{% endblock %}

@@ -7,14 +7,23 @@
   <p class="lead">Mobil geliştirirken sık ihtiyaç duyduğum küçük araçlar. Hepsi tamamen tarayıcında çalışır; girdiğin hiçbir veri bir sunucuya gönderilmez.</p>
 </section>
 
-<div class="card-grid tools-grid">
-  {% for t in tools %}
-  <a class="card tool-card" href="/araclar/{{ t.slug }}/">
-    <div class="project-icon">{{ tool_icon(t.icon, 20) }}</div>
-    <h3>{{ t.title }}</h3>
-    <p>{{ t.summary }}</p>
-    <span class="project-link">Aç ↗</span>
-  </a>
-  {% endfor %}
-</div>
+<nav class="tool-groups-nav" aria-label="Araç grupları">
+  {% for gid, gname in groups %}<a class="tag" href="#{{ gid }}">{{ gname }}</a>{% endfor %}
+</nav>
+
+{% for gid, gname in groups %}
+<section class="tool-group" id="{{ gid }}">
+  <h2>{{ gname }}</h2>
+  <div class="card-grid tools-grid">
+    {% for t in tools if t.group == gid %}
+    <a class="card tool-card" href="/araclar/{{ t.slug }}/">
+      <div class="project-icon">{{ tool_icon(t.icon, 20) }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.summary }}</p>
+      <span class="project-link">Aç ↗</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
 {% endblock %}

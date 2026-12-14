@@ -1,0 +1,77 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <h3>Hedef ve içerik</h3>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="targetType">Hedef</label>
+      <select id="targetType" class="field">
+        <option value="token">Cihaz token'ı</option>
+        <option value="topic">Konu (topic)</option>
+        <option value="condition">Koşul</option>
+      </select>
+    </div>
+    <div class="field-inline wide">
+      <label class="field-label" for="target">Değer</label>
+      <input id="target" class="field mono" type="text" value="CIHAZ_TOKENI" spellcheck="false" autocomplete="off">
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="title">Başlık</label>
+      <input id="title" class="field" type="text" value="Siparişin yolda">
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="image">Görsel URL'i (isteğe bağlı)</label>
+      <input id="image" class="field" type="url" placeholder="https://...">
+    </div>
+  </div>
+  <label class="field-label top-gap" for="body">Metin</label>
+  <textarea id="body" class="field" rows="2">#1042 numaralı siparişin kargoya verildi.</textarea>
+  <label class="check"><input id="dataOnly" type="checkbox"> Yalnızca veri (sessiz bildirim, ekranda gösterilmez)</label>
+
+  <h3 class="sub">Veri alanları</h3>
+  <div id="dataRows"></div>
+  <button id="addData" type="button" class="mini-btn">Alan ekle</button>
+
+  <h3 class="sub">Android</h3>
+  <div class="field-row">
+    <div class="field-inline"><label class="field-label" for="aPriority">Öncelik</label>
+      <select id="aPriority" class="field"><option value="HIGH">HIGH</option><option value="NORMAL">NORMAL</option></select></div>
+    <div class="field-inline"><label class="field-label" for="aChannel">Kanal (channel_id)</label>
+      <input id="aChannel" class="field mono" type="text" value="siparisler"></div>
+    <div class="field-inline"><label class="field-label" for="aTtl">Geçerlilik süresi (saniye)</label>
+      <input id="aTtl" class="field mono" type="number" min="0" value="3600"></div>
+    <div class="field-inline"><label class="field-label" for="aCollapse">collapse_key</label>
+      <input id="aCollapse" class="field mono" type="text"></div>
+  </div>
+
+  <h3 class="sub">iOS (APNs)</h3>
+  <div class="field-row">
+    <div class="field-inline"><label class="field-label" for="iBadge">Rozet (badge)</label>
+      <input id="iBadge" class="field mono" type="number" min="0" placeholder="boş bırakılabilir"></div>
+    <div class="field-inline"><label class="field-label" for="iSound">Ses</label>
+      <input id="iSound" class="field mono" type="text" value="default"></div>
+    <div class="field-inline"><label class="field-label" for="iThread">thread-id</label>
+      <input id="iThread" class="field mono" type="text"></div>
+    <div class="field-inline"><label class="field-label" for="iLevel">Kesinti seviyesi</label>
+      <select id="iLevel" class="field"><option value="">varsayılan</option><option>passive</option><option>active</option><option>time-sensitive</option><option>critical</option></select></div>
+  </div>
+  <label class="check"><input id="iMutable" type="checkbox"> mutable-content (Notification Service Extension çalışsın)</label>
+</div>
+
+<div id="out"></div>
+
+<div class="prose tool-notes">
+  <h2>Bilmekte fayda var</h2>
+  <ul>
+    <li>FCM'de veri ve bildirim içeriği için sınır 4096 bayt. APNs'de de normal bildirimler için 4096 bayt.</li>
+    <li>Yalnızca veri içeren mesajlar Android'de uygulama kapalıyken bile <code>onMessageReceived</code>'a düşer; iOS'ta ise arka plan bildirimi olarak gider ve sistem tarafından kısıtlanabilir.</li>
+    <li>FCM HTTP v1 API'si sunucu anahtarı değil, servis hesabından alınan kısa ömürlü OAuth erişim token'ı ister. Bu token'ı hiçbir zaman istemci uygulamaya koyma.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/push-icerik.js" defer></script>
+{% endblock %}

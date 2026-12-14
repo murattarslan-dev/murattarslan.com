@@ -1,0 +1,48 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <label class="field-label" for="seedText">Ana renk (seed)</label>
+  <div class="color-pair seed-pair">
+    <input id="seed" type="color" value="#5b2be0" aria-label="Ana renk seç">
+    <input id="seedText" class="field mono" type="text" value="#5B2BE0" spellcheck="false">
+  </div>
+  <p class="field-hint">Şema, Flutter'daki <code>ColorScheme.fromSeed</code> ve Android'in dinamik renkleriyle aynı algoritmayla (Material Color Utilities, tonal spot) üretilir.</p>
+  <p id="err" class="tool-error" role="alert" hidden></p>
+</div>
+
+<div class="card tool-panel">
+  <div class="field-row scheme-head">
+    <h3>Renk rolleri</h3>
+    <div class="segmented" role="radiogroup" aria-label="Tema">
+      <button type="button" class="seg active" data-theme="light" role="radio" aria-checked="true">Açık</button>
+      <button type="button" class="seg" data-theme="dark" role="radio" aria-checked="false">Koyu</button>
+    </div>
+  </div>
+  <div class="m3-preview" id="preview"></div>
+  <div class="roles" id="roles"></div>
+</div>
+
+<div class="card tool-panel">
+  <h3>Tonal paletler</h3>
+  <div id="palettes" class="tonal"></div>
+</div>
+
+<div class="card tool-panel">
+  <h3>Kod</h3>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="lang">Çıktı</label>
+      <select id="lang" class="field">
+        <option value="flutter">Flutter · ColorScheme</option>
+        <option value="compose">Jetpack Compose · ColorScheme</option>
+      </select>
+    </div>
+  </div>
+  <div id="code"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/vendor/material-color.min.js" defer></script>
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/material-renk.js" defer></script>
+{% endblock %}

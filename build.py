@@ -35,38 +35,92 @@ STATIC = ROOT / "static"
 MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
              "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
-# Tarayicida calisan araclar: (slug, baslik, kisa aciklama, SEO aciklamasi, ikon)
+# Tarayicida calisan araclar. "group" araclar sayfasindaki bolumu, "home" anasayfada gosterilip
+# gosterilmeyecegini belirler.
+TOOL_GROUPS = [
+    ("kod", "Kod ve veri"),
+    ("magaza", "Mağaza"),
+    ("gorsel", "İkon ve görsel"),
+    ("renk", "Renk ve tema"),
+    ("guvenlik", "Güvenlik ve bağlantılar"),
+]
+
 TOOLS = [
-    {"slug": "ssl-pin", "title": "SSL pin hesaplayıcı",
-     "summary": "Sertifikadan Android ve OkHttp için SHA-256 SPKI pinini üretir.",
-     "description": "PEM ya da DER sertifikadan SHA-256 SPKI pin değerini tarayıcında hesapla; "
-                    "OkHttp CertificatePinner ve Android network_security_config çıktısını al.",
-     "icon": "lock"},
-    {"slug": "ikon-uretici", "title": "Uygulama ikonu üretici",
-     "summary": "Tek görselden Android mipmap ve iOS AppIcon boyutlarını zip olarak indirir.",
-     "description": "Tek bir görselden Android mipmap, Play Store ve iOS AppIcon boyutlarının hepsini "
-                    "tarayıcında üret, zip olarak indir.",
-     "icon": "grid"},
-    {"slug": "jwt-cozucu", "title": "JWT çözücü",
-     "summary": "Token'ı açar, süresini gösterir, imzasını doğrular.",
-     "description": "JWT token'ın header ve payload kısmını tarayıcında çöz; son kullanma tarihini gör, "
-                    "HMAC (HS) ve açık anahtarlı (RS, PS, ES) imzaları doğrula.",
-     "icon": "key"},
-    {"slug": "magaza-gorselleri", "title": "Mağaza görseli kırpıcı",
+    {"slug": "json-model", "group": "kod", "home": True, "icon": "code",
+     "title": "JSON'dan model üretici",
+     "summary": "API yanıtından Dart, Kotlin ve Swift model sınıfları üretir.",
+     "description": "JSON yanıtını yapıştır; json_serializable, freezed, kotlinx.serialization, Moshi "
+                    "ve Swift Codable model sınıflarını tarayıcında üret."},
+    {"slug": "push-icerik", "group": "kod", "icon": "send",
+     "title": "Push bildirimi içeriği oluşturucu",
+     "summary": "FCM ve APNs için bildirim JSON'unu hazırlar, boyut sınırını denetler.",
+     "description": "Firebase Cloud Messaging (HTTP v1) ve APNs için push bildirimi içeriğini formdan "
+                    "oluştur; 4 KB sınırını denetle, curl örneğini kopyala."},
+    {"slug": "birim-donusturucu", "group": "kod", "icon": "ruler",
+     "title": "dp, px, sp ve pt dönüştürücü",
+     "summary": "Android yoğunlukları ve iOS ölçekleri arasında birim çevirir.",
+     "description": "dp, px, sp ve pt değerlerini Android yoğunluk grupları (mdpi ile xxxhdpi) ve iOS "
+                    "ölçekleri (@1x, @2x, @3x) arasında çevir; yazı ölçeğini de hesaba kat."},
+    {"slug": "qr-kod", "group": "kod", "icon": "qr",
+     "title": "QR kod üretici",
+     "summary": "Test linkini ya da deep link'i telefona QR kodla aktarır.",
+     "description": "Bağlantı, deep link ya da metin için QR kod üret; hata düzeltme seviyesini ve "
+                    "renkleri seç, PNG ya da SVG olarak indir."},
+    {"slug": "magaza-gorselleri", "group": "magaza", "home": True, "icon": "crop",
+     "title": "Mağaza görseli kırpıcı",
      "summary": "Görseli Google Play ve App Store'un her medya alanı için doğru boyuta kırpar.",
      "description": "Ekran görüntülerini ve tanıtım görsellerini Google Play ile App Store'un her medya alanının "
-                    "istediği boyuta tarayıcında kırp; telefon, tablet, saat, TV ve öne çıkan görsel dahil.",
-     "icon": "crop"},
-    {"slug": "renk-secici", "title": "Renk seçici",
+                    "istediği boyuta tarayıcında kırp; telefon, tablet, saat, TV ve öne çıkan görsel dahil."},
+    {"slug": "magaza-metni", "group": "magaza", "home": True, "icon": "text",
+     "title": "Mağaza metni sayacı",
+     "summary": "Play ve App Store metin alanlarının karakter sınırlarını denetler.",
+     "description": "Google Play ve App Store mağaza metinlerinin karakter sayısını sınırlarla karşılaştır; "
+                    "anahtar kelime ve başlık uyarılarını gör."},
+    {"slug": "ikon-uretici", "group": "gorsel", "home": True, "icon": "grid",
+     "title": "Uygulama ikonu üretici",
+     "summary": "Tek görselden Android mipmap ve iOS AppIcon boyutlarını zip olarak indirir.",
+     "description": "Tek bir görselden Android mipmap, Play Store ve iOS AppIcon boyutlarının hepsini "
+                    "tarayıcında üret, zip olarak indir."},
+    {"slug": "adaptive-ikon", "group": "gorsel", "icon": "shapes",
+     "title": "Adaptive icon ve splash önizleyici",
+     "summary": "İkonu farklı maskelerde ve Android 12 splash ekranında gösterir.",
+     "description": "Android adaptive icon'u daire, squircle ve diğer maskelerde önizle; güvenli alanı ve "
+                    "Android 12 splash ekranındaki kırpılmayı gör, katmanları zip olarak indir."},
+    {"slug": "bildirim-ikonu", "group": "gorsel", "icon": "bell",
+     "title": "Bildirim ikonu üretici",
+     "summary": "Android'in istediği beyaz siluet bildirim ikonunu bütün yoğunluklarda üretir.",
+     "description": "Görselinden Android bildirim çubuğu için beyaz siluet küçük ikon üret; mdpi ile xxxhdpi "
+                    "arası bütün boyutları zip olarak indir."},
+    {"slug": "renk-secici", "group": "renk", "home": True, "icon": "drop",
+     "title": "Renk seçici",
      "summary": "Renk kodunu gör, görseldeki pikselin kodunu al, baskın renkleri sırala.",
      "description": "Renk kodunu yazıp rengi gör; ekran görüntüsü ya da fotoğraftaki herhangi bir pikselin "
-                    "HEX, RGB, HSL, Flutter ve Android kodunu al, görselin baskın renklerini oranlarıyla sırala.",
-     "icon": "drop"},
-    {"slug": "kontrast", "title": "Renk kontrastı denetleyici",
+                    "HEX, RGB, HSL, Flutter ve Android kodunu al, görselin baskın renklerini oranlarıyla sırala."},
+    {"slug": "material-renk", "group": "renk", "icon": "palette",
+     "title": "Material 3 renk şeması",
+     "summary": "Tek renkten açık ve koyu tema paletini Flutter ve Compose koduyla üretir.",
+     "description": "Tek bir ana renkten Material 3 açık ve koyu renk şemasını üret; Flutter ColorScheme ve "
+                    "Jetpack Compose kodunu kopyala."},
+    {"slug": "kontrast", "group": "renk", "icon": "contrast",
+     "title": "Renk kontrastı denetleyici",
      "summary": "İki rengin WCAG kontrast oranını ve Flutter/Android karşılığını verir.",
      "description": "İki rengin WCAG 2 kontrast oranını hesapla, AA ve AAA sonucunu gör; "
-                    "Flutter Color ve Android renk karşılığını kopyala.",
-     "icon": "contrast"},
+                    "Flutter Color ve Android renk karşılığını kopyala."},
+    {"slug": "ssl-pin", "group": "guvenlik", "home": True, "icon": "lock",
+     "title": "SSL pin hesaplayıcı",
+     "summary": "Sertifikadan Android ve OkHttp için SHA-256 SPKI pinini üretir.",
+     "description": "PEM ya da DER sertifikadan SHA-256 SPKI pin değerini tarayıcında hesapla; "
+                    "OkHttp CertificatePinner ve Android network_security_config çıktısını al."},
+    {"slug": "jwt-cozucu", "group": "guvenlik", "icon": "key",
+     "title": "JWT çözücü",
+     "summary": "Token'ı açar, süresini gösterir, imzasını doğrular.",
+     "description": "JWT token'ın header ve payload kısmını tarayıcında çöz; son kullanma tarihini gör, "
+                    "HMAC (HS) ve açık anahtarlı (RS, PS, ES) imzaları doğrula."},
+    {"slug": "app-links", "group": "guvenlik", "icon": "link",
+     "title": "App Links ve Universal Links doğrulayıcı",
+     "summary": "assetlinks.json ve apple-app-site-association dosyalarını denetler ve üretir.",
+     "description": "Android App Links için assetlinks.json ve iOS Universal Links için "
+                    "apple-app-site-association dosyasını doğrula ya da sıfırdan oluştur."},
 ]
 
 TR_MAP = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
@@ -229,11 +283,11 @@ def main():
            page={"url": "/projeler/", "title": "Projeler",
                  "description": "Geliştirdiğim projeler: Flutter ile kurduğum Hanio, markdown tabanlı bu "
                                 "statik site ve CPU üzerinde çalışan niyet tespiti modeli."})
-    render("araclar.html", "araclar/index.html", tools=TOOLS,
+    render("araclar.html", "araclar/index.html", tools=TOOLS, groups=TOOL_GROUPS,
            page={"url": "/araclar/", "title": "Araçlar", "kind": "tools",
-                 "description": "Tarayıcıda çalışan geliştirici araçları: SSL pin hesaplayıcı, uygulama ikonu "
-                                "üretici, JWT çözücü, mağaza görseli kırpıcı, renk seçici ve renk kontrastı denetleyici. "
-                                "Verin cihazından çıkmaz."})
+                 "description": "Mobil geliştiriciler için tarayıcıda çalışan araçlar: JSON'dan model üretici, "
+                                "mağaza görseli kırpıcı, ikon üretici, Material 3 renk şeması, SSL pin "
+                                "hesaplayıcı ve daha fazlası. Verin cihazından çıkmaz."})
     for t in TOOLS:
         render(f"tools/{t['slug']}.html", f"araclar/{t['slug']}/index.html", tool=t,
                page={"url": f"/araclar/{t['slug']}/", "title": t["title"], "kind": "tool",

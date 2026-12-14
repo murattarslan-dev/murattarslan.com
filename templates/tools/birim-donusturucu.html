@@ -1,0 +1,42 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="val">Değer</label>
+      <input id="val" class="field mono" type="number" value="16" step="any" inputmode="decimal">
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="unit">Birim</label>
+      <select id="unit" class="field">
+        <option value="dp">dp (Android)</option>
+        <option value="sp">sp (Android yazı)</option>
+        <option value="px">px</option>
+        <option value="pt">pt (iOS)</option>
+      </select>
+    </div>
+    <div class="field-inline" id="densBox" hidden>
+      <label class="field-label" for="dens">px hangi yoğunlukta?</label>
+      <select id="dens" class="field"></select>
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="scale">Yazı ölçeği (sp için): <span id="scaleVal">1,00</span></label>
+      <input id="scale" type="range" min="85" max="200" step="5" value="100">
+    </div>
+  </div>
+</div>
+
+<div class="card tool-panel">
+  <h3>Android</h3>
+  <div id="android" class="unit-table"></div>
+  <h3 class="sub">iOS</h3>
+  <div id="ios" class="unit-table"></div>
+  <p class="field-hint">1 dp ve 1 pt, 160 dpi'lık (mdpi, @1x) ekranda 1 pikseldir. sp, kullanıcının yazı boyutu ayarıyla ölçeklenir; Android 14 ve sonrasında büyük yazılar doğrusal olmayan biçimde ölçeklenir, buradaki hesap doğrusaldır.</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/birim-donusturucu.js" defer></script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <div class="drop" id="drop">
+    <input id="file" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" hidden>
+    <p><strong>Görseli buraya sürükle</strong> ya da <label for="file" class="link-like">dosya seç</label></p>
+    <p class="field-hint">En iyi sonuç için arka planı saydam bir PNG ya da SVG kullan.</p>
+  </div>
+  <div class="field-row options">
+    <div class="field-inline">
+      <span class="field-label">Siluet kaynağı</span>
+      <div class="segmented" role="radiogroup" aria-label="Siluet kaynağı">
+        <button type="button" class="seg active" data-src="alpha" role="radio" aria-checked="true">Saydamlık</button>
+        <button type="button" class="seg" data-src="luma" role="radio" aria-checked="false">Parlaklık</button>
+      </div>
+    </div>
+    <div class="field-inline" id="lumaBox" hidden>
+      <label class="field-label" for="thr">Eşik: <span id="thrVal">50</span></label>
+      <input id="thr" type="range" min="5" max="95" value="50">
+      <label class="check"><input id="invert" type="checkbox"> Tersine çevir (koyu alanlar ikon olsun)</label>
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="pad">Kenar boşluğu: <span id="padVal">%8</span></label>
+      <input id="pad" type="range" min="0" max="25" value="8">
+    </div>
+  </div>
+  <p id="err" class="tool-warn" hidden></p>
+</div>
+
+<div id="preview" class="card tool-panel" hidden>
+  <h3>Önizleme</h3>
+  <div class="notif-previews">
+    <div class="statusbar"><span class="sb-time">16:03</span><span id="sbIcons"></span></div>
+    <div class="shade">
+      <div class="notif">
+        <span class="notif-icon" id="tinted"></span>
+        <div><div class="notif-app">Uygulaman · şimdi</div><div class="notif-text">Bildirim ikonu böyle görünür.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="accentText">Bildirim rengi (önizleme ve XML için)</label>
+      <div class="color-pair">
+        <input id="accent" type="color" value="#5b2be0" aria-label="Bildirim rengi seç">
+        <input id="accentText" class="field mono" type="text" value="#5B2BE0">
+      </div>
+    </div>
+  </div>
+  <div class="icon-previews" id="sizes"></div>
+  <div class="field-row">
+    <button id="download" type="button" class="btn btn-primary">Zip olarak indir</button>
+    <span id="status" class="field-hint" aria-live="polite"></span>
+  </div>
+</div>
+
+<div class="prose tool-notes">
+  <h2>Neden beyaz siluet?</h2>
+  <p>Android 5.0'dan beri bildirim çubuğundaki küçük ikonun yalnızca saydamlık bilgisi kullanılır; renkler yok sayılır. Renkli, saydamlığı olmayan bir ikon verilirse çubukta beyaz bir kare görünür. Bu araç görselini tek renkli bir siluete çevirir.</p>
+  <h2>Zip içinde neler var?</h2>
+  <ul>
+    <li><code>drawable-mdpi</code> (24 px) ile <code>drawable-xxxhdpi</code> (96 px) arası beş klasörde <code>ic_stat_notification.png</code>.</li>
+    <li>Manifest'e eklenecek satırlar ve renk tanımı: <code>AndroidManifest-snippet.xml</code>.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/zip.js" defer></script>
+<script src="/assets/js/tools/bildirim-ikonu.js" defer></script>
+{% endblock %}

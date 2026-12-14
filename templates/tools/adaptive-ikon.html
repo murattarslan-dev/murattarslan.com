@@ -1,0 +1,68 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <div class="two-col">
+    <div>
+      <span class="field-label">Ön plan katmanı</span>
+      <div class="drop small" id="dropFg">
+        <input id="fileFg" type="file" accept="image/png,image/svg+xml,image/webp" hidden>
+        <p><label for="fileFg" class="link-like">Saydam PNG ya da SVG seç</label> ya da sürükle</p>
+      </div>
+    </div>
+    <div>
+      <span class="field-label">Arka plan katmanı</span>
+      <div class="color-pair">
+        <input id="bg" type="color" value="#5b2be0" aria-label="Arka plan rengi seç">
+        <input id="bgText" class="field mono" type="text" value="#5B2BE0" spellcheck="false">
+        <label class="btn btn-ghost file-btn">Görsel<input id="fileBg" type="file" accept="image/*" hidden></label>
+      </div>
+      <p class="field-hint" id="bgInfo">Düz renk kullanılıyor.</p>
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="scale">Ön plan boyutu: <span id="scaleVal">%61</span></label>
+      <input id="scale" type="range" min="30" max="100" value="61">
+    </div>
+    <label class="check"><input id="safe" type="checkbox" checked> Güvenli alanı göster</label>
+  </div>
+  <p id="warn" class="tool-warn" hidden></p>
+</div>
+
+<div class="card tool-panel">
+  <h3>Başlatıcı maskeleri</h3>
+  <div class="mask-grid" id="masks"></div>
+  <p class="field-hint">Kesikli daire 66 dp'lik güvenli alanı gösterir. Logonun önemli kısmı bu dairenin içinde kalmalı; başlatıcılar dışını kırpabilir ya da hareket efektinde kaydırabilir.</p>
+</div>
+
+<div class="card tool-panel">
+  <div class="field-row scheme-head">
+    <h3>Android 12+ splash ekranı</h3>
+    <label class="check"><input id="splashBg" type="checkbox" checked> İkon arka planı kullan</label>
+  </div>
+  <div class="field-row">
+    <div class="field-inline">
+      <label class="field-label" for="splashColorText">Splash arka plan rengi</label>
+      <div class="color-pair">
+        <input id="splashColor" type="color" value="#ffffff" aria-label="Splash arka plan rengi seç">
+        <input id="splashColorText" class="field mono" type="text" value="#FFFFFF">
+      </div>
+    </div>
+  </div>
+  <div class="splash-wrap"><canvas id="splash" width="260" height="520" aria-label="Splash ekranı önizlemesi"></canvas></div>
+  <p class="field-hint">Android 12 ve sonrasında splash ekranı ikonu, ikonun ortasındaki dairenin (çapın üçte ikisi) dışını kırpar.</p>
+</div>
+
+<div class="card tool-panel">
+  <div class="field-row">
+    <button id="download" type="button" class="btn btn-primary">Katmanları zip olarak indir</button>
+    <span id="status" class="field-hint" aria-live="polite"></span>
+  </div>
+  <p class="field-hint">Zip; ön plan, arka plan ve Android 13 temalı ikon için tek renkli (monochrome) katmanı, ayrıca <code>mipmap-anydpi-v26</code> XML dosyalarını içerir.</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/zip.js" defer></script>
+<script src="/assets/js/tools/adaptive-ikon.js" defer></script>
+{% endblock %}

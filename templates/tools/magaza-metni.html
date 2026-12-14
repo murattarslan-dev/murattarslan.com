@@ -1,0 +1,24 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <div class="segmented" role="radiogroup" aria-label="Mağaza">
+    <button type="button" class="seg active" data-store="play" role="radio" aria-checked="true">Google Play</button>
+    <button type="button" class="seg" data-store="apple" role="radio" aria-checked="false">App Store</button>
+  </div>
+  <div id="fields" class="text-fields"></div>
+</div>
+
+<div class="prose tool-notes">
+  <h2>Bilmekte fayda var</h2>
+  <ul>
+    <li>App Store'daki anahtar kelime alanının sınırı karakter değil 100 bayttır. Türkçe karakterler (ç, ğ, ı, ö, ş, ü) 2 bayt tuttuğu için Türkçe anahtar kelimelerde sığdırabileceğin karakter sayısı azalır.</li>
+    <li>App Store'da uygulama adı ve geliştirici adı zaten aranabilir; bunları anahtar kelimelerde tekrarlamak yer israfıdır. Virgülden sonra boşluk bırakmak da aynı şekilde boşa bayt harcar.</li>
+    <li>Google Play, başlıkta ve ikonda "en iyi", "1 numara", "ücretsiz", "indirim" gibi sıralama ya da fiyat çağrıştıran ifadelere ve emojilere izin vermez.</li>
+    <li>App Store'daki tanıtım metni (promotional text) aramaya etki etmez ama yeni sürüm göndermeden her an değiştirilebilir.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/magaza-metni.js" defer></script>
+{% endblock %}

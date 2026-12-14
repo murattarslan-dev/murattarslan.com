@@ -66,9 +66,9 @@
     <h2>Araçlar</h2>
     <a class="see-all" href="/araclar/">Tümünü gör</a>
   </div>
-  <p class="section-lead">Tarayıcında çalışan geliştirici araçları. Girdiğin veri cihazından çıkmaz.</p>
+  <p class="section-lead">Tarayıcında çalışan geliştirici araçlarından bazıları. Girdiğin veri cihazından çıkmaz.</p>
   <div class="card-grid tools-home">
-    {% for t in tools %}
+    {% for t in tools if t.home %}
     <a class="card tool-card" href="/araclar/{{ t.slug }}/">
       <div class="project-icon">{{ tool_icon(t.icon, 20) }}</div>
       <h3>{{ t.title }}</h3>

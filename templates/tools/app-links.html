@@ -1,0 +1,66 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <div class="segmented" role="radiogroup" aria-label="Platform">
+    <button type="button" class="seg active" data-kind="android" role="radio" aria-checked="true">Android · assetlinks.json</button>
+    <button type="button" class="seg" data-kind="ios" role="radio" aria-checked="false">iOS · apple-app-site-association</button>
+  </div>
+
+  <div id="androidBox">
+    <div class="field-row">
+      <div class="field-inline">
+        <label class="field-label" for="pkg">Paket adı</label>
+        <input id="pkg" class="field mono" type="text" placeholder="com.ornek.uygulama" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="field-inline wide">
+        <label class="field-label" for="sha">SHA-256 parmak izleri (her satıra bir tane)</label>
+        <textarea id="sha" class="field mono" rows="2" spellcheck="false" placeholder="14:6D:E9:83:..."></textarea>
+      </div>
+    </div>
+    <p class="field-hint">Parmak izini <code>keytool -list -v -keystore anahtar.jks</code> ile ya da Play Console'daki "Uygulama imzalama" sayfasından alabilirsin. Play App Signing kullanıyorsan Play'in imza anahtarının parmak izini de ekle.</p>
+  </div>
+
+  <div id="iosBox" hidden>
+    <div class="field-row">
+      <div class="field-inline">
+        <label class="field-label" for="team">Team ID</label>
+        <input id="team" class="field mono" type="text" placeholder="ABCDE12345" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="field-inline">
+        <label class="field-label" for="bundle">Bundle ID</label>
+        <input id="bundle" class="field mono" type="text" placeholder="com.ornek.uygulama" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="field-inline wide">
+        <label class="field-label" for="paths">Yollar (her satıra bir tane, * kullanılabilir)</label>
+        <textarea id="paths" class="field mono" rows="2" spellcheck="false">/siparis/*
+/davet/*</textarea>
+      </div>
+    </div>
+    <label class="check"><input id="webcred" type="checkbox" checked> webcredentials (şifre otomatik doldurma) ekle</label>
+  </div>
+
+  <div class="field-row">
+    <button id="gen" type="button" class="btn btn-ghost">Bu bilgilerden dosya oluştur</button>
+  </div>
+
+  <label class="field-label top-gap" for="json">Dosya içeriği</label>
+  <textarea id="json" class="field mono" rows="12" spellcheck="false" placeholder="Sunucundaki dosyanın içeriğini yapıştır ya da yukarıdan oluştur."></textarea>
+</div>
+
+<div id="out"></div>
+
+<div class="prose tool-notes">
+  <h2>Barındırma kontrol listesi</h2>
+  <ul>
+    <li>Android: <code>https://alanadi.com/.well-known/assetlinks.json</code>. iOS: <code>https://alanadi.com/.well-known/apple-app-site-association</code> (uzantısız).</li>
+    <li>Dosya HTTPS üzerinden, yönlendirme olmadan, 200 koduyla ve <code>Content-Type: application/json</code> ile dönmeli.</li>
+    <li>Android'de <code>intent-filter</code>'a <code>android:autoVerify="true"</code> ekle. iOS'ta Associated Domains yetkisine <code>applinks:alanadi.com</code> yaz.</li>
+    <li>Apple dosyayı kendi CDN'i üzerinden önbelleğe alır; değişikliklerin yansıması zaman alabilir.</li>
+    <li>Bu araç dosyanı senin sunucundan çekmez; içeriği yapıştırman gerekir. Böylece hiçbir istek atılmaz.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/app-links.js" defer></script>
+{% endblock %}
