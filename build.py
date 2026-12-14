@@ -182,6 +182,7 @@ def main():
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=False)
     env.globals["site"] = site
     env.globals["year"] = date.today().year
+    env.globals["tools"] = TOOLS
 
     posts = load_posts()
     all_tags = sorted({t for p in posts for t in p["tags"]})
@@ -219,12 +220,12 @@ def main():
                  "description": "Geliştirdiğim projeler: Flutter ile kurduğum Hanio, markdown tabanlı bu "
                                 "statik site ve CPU üzerinde çalışan niyet tespiti modeli."})
     render("araclar.html", "araclar/index.html", tools=TOOLS,
-           page={"url": "/araclar/", "title": "Araçlar",
+           page={"url": "/araclar/", "title": "Araçlar", "kind": "tools",
                  "description": "Tarayıcıda çalışan geliştirici araçları: SSL pin hesaplayıcı, uygulama ikonu "
                                 "üretici, JWT çözücü ve renk kontrastı denetleyici. Verin cihazından çıkmaz."})
     for t in TOOLS:
         render(f"tools/{t['slug']}.html", f"araclar/{t['slug']}/index.html", tool=t,
-               page={"url": f"/araclar/{t['slug']}/", "title": t["title"],
+               page={"url": f"/araclar/{t['slug']}/", "title": t["title"], "kind": "tool",
                      "description": t["description"]})
 
     # --- Arama indeksi (blog sayfasindaki arama kutusu kullanir) ---
