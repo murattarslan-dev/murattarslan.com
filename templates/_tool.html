@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_icons.html" import tool_icon %}
+{% block content %}
+<section class="page-head tool-head">
+  <p class="overline"><a href="/araclar/">Araçlar</a></p>
+  <h1>{{ tool.title }}</h1>
+  <p class="lead">{{ tool.description }}</p>
+  <p class="privacy-note">{{ tool_icon('lock', 15) }} Tüm işlem tarayıcında yapılır. Girdiğin veri cihazından çıkmaz.</p>
+</section>
+<div class="tool">
+{% block tool %}{% endblock %}
+</div>
+{% endblock %}

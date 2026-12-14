@@ -26,6 +26,28 @@ Benim cevabım şöyle oldu:
 
 Aşağıdaki kararların hepsi bu üç maddeden çıktı.
 
+<!-- etkilesim -->
+<div class="flow" role="group" aria-label="CI/CD akışı">
+<p class="flow-caption">Akışın tamamı. Bir adıma dokunursan arkasındaki kararı görürsün.</p>
+<ol class="flow-steps">
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-1"><span class="flow-num">1</span><span class="flow-title">Commit</span><span class="flow-sub">Her branch'te her commit</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-2"><span class="flow-num">2</span><span class="flow-title">Unit test</span><span class="flow-sub">Otomatik</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-3"><span class="flow-num">3</span><span class="flow-title">Merge request</span><span class="flow-sub">İnsan başlatır</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-4"><span class="flow-num">4</span><span class="flow-title">master</span><span class="flow-sub">Prod kapısı</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-5"><span class="flow-num">5</span><span class="flow-title">Build ve imza</span><span class="flow-sub">Sırlar CI'dan gelir</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-6"><span class="flow-num">6</span><span class="flow-title">Dağıtım</span><span class="flow-sub">Dev ya da prod</span></button></li>
+</ol>
+<div class="flow-details">
+<div class="flow-detail" id="cicd-adim-1"><h4>1. Commit</h4><p>Commit atıldığı anda pipeline başlar. Bu aşamada henüz hiçbir sır kullanılmaz; yalnızca kodun kendisi test edilir.</p><p><a href="#karar-3-her-commit-test-eder-ama-mergei-insan-baslatr">Karar 3</a></p></div>
+<div class="flow-detail" id="cicd-adim-2"><h4>2. Unit test</h4><p>Unit testler her branch'te kendiliğinden çalışır. Test kırılırsa commit'i atan kişiye e-posta gider ve akış burada durur.</p><p><a href="#karar-3-her-commit-test-eder-ama-mergei-insan-baslatr">Karar 3</a></p></div>
+<div class="flow-detail" id="cicd-adim-3"><h4>3. Merge request</h4><p>Commit atmak işin bittiği anlamına gelmez. Bu yüzden merge'i otomatikleştirmedim; hazır olduğuna geliştirici karar verir.</p><p><a href="#karar-3-her-commit-test-eder-ama-mergei-insan-baslatr">Karar 3</a></p></div>
+<div class="flow-detail" id="cicd-adim-4"><h4>4. master</h4><p>CI dosyasındaki tek satırlık koşul sayesinde prod sürüm yalnızca master'dan çıkabilir. Feature branch'ten yanlışlıkla prod çıkma ihtimali yoktur.</p><p><a href="#karar-4-prod-sadece-masterdan-ckar">Karar 4</a></p></div>
+<div class="flow-detail" id="cicd-adim-5"><h4>5. Build ve imza</h4><p>İmza bilgileri ve env değerleri CI variables'tan, dosya olan sırlar Package Registry'den alınır. Android Linux sunucuda, iOS ise Mac'teki Tart sanal makinesinde koşan runner'da derlenir.</p><p><a href="#karar-1-imza-bilgileri-env-degerleri-ve-google-services-dosyalar-repoda-durmaz">Karar 1, 2 ve 6</a></p></div>
+<div class="flow-detail" id="cicd-adim-6"><h4>6. Dağıtım</h4><p>Dev dağıtımında uygulamaya type=Dev argümanı geçilir ve testçi araçları açılır. Paket hangi ortama ait olduğunu build anında öğrenir.</p><p><a href="#karar-5-dev-surum-dev-oldugunu-bilir">Karar 5</a></p></div>
+</div>
+<!-- /etkilesim -->
+</div>
+
 ## Karar 1: İmza bilgileri, env değerleri ve google-services dosyaları repoda durmaz
 
 Özellikle kurumsal ürünlerde ekip sürekli değişir ve bu değişime hazır olmak gerekir. Mevcut geliştirici işten ayrılıp yerine bir başkası geldiğinde akışta hiçbir aksaklık olmamalı.

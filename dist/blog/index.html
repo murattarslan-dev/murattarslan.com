@@ -67,6 +67,7 @@
       <div class="nav-links">
         <a href="/blog/">Blog</a>
         <a href="/projeler/">Projeler</a>
+        <a href="/araclar/">Araçlar</a>
         <a href="/hakkimda/">Hakkımda</a>
         <button id="theme-toggle" aria-label="Tema değiştir" title="Tema değiştir">
           <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
@@ -84,15 +85,21 @@
   <p class="lead">Yazılım, teknoloji ve öğrendiklerim üzerine notlar.</p>
 </section>
 
-
-<div class="tags tag-filter">
-  <span class="tag">agent</span><span class="tag">android</span><span class="tag">açık-kaynak</span><span class="tag">blog</span><span class="tag">ci-cd</span><span class="tag">cloudflare</span><span class="tag">github</span><span class="tag">gitlab</span><span class="tag">güvenlik</span><span class="tag">ios</span><span class="tag">kotlin</span><span class="tag">lisans</span><span class="tag">llm</span><span class="tag">mimari</span><span class="tag">mobil</span><span class="tag">python</span><span class="tag">yazı</span>
+<div class="blog-search">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Yazılarda ara" aria-label="Yazılarda ara" autocomplete="off" spellcheck="false">
 </div>
 
 
+<div class="tags tag-filter" role="group" aria-label="Etikete göre süz">
+  <button type="button" class="tag" data-tag="agent" aria-pressed="false">agent</button><button type="button" class="tag" data-tag="android" aria-pressed="false">android</button><button type="button" class="tag" data-tag="açık-kaynak" aria-pressed="false">açık-kaynak</button><button type="button" class="tag" data-tag="blog" aria-pressed="false">blog</button><button type="button" class="tag" data-tag="ci-cd" aria-pressed="false">ci-cd</button><button type="button" class="tag" data-tag="cloudflare" aria-pressed="false">cloudflare</button><button type="button" class="tag" data-tag="github" aria-pressed="false">github</button><button type="button" class="tag" data-tag="gitlab" aria-pressed="false">gitlab</button><button type="button" class="tag" data-tag="güvenlik" aria-pressed="false">güvenlik</button><button type="button" class="tag" data-tag="ios" aria-pressed="false">ios</button><button type="button" class="tag" data-tag="kotlin" aria-pressed="false">kotlin</button><button type="button" class="tag" data-tag="lisans" aria-pressed="false">lisans</button><button type="button" class="tag" data-tag="llm" aria-pressed="false">llm</button><button type="button" class="tag" data-tag="mimari" aria-pressed="false">mimari</button><button type="button" class="tag" data-tag="mobil" aria-pressed="false">mobil</button><button type="button" class="tag" data-tag="python" aria-pressed="false">python</button><button type="button" class="tag" data-tag="yazı" aria-pressed="false">yazı</button>
+</div>
+
+<p class="search-status" id="search-status" aria-live="polite" hidden></p>
+
 <div class="post-list">
   
-  <a class="card post-row has-cover" href="/blog/bu-blogu-claude-yaziyor/">
+  <a class="card post-row has-cover" href="/blog/bu-blogu-claude-yaziyor/" data-url="/blog/bu-blogu-claude-yaziyor/" data-tags="agent|llm|yazı">
     <div class="post-row-date">14 Aralık 2026</div>
     <div class="post-row-main">
       <h2>Bu blogu artık Claude yazıyor</h2>
@@ -102,7 +109,7 @@
     <img class="post-row-cover" src="/assets/covers/bu-blogu-claude-yaziyor.jpg" alt="Blog yazım akışı: ADR, repo ve Notion kaynaklarından taslağı yazan yapay zekâ, teknik doğruluk kontrolü, uydurma ayrıntının elenmesi ve yayın" width="1200" height="655" loading="lazy">
   </a>
   
-  <a class="card post-row has-cover" href="/blog/mac-olmadan-ios-yayini/">
+  <a class="card post-row has-cover" href="/blog/mac-olmadan-ios-yayini/" data-url="/blog/mac-olmadan-ios-yayini/" data-tags="ios|ci-cd|mobil">
     <div class="post-row-date">16 Kasım 2026</div>
     <div class="post-row-main">
       <h2>Mac'im yok, iOS uygulaması çıkardım</h2>
@@ -112,7 +119,7 @@
     <img class="post-row-cover" src="/assets/covers/mac-olmadan-ios-yayini.jpg" alt="Mac olmadan iOS yayını: GitHub'ın macOS runner'ı, sürüm, imzasız arşiv ve imzalı yükleme adımları, yalnızca son adımda bulunan anahtar, yetki denetimi ve TestFlight'ta dahili test" width="1200" height="655" loading="lazy">
   </a>
   
-  <a class="card post-row has-cover" href="/blog/kod-acik-sunucu-benim/">
+  <a class="card post-row has-cover" href="/blog/kod-acik-sunucu-benim/" data-url="/blog/kod-acik-sunucu-benim/" data-tags="açık-kaynak|lisans|güvenlik">
     <div class="post-row-date">29 Ekim 2026</div>
     <div class="post-row-main">
       <h2>Kod açık, sunucu benim: Tayfam'da GitLab modeli</h2>
@@ -122,7 +129,7 @@
     <img class="post-row-cover" src="/assets/covers/kod-acik-sunucu-benim.jpg" alt="Açık kaynak ve barındırma modeli: public repo ve MIT lisansı, MIT ile AGPL karşılaştırması, ücretli barındırma ve lisans dışında kalan ad ve logo" width="1200" height="655" loading="lazy">
   </a>
   
-  <a class="card post-row has-cover" href="/blog/ajanlara-is-vermek-bir-issue-bir-oturum/">
+  <a class="card post-row has-cover" href="/blog/ajanlara-is-vermek-bir-issue-bir-oturum/" data-url="/blog/ajanlara-is-vermek-bir-issue-bir-oturum/" data-tags="agent|github|mimari">
     <div class="post-row-date">3 Ekim 2026</div>
     <div class="post-row-main">
       <h2>Ajanlara iş vermek: bir issue, bir oturum, bir PR</h2>
@@ -132,7 +139,7 @@
     <img class="post-row-cover" src="/assets/covers/ajanlara-is-vermek-bir-issue-bir-oturum.jpg" alt="Ajanlara iş dağıtma akışı: iş paketi olarak issue, her issue için ayrı alt oturum, PR şablonu, mimari oturumunun incelemesi ve hassas alanlarda insan onayı" width="1200" height="655" loading="lazy">
   </a>
   
-  <a class="card post-row has-cover" href="/blog/bilgisayarimin-basinda-olmadan-surum-cikarmak/">
+  <a class="card post-row has-cover" href="/blog/bilgisayarimin-basinda-olmadan-surum-cikarmak/" data-url="/blog/bilgisayarimin-basinda-olmadan-surum-cikarmak/" data-tags="ci-cd|agent|mobil">
     <div class="post-row-date">1 Eylül 2026</div>
     <div class="post-row-main">
       <h2>Bilgisayarımın başında olmadan sürüm çıkarmak</h2>
@@ -142,7 +149,7 @@
     <img class="post-row-cover" src="/assets/covers/bilgisayarimin-basinda-olmadan-surum-cikarmak.jpg" alt="Claude Code'dan GitLab CI'a, oradan Firebase App Distribution'a uzanan akış: otonom kod üretimi, build / test / deploy adımları ve testçilere dağıtım" width="1200" height="655" loading="lazy">
   </a>
   
-  <a class="card post-row has-cover" href="/blog/en-buyuk-model-en-iyi-sonuc-degil/">
+  <a class="card post-row has-cover" href="/blog/en-buyuk-model-en-iyi-sonuc-degil/" data-url="/blog/en-buyuk-model-en-iyi-sonuc-degil/" data-tags="llm|agent|mimari">
     <div class="post-row-date">23 Ağustos 2026</div>
     <div class="post-row-main">
       <h2>En büyük model, en iyi sonuç değil</h2>
@@ -152,7 +159,7 @@
     <img class="post-row-cover" src="/assets/covers/en-buyuk-model-en-iyi-sonuc-degil.jpg" alt="Tek kompleks LLM ile işi bölüşmüş basit agent'ların karşılaştırması: maliyet, yanıt süresi, yönetim zorluğu ve ölçeklenebilirlik eksenleri" width="1200" height="655" loading="lazy">
   </a>
   
-  <a class="card post-row has-cover" href="/blog/mobil-cicd-mimari/">
+  <a class="card post-row has-cover" href="/blog/mobil-cicd-mimari/" data-url="/blog/mobil-cicd-mimari/" data-tags="ci-cd|gitlab|mobil">
     <div class="post-row-date">15 Ağustos 2026</div>
     <div class="post-row-main">
       <h2>Mobil CI/CD: kurduğum mimari ve verdiğim kararlar</h2>
@@ -162,7 +169,7 @@
     <img class="post-row-cover" src="/assets/covers/mobil-cicd-mimari.jpg" alt="GitLab CI/CD akışı: CI değişken yönetimi ve erişim kontrolü, build / security scan / static analysis adımları ve merge'den prod dağıtımına uzanan pipeline" width="1200" height="655" loading="lazy">
   </a>
   
-  <a class="card post-row has-cover" href="/blog/android-ssl-pinning-pratikte/">
+  <a class="card post-row has-cover" href="/blog/android-ssl-pinning-pratikte/" data-url="/blog/android-ssl-pinning-pratikte/" data-tags="android|kotlin|güvenlik">
     <div class="post-row-date">10 Ağustos 2026</div>
     <div class="post-row-main">
       <h2>Android'de SSL pinning: pratikte neye yarar, neyi kırar</h2>
@@ -172,7 +179,7 @@
     <img class="post-row-cover" src="/assets/covers/android-ssl-pinning-pratikte.jpg" alt="Android'de SSL pinning: MITM saldırısının engellenmesi, Burp/Charles gibi araçların devre dışı kalması ve root'lu cihazda Frida/Xposed ile pinning'in aşılması" width="1200" height="630" loading="lazy">
   </a>
   
-  <a class="card post-row" href="/blog/yeni-blog-yeni-baslangic/">
+  <a class="card post-row" href="/blog/yeni-blog-yeni-baslangic/" data-url="/blog/yeni-blog-yeni-baslangic/" data-tags="blog|cloudflare|python">
     <div class="post-row-date">8 Ağustos 2026</div>
     <div class="post-row-main">
       <h2>Yeni blog, yeni başlangıç</h2>
@@ -233,5 +240,8 @@
       });
     }
   </script>
+  
+<script src="/assets/js/blog.js" defer></script>
+
 </body>
 </html>

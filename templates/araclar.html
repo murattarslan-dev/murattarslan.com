@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_icons.html" import tool_icon %}
+{% block content %}
+<section class="page-head">
+  <p class="overline">Araçlar</p>
+  <h1>Tarayıcıda çalışan araçlar</h1>
+  <p class="lead">Mobil geliştirirken sık ihtiyaç duyduğum küçük araçlar. Hepsi tamamen tarayıcında çalışır; girdiğin hiçbir veri bir sunucuya gönderilmez.</p>
+</section>
+
+<div class="card-grid tools-grid">
+  {% for t in tools %}
+  <a class="card tool-card" href="/araclar/{{ t.slug }}/">
+    <div class="project-icon">{{ tool_icon(t.icon, 20) }}</div>
+    <h3>{{ t.title }}</h3>
+    <p>{{ t.summary }}</p>
+    <span class="project-link">Aç ↗</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

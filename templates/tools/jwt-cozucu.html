@@ -1,0 +1,41 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <label class="field-label" for="token">JWT</label>
+  <textarea id="token" class="field mono" rows="5" spellcheck="false" autocomplete="off"
+    placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+  <p id="err" class="tool-error" role="alert" hidden></p>
+</div>
+
+<div id="result" class="tool-result" aria-live="polite"></div>
+
+<div id="verify" class="card tool-panel" hidden>
+  <h3>İmzayı doğrula</h3>
+  <div id="hmacBox" hidden>
+    <label class="field-label" for="secret">Gizli anahtar (secret)</label>
+    <input id="secret" class="field mono" type="password" spellcheck="false" autocomplete="off">
+    <label class="check"><input id="secretB64" type="checkbox"> Anahtar Base64 kodlu</label>
+  </div>
+  <div id="pubBox" hidden>
+    <label class="field-label" for="pub">Açık anahtar (BEGIN PUBLIC KEY)</label>
+    <textarea id="pub" class="field mono" rows="6" spellcheck="false"></textarea>
+  </div>
+  <div class="field-row">
+    <button id="verifyBtn" type="button" class="btn btn-primary">Doğrula</button>
+    <span id="verifyOut" class="verdict" aria-live="polite"></span>
+  </div>
+</div>
+
+<div class="prose tool-notes">
+  <h2>Bilmekte fayda var</h2>
+  <ul>
+    <li>JWT'nin header ve payload kısmı şifreli değildir, yalnızca Base64URL ile kodlanmıştır. Token'ı ele geçiren herkes içeriği okuyabilir; payload'a gizli bilgi koyma.</li>
+    <li>Çözmek doğrulamak değildir. İçeriğe güvenmeden önce imzayı sunucu tarafında doğrula.</li>
+    <li><code>alg: none</code> taşıyan token'ları hiçbir zaman kabul etme.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/jwt.js" defer></script>
+{% endblock %}

@@ -9,7 +9,7 @@
   <header class="post-head{% if post.cover %} has-cover{% endif %}">
     <div class="card-meta"><time datetime="{{ post.date_iso }}">{{ post.date_h }}</time> · {{ post.reading }} dk okuma</div>
     <h1>{{ post.title }}</h1>
-    <div class="tags">{% for t in post.tags %}<span class="tag">#{{ t }}</span>{% endfor %}</div>
+    <div class="tags">{% for t in post.tags %}<a class="tag" href="/blog/?etiket={{ t | urlencode }}">#{{ t }}</a>{% endfor %}</div>
   </header>
   <div class="prose">
     {{ post.html }}
@@ -43,4 +43,7 @@
     <p class="post-cta">Sorusu ya da yorumu olan <a href="mailto:{{ site.email }}">bana yazabilir</a> 📮</p>
   </footer>
 </article>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/post.js" defer></script>
 {% endblock %}

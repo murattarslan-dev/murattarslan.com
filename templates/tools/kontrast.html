@@ -1,0 +1,47 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <div class="field-row colors">
+    <div class="field-inline">
+      <label class="field-label" for="fgText">Metin rengi</label>
+      <div class="color-pair">
+        <input id="fg" type="color" value="#16151a" aria-label="Metin rengi seç">
+        <input id="fgText" class="field mono" type="text" value="#16151A" spellcheck="false">
+      </div>
+    </div>
+    <button id="swap" type="button" class="btn btn-ghost swap" aria-label="Renkleri yer değiştir" title="Renkleri yer değiştir">⇄</button>
+    <div class="field-inline">
+      <label class="field-label" for="bgText">Arka plan rengi</label>
+      <div class="color-pair">
+        <input id="bg" type="color" value="#f7f5f1" aria-label="Arka plan rengi seç">
+        <input id="bgText" class="field mono" type="text" value="#F7F5F1" spellcheck="false">
+      </div>
+    </div>
+  </div>
+  <p class="field-hint">#RGB, #RRGGBB, #AARRGGBB (Android) ve rgb() biçimleri kabul edilir.</p>
+  <p id="err" class="tool-error" role="alert" hidden></p>
+</div>
+
+<div class="card tool-panel contrast-result">
+  <div class="sample" id="sample">
+    <p class="sample-large">Büyük metin örneği</p>
+    <p class="sample-normal">Normal metin: hızlı kahverengi tilki tembel köpeğin üstünden atlar.</p>
+  </div>
+  <div class="ratio-box">
+    <div class="ratio" id="ratio">-</div>
+    <div class="field-hint">kontrast oranı</div>
+  </div>
+  <div class="checks" id="checks"></div>
+  <div id="suggest"></div>
+  <div id="codes" class="two-col"></div>
+</div>
+
+<div class="prose tool-notes">
+  <h2>Eşikler</h2>
+  <p>WCAG 2'ye göre normal metin için en az 4.5:1 (AA) ya da 7:1 (AAA) gerekir. 24 piksel ve üstü ya da 18.5 piksel ve üstü kalın metin "büyük metin" sayılır; onun için eşikler 3:1 ve 4.5:1'dir. Düğme kenarlığı, ikon gibi arayüz öğeleri için de 3:1 aranır.</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/kontrast.js" defer></script>
+{% endblock %}

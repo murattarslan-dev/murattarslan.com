@@ -1,0 +1,35 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <label class="field-label" for="pem">Sertifika ya da açık anahtar (PEM)</label>
+  <textarea id="pem" class="field mono" rows="9" spellcheck="false"
+    placeholder="-----BEGIN CERTIFICATE-----&#10;MIIF...&#10;-----END CERTIFICATE-----"></textarea>
+  <p class="field-hint">Birden fazla sertifika yapıştırabilirsin (zincir). <code>BEGIN PUBLIC KEY</code> bloğu da kabul edilir.</p>
+
+  <div class="field-row">
+    <label class="file-btn btn btn-ghost">Dosya seç
+      <input id="file" type="file" accept=".pem,.crt,.cer,.der" hidden>
+    </label>
+    <div class="field-inline">
+      <label class="field-label" for="host">Alan adı</label>
+      <input id="host" class="field" type="text" value="api.example.com" spellcheck="false" autocomplete="off">
+    </div>
+    <button id="run" type="button" class="btn btn-primary">Pin hesapla</button>
+  </div>
+  <p id="err" class="tool-error" role="alert" hidden></p>
+</div>
+
+<div id="result" class="tool-result" aria-live="polite"></div>
+
+<div class="prose tool-notes">
+  <h2>Nasıl kullanılır?</h2>
+  <p>Sunucunun sertifikasını almak için şu komutu kullanabilirsin:</p>
+  <pre><code>openssl s_client -connect api.example.com:443 -showcerts &lt;/dev/null</code></pre>
+  <p>Çıktıdaki <code>BEGIN CERTIFICATE</code> bloklarını buraya yapıştır. Her sertifikanın açık anahtarı (SPKI) SHA-256 ile özetlenir ve Base64 olarak gösterilir.</p>
+  <p>Yalnızca yaprak sertifikayı pinlemek, sertifika yenilendiğinde uygulamayı kırabilir. Ara sertifikayı ya da yedek bir anahtarı da eklemek daha güvenli. Ayrıntısını <a href="/blog/android-ssl-pinning-pratikte/">SSL pinning yazısında</a> anlattım.</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/ssl-pin.js" defer></script>
+{% endblock %}

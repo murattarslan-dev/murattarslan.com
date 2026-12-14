@@ -1,0 +1,51 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <div class="drop" id="drop">
+    <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+    <p><strong>Görseli buraya sürükle</strong> ya da <label for="file" class="link-like">dosya seç</label></p>
+    <p class="field-hint">En az 1024×1024 piksel, kare bir PNG ya da SVG en iyi sonucu verir.</p>
+  </div>
+
+  <div class="field-row options">
+    <div class="field-inline">
+      <label class="field-label" for="bg">Arka plan rengi</label>
+      <div class="color-pair">
+        <input id="bg" type="color" value="#ffffff" aria-label="Arka plan rengi seç">
+        <input id="bgText" class="field mono" type="text" value="#FFFFFF" spellcheck="false" aria-label="Arka plan rengi (hex)">
+      </div>
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="pad">Kenar boşluğu: <span id="padVal">%10</span></label>
+      <input id="pad" type="range" min="0" max="30" value="10">
+    </div>
+    <label class="check"><input id="androidBg" type="checkbox" checked> Android ikonlarında da arka planı doldur</label>
+  </div>
+  <p class="field-hint">iOS ikonları saydamlık kabul etmez; arka plan rengi her zaman uygulanır.</p>
+  <p id="err" class="tool-error" role="alert" hidden></p>
+</div>
+
+<div id="preview" class="card tool-panel" hidden>
+  <h3>Önizleme</h3>
+  <div class="icon-previews" id="previews"></div>
+  <div class="field-row">
+    <button id="download" type="button" class="btn btn-primary">Zip olarak indir</button>
+    <span id="status" class="field-hint" aria-live="polite"></span>
+  </div>
+</div>
+
+<div class="prose tool-notes">
+  <h2>Zip içinde neler var?</h2>
+  <ul>
+    <li><code>android/mipmap-*/ic_launcher.png</code> ve <code>ic_launcher_round.png</code>: mdpi (48) ile xxxhdpi (192) arası beş yoğunluk.</li>
+    <li><code>android/playstore-icon.png</code>: Play Store için 512×512.</li>
+    <li><code>ios/AppIcon.appiconset/</code>: iPhone, iPad ve App Store boyutları ile <code>Contents.json</code>. Klasörü Xcode'daki <code>Assets.xcassets</code> içine bırakman yeterli.</li>
+  </ul>
+  <p>Android'in uyarlanabilir (adaptive) ikonları için ön plan ve arka plan katmanlarını ayrıca hazırlamak gerekir. Bu araç klasik ikon setini üretir.</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/zip.js" defer></script>
+<script src="/assets/js/tools/ikon-uretici.js" defer></script>
+{% endblock %}

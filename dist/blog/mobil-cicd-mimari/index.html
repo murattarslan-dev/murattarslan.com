@@ -73,6 +73,7 @@
       <div class="nav-links">
         <a href="/blog/">Blog</a>
         <a href="/projeler/">Projeler</a>
+        <a href="/araclar/">Araçlar</a>
         <a href="/hakkimda/">Hakkımda</a>
         <button id="theme-toggle" aria-label="Tema değiştir" title="Tema değiştir">
           <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
@@ -93,7 +94,7 @@
   <header class="post-head has-cover">
     <div class="card-meta"><time datetime="2026-08-15">15 Ağustos 2026</time> · 5 dk okuma</div>
     <h1>Mobil CI/CD: kurduğum mimari ve verdiğim kararlar</h1>
-    <div class="tags"><span class="tag">#ci-cd</span><span class="tag">#gitlab</span><span class="tag">#mobil</span></div>
+    <div class="tags"><a class="tag" href="/blog/?etiket=ci-cd">#ci-cd</a><a class="tag" href="/blog/?etiket=gitlab">#gitlab</a><a class="tag" href="/blog/?etiket=mobil">#mobil</a></div>
   </header>
   <div class="prose">
     <p>Her ürünün geliştirme aşamasında değişmeyen bir avuç süreç vardır. Test ve dağıtım da bunların başında gelir. Commit sonrası unit testleri çalıştıran, bir hata varsa sürüm çıkmadan haber veren bir yapıya ihtiyacınız var. Sonra uygulamanın derlenmesi, imzalanması, dağıtılması, dağıtım sonrası testçilere haber verilmesi&hellip; Süreç gerçekten uzun ve külfetli.</p>
@@ -108,6 +109,28 @@
 <li><strong>GitLab&rsquo;ın erişim kontrolüne güveniyoruz.</strong> Zaten koda erişimi orada yönetiyoruz; sırları da aynı yerde yönetmek fazladan bir güven varsayımı eklemiyor.</li>
 </ul>
 <p>Aşağıdaki kararların hepsi bu üç maddeden çıktı.</p>
+<!-- etkilesim -->
+<div class="flow" role="group" aria-label="CI/CD akışı">
+<p class="flow-caption">Akışın tamamı. Bir adıma dokunursan arkasındaki kararı görürsün.</p>
+<ol class="flow-steps">
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-1"><span class="flow-num">1</span><span class="flow-title">Commit</span><span class="flow-sub">Her branch'te her commit</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-2"><span class="flow-num">2</span><span class="flow-title">Unit test</span><span class="flow-sub">Otomatik</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-3"><span class="flow-num">3</span><span class="flow-title">Merge request</span><span class="flow-sub">İnsan başlatır</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-4"><span class="flow-num">4</span><span class="flow-title">master</span><span class="flow-sub">Prod kapısı</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-5"><span class="flow-num">5</span><span class="flow-title">Build ve imza</span><span class="flow-sub">Sırlar CI'dan gelir</span></button></li>
+<li><button type="button" class="flow-step" aria-expanded="false" aria-controls="cicd-adim-6"><span class="flow-num">6</span><span class="flow-title">Dağıtım</span><span class="flow-sub">Dev ya da prod</span></button></li>
+</ol>
+<div class="flow-details">
+<div class="flow-detail" id="cicd-adim-1"><h4>1. Commit</h4><p>Commit atıldığı anda pipeline başlar. Bu aşamada henüz hiçbir sır kullanılmaz; yalnızca kodun kendisi test edilir.</p><p><a href="#karar-3-her-commit-test-eder-ama-mergei-insan-baslatr">Karar 3</a></p></div>
+<div class="flow-detail" id="cicd-adim-2"><h4>2. Unit test</h4><p>Unit testler her branch'te kendiliğinden çalışır. Test kırılırsa commit'i atan kişiye e-posta gider ve akış burada durur.</p><p><a href="#karar-3-her-commit-test-eder-ama-mergei-insan-baslatr">Karar 3</a></p></div>
+<div class="flow-detail" id="cicd-adim-3"><h4>3. Merge request</h4><p>Commit atmak işin bittiği anlamına gelmez. Bu yüzden merge'i otomatikleştirmedim; hazır olduğuna geliştirici karar verir.</p><p><a href="#karar-3-her-commit-test-eder-ama-mergei-insan-baslatr">Karar 3</a></p></div>
+<div class="flow-detail" id="cicd-adim-4"><h4>4. master</h4><p>CI dosyasındaki tek satırlık koşul sayesinde prod sürüm yalnızca master'dan çıkabilir. Feature branch'ten yanlışlıkla prod çıkma ihtimali yoktur.</p><p><a href="#karar-4-prod-sadece-masterdan-ckar">Karar 4</a></p></div>
+<div class="flow-detail" id="cicd-adim-5"><h4>5. Build ve imza</h4><p>İmza bilgileri ve env değerleri CI variables'tan, dosya olan sırlar Package Registry'den alınır. Android Linux sunucuda, iOS ise Mac'teki Tart sanal makinesinde koşan runner'da derlenir.</p><p><a href="#karar-1-imza-bilgileri-env-degerleri-ve-google-services-dosyalar-repoda-durmaz">Karar 1, 2 ve 6</a></p></div>
+<div class="flow-detail" id="cicd-adim-6"><h4>6. Dağıtım</h4><p>Dev dağıtımında uygulamaya type=Dev argümanı geçilir ve testçi araçları açılır. Paket hangi ortama ait olduğunu build anında öğrenir.</p><p><a href="#karar-5-dev-surum-dev-oldugunu-bilir">Karar 5</a></p></div>
+</div>
+<!-- /etkilesim -->
+</div>
+
 <h2 id="karar-1-imza-bilgileri-env-degerleri-ve-google-services-dosyalar-repoda-durmaz">Karar 1: İmza bilgileri, env değerleri ve google-services dosyaları repoda durmaz</h2>
 <p>Özellikle kurumsal ürünlerde ekip sürekli değişir ve bu değişime hazır olmak gerekir. Mevcut geliştirici işten ayrılıp yerine bir başkası geldiğinde akışta hiçbir aksaklık olmamalı.</p>
 <p>&ldquo;JKS dosyası kayboldu, önceki geliştiricinin lokalinde kalmış ve silinmiş&rdquo; cümlesi gerçek bir kâbus. Bu cümlenin kurulabildiği her yapı zaten hatalıdır.</p>
@@ -225,5 +248,8 @@
       });
     }
   </script>
+  
+<script src="/assets/js/post.js" defer></script>
+
 </body>
 </html>

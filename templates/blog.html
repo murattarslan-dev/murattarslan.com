@@ -6,15 +6,21 @@
   <p class="lead">Yazılım, teknoloji ve öğrendiklerim üzerine notlar.</p>
 </section>
 
+<div class="blog-search">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Yazılarda ara" aria-label="Yazılarda ara" autocomplete="off" spellcheck="false">
+</div>
+
 {% if all_tags %}
-<div class="tags tag-filter">
-  {% for t in all_tags %}<span class="tag">{{ t }}</span>{% endfor %}
+<div class="tags tag-filter" role="group" aria-label="Etikete göre süz">
+  {% for t in all_tags %}<button type="button" class="tag" data-tag="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
 </div>
 {% endif %}
+<p class="search-status" id="search-status" aria-live="polite" hidden></p>
 
 <div class="post-list">
   {% for p in posts %}
-  <a class="card post-row{% if p.cover %} has-cover{% endif %}" href="{{ p.url }}">
+  <a class="card post-row{% if p.cover %} has-cover{% endif %}" href="{{ p.url }}" data-url="{{ p.url }}" data-tags="{{ p.tags | join('|') }}">
     <div class="post-row-date">{{ p.date_h }}</div>
     <div class="post-row-main">
       <h2>{{ p.title }}</h2>
@@ -27,4 +33,7 @@
   <p>Henüz yazı yok.</p>
   {% endfor %}
 </div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/blog.js" defer></script>
 {% endblock %}

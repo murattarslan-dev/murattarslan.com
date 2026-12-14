@@ -14,6 +14,7 @@ Yazı eklemek için content/posts/ altına front matter'lı bir .md dosyası koy
     ---
     Yazı içeriği markdown olarak...
 """
+import json
 import re
 import shutil
 import struct
@@ -33,6 +34,30 @@ STATIC = ROOT / "static"
 
 MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
              "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+# Tarayicida calisan araclar: (slug, baslik, kisa aciklama, SEO aciklamasi, ikon)
+TOOLS = [
+    {"slug": "ssl-pin", "title": "SSL pin hesaplayıcı",
+     "summary": "Sertifikadan Android ve OkHttp için SHA-256 SPKI pinini üretir.",
+     "description": "PEM ya da DER sertifikadan SHA-256 SPKI pin değerini tarayıcında hesapla; "
+                    "OkHttp CertificatePinner ve Android network_security_config çıktısını al.",
+     "icon": "lock"},
+    {"slug": "ikon-uretici", "title": "Uygulama ikonu üretici",
+     "summary": "Tek görselden Android mipmap ve iOS AppIcon boyutlarını zip olarak indirir.",
+     "description": "Tek bir görselden Android mipmap, Play Store ve iOS AppIcon boyutlarının hepsini "
+                    "tarayıcında üret, zip olarak indir.",
+     "icon": "grid"},
+    {"slug": "jwt-cozucu", "title": "JWT çözücü",
+     "summary": "Token'ı açar, süresini gösterir, imzasını doğrular.",
+     "description": "JWT token'ın header ve payload kısmını tarayıcında çöz; son kullanma tarihini gör, "
+                    "HMAC (HS) ve açık anahtarlı (RS, PS, ES) imzaları doğrula.",
+     "icon": "key"},
+    {"slug": "kontrast", "title": "Renk kontrastı denetleyici",
+     "summary": "İki rengin WCAG kontrast oranını ve Flutter/Android karşılığını verir.",
+     "description": "İki rengin WCAG 2 kontrast oranını hesapla, AA ve AAA sonucunu gör; "
+                    "Flutter Color ve Android renk karşılığını kopyala.",
+     "icon": "contrast"},
+]
 
 TR_MAP = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
 
@@ -102,6 +127,13 @@ def image_size(url_path: str):
     return None
 
 
+def plain_text(html_text: str) -> str:
+    """Arama indeksi icin HTML'den duz metin cikarir."""
+    t = re.sub(r"<pre.*?</pre>", " ", html_text, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", htmllib.unescape(t)).strip()
+
+
 def reading_time(text: str) -> int:
     words = len(re.findall(r"\w+", text))
     return max(1, round(words / 200))
@@ -136,8 +168,9 @@ def load_posts():
             "tags": meta.get("tags", []),
             "slug": slug,
             "url": f"/blog/{slug}/",
-            "html": md_render(body),
-            "reading": reading_time(body),
+            "html": (rendered := md_render(body)),
+            "text": plain_text(rendered),
+            "reading": reading_time(re.sub(r"<!-- etkilesim -->.*?<!-- /etkilesim -->", " ", body, flags=re.S)),
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
     return posts
@@ -185,6 +218,20 @@ def main():
            page={"url": "/projeler/", "title": "Projeler",
                  "description": "Geliştirdiğim projeler: Flutter ile kurduğum Hanio, markdown tabanlı bu "
                                 "statik site ve CPU üzerinde çalışan niyet tespiti modeli."})
+    render("araclar.html", "araclar/index.html", tools=TOOLS,
+           page={"url": "/araclar/", "title": "Araçlar",
+                 "description": "Tarayıcıda çalışan geliştirici araçları: SSL pin hesaplayıcı, uygulama ikonu "
+                                "üretici, JWT çözücü ve renk kontrastı denetleyici. Verin cihazından çıkmaz."})
+    for t in TOOLS:
+        render(f"tools/{t['slug']}.html", f"araclar/{t['slug']}/index.html", tool=t,
+               page={"url": f"/araclar/{t['slug']}/", "title": t["title"],
+                     "description": t["description"]})
+
+    # --- Arama indeksi (blog sayfasindaki arama kutusu kullanir) ---
+    index = [{"t": p["title"], "u": p["url"], "d": p["description"], "g": p["tags"],
+              "x": p["text"]} for p in posts]
+    (DIST / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+
     render("404.html", "404.html",
            page={"url": "/404", "title": "Sayfa bulunamadı", "description": "404", "noindex": True})
 
@@ -217,7 +264,9 @@ def main():
     # guvenilir bir tarih yok, lastmod yazmak yerine hic yazmiyoruz.
     latest = max((p["updated_iso"] for p in posts), default=date.today().isoformat())
     entries = [("/", latest), ("/blog/", latest), ("/hakkimda/", None),
-               ("/projeler/", None)] + [(p["url"], p["updated_iso"]) for p in posts]
+               ("/projeler/", None), ("/araclar/", None)] + \
+        [(f"/araclar/{t['slug']}/", None) for t in TOOLS] + \
+        [(p["url"], p["updated_iso"]) for p in posts]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in entries:
