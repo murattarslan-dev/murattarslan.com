@@ -96,7 +96,7 @@ skill_groups:
 projects:
   - name: Hanio
     description: "Flutter ile geliştirdiğim mobil uygulama. Modüler mimari, tek palet tema sistemi ve nested routing ile kuruldu."
-    link: ""
+    link: "https://hanio.app"
     tags: [Flutter, Dart]
   - name: murattarslan.com
     description: "Bu site. Markdown tabanlı, elle yazılmış bir statik site üreteci ile oluşturuluyor ve Cloudflare Workers üzerinde yayınlanıyor."
@@ -106,3 +106,7 @@ projects:
     description: "Tek bir alanda uzmanlaşmış, CPU üzerinde milisaniyeler içinde yanıt verebilen niyet tespiti ve parametre doldurma modeli. Hedef: fonksiyon çağrılarıyla aksiyon alabilen bir agent."
     link: ""
     tags: [LLM, NLP, WIP]
+  - name: Tayfam
+    description: "Kulüplerin ve arkadaş gruplarının etkinlik, duyuru, soru cevap ve sohbet uygulaması. Go mikroservisleri, Kubernetes, Flutter istemci ve Signal protokolüyle uçtan uca şifreli mesajlaşma. Kod açık ve MIT lisanslı."
+    link: "https://tayfam.app"
+    tags: [Flutter, Go, Kubernetes]
