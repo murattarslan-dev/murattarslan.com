@@ -7,6 +7,34 @@
   <description>Murat Arslan — Software Developer. Android, Kotlin ve Flutter ile mobil geliştirme; uygulama güvenliği, CI/CD ve öğrendiklerim üzerine notlar.</description>
   <language>tr</language>
   <item>
+    <title>Bu blogu artık Claude yazıyor</title>
+    <link>https://www.murattarslan.com/blog/bu-blogu-claude-yaziyor/</link>
+    <guid>https://www.murattarslan.com/blog/bu-blogu-claude-yaziyor/</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Kararları ben veriyorum, yazıya döken Claude. Son yazıların hepsi böyle yazıldı.</description>
+  </item>
+  <item>
+    <title>Mac&#x27;im yok, iOS uygulaması çıkardım</title>
+    <link>https://www.murattarslan.com/blog/mac-olmadan-ios-yayini/</link>
+    <guid>https://www.murattarslan.com/blog/mac-olmadan-ios-yayini/</guid>
+    <pubDate>Mon, 16 Nov 2026 09:00:00 +0300</pubDate>
+    <description>Mac ve iPhone olmadan Flutter uygulamasını GitHub Actions&#x27;ta derleyip imzalamak ve TestFlight&#x27;a yüklemek.</description>
+  </item>
+  <item>
+    <title>Kod açık, sunucu benim: Tayfam&#x27;da GitLab modeli</title>
+    <link>https://www.murattarslan.com/blog/kod-acik-sunucu-benim/</link>
+    <guid>https://www.murattarslan.com/blog/kod-acik-sunucu-benim/</guid>
+    <pubDate>Thu, 29 Oct 2026 09:00:00 +0300</pubDate>
+    <description>Tayfam&#x27;ın kodunu MIT lisansıyla açtım. Kendi sunucunda ücretsiz çalıştırabilirsin, ücret yalnızca benim işlettiğim sunucu için.</description>
+  </item>
+  <item>
+    <title>Ajanlara iş vermek: bir issue, bir oturum, bir PR</title>
+    <link>https://www.murattarslan.com/blog/ajanlara-is-vermek-bir-issue-bir-oturum/</link>
+    <guid>https://www.murattarslan.com/blog/ajanlara-is-vermek-bir-issue-bir-oturum/</guid>
+    <pubDate>Sat, 03 Oct 2026 09:00:00 +0300</pubDate>
+    <description>İşi küçük issue&#x27;lara bölüp her birini ayrı bir ajan oturumuna vermek, kuralları sohbete değil repoya yazmak.</description>
+  </item>
+  <item>
     <title>Bilgisayarımın başında olmadan sürüm çıkarmak</title>
     <link>https://www.murattarslan.com/blog/bilgisayarimin-basinda-olmadan-surum-cikarmak/</link>
     <guid>https://www.murattarslan.com/blog/bilgisayarimin-basinda-olmadan-surum-cikarmak/</guid>

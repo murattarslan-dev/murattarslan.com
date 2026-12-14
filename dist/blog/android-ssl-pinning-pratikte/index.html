@@ -104,28 +104,28 @@
 <h2 id="nasl-kurulur-uc-yaklasm">Nasıl kurulur: üç yaklaşım</h2>
 <h3 id="1-network-security-config-platform-seviyesi">1. Network Security Config (platform seviyesi)</h3>
 <p><code>res/xml/network_security_config.xml</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
 <span class="nt">&lt;network-security-config&gt;</span>
 <span class="w">    </span><span class="nt">&lt;domain-config&gt;</span>
-<span class="w">        </span><span class="nt">&lt;domain</span><span class="w"> </span><span class="na">includeSubdomains=</span><span class="s">&quot;true&quot;</span><span class="nt">&gt;</span>api.example.com<span class="nt">&lt;/domain&gt;</span>
-<span class="w">        </span><span class="nt">&lt;pin-set</span><span class="w"> </span><span class="na">expiration=</span><span class="s">&quot;2027-01-01&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;pin</span><span class="w"> </span><span class="na">digest=</span><span class="s">&quot;SHA-256&quot;</span><span class="nt">&gt;</span>k3XnEYQCK79AtL9GYnT/nyhsabas+HrbBg==<span class="nt">&lt;/pin&gt;</span>
-<span class="w">            </span><span class="nt">&lt;pin</span><span class="w"> </span><span class="na">digest=</span><span class="s">&quot;SHA-256&quot;</span><span class="nt">&gt;</span>YEDEK_ANAHTARIN_HASHI=<span class="nt">&lt;/pin&gt;</span>
+<span class="w">        </span><span class="nt">&lt;domain</span><span class="w"> </span><span class="na">includeSubdomains=</span><span class="s">"true"</span><span class="nt">&gt;</span>api.example.com<span class="nt">&lt;/domain&gt;</span>
+<span class="w">        </span><span class="nt">&lt;pin-set</span><span class="w"> </span><span class="na">expiration=</span><span class="s">"2027-01-01"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;pin</span><span class="w"> </span><span class="na">digest=</span><span class="s">"SHA-256"</span><span class="nt">&gt;</span>k3XnEYQCK79AtL9GYnT/nyhsabas+HrbBg==<span class="nt">&lt;/pin&gt;</span>
+<span class="w">            </span><span class="nt">&lt;pin</span><span class="w"> </span><span class="na">digest=</span><span class="s">"SHA-256"</span><span class="nt">&gt;</span>YEDEK_ANAHTARIN_HASHI=<span class="nt">&lt;/pin&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/pin-set&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/domain-config&gt;</span>
 <span class="nt">&lt;/network-security-config&gt;</span>
 </code></pre></div>
 
 <p>Manifest&rsquo;te bağlıyorsun:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&lt;application</span><span class="w"> </span><span class="na">android:networkSecurityConfig=</span><span class="s">&quot;@xml/network_security_config&quot;</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;application</span><span class="w"> </span><span class="na">android:networkSecurityConfig=</span><span class="s">"@xml/network_security_config"</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="nt">&gt;</span>
 </code></pre></div>
 
 <p>Avantajı: tek yerde tanımlıyorsun, sistem trust manager&rsquo;ını kullanan bütün istemcileri kapsıyor. Kod yazmıyorsun.</p>
 <p>Buradaki <code>expiration</code> alanı bence en değerli detay: o tarih geçtiğinde pinning <strong>kontrol edilmez hale geliyor</strong>. Kulağa güvenlik açığı gibi geliyor, ama aslında bilinçli bir tasarım: pinlerin eskidiği ve senin güncelleme çıkaramadığın bir durumda uygulamanın tamamen çalışmaz hale gelmesini engelliyor. Bunu bir kaza değil, <strong>sigorta</strong> olarak düşün.</p>
 <h3 id="2-okhttp-certificatepinner-kod-seviyesi">2. OkHttp CertificatePinner (kod seviyesi)</h3>
 <div class="highlight"><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pinner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CertificatePinner</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;api.example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sha256/k3XnEYQCK79AtL9GYnT/nyhsabas+HrbBg==&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;api.example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sha256/YEDEK_ANAHTARIN_HASHI=&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">"api.example.com"</span><span class="p">,</span><span class="w"> </span><span class="s">"sha256/k3XnEYQCK79AtL9GYnT/nyhsabas+HrbBg=="</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">"api.example.com"</span><span class="p">,</span><span class="w"> </span><span class="s">"sha256/YEDEK_ANAHTARIN_HASHI="</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
 
 <span class="kd">val</span><span class="w"> </span><span class="nv">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OkHttpClient</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
@@ -139,28 +139,28 @@
 <p>Yukarıdaki iki yol sertifikanın <strong>özetini</strong> gömüyor. Bir üçüncü yol daha var: sertifikanın <strong>kendisini</strong> uygulamaya koyup güven zincirini doğrudan oradan kurmak. Kurumsal projelerde sık karşılaşılan bir durumda (API&rsquo;yi kendi iç CA&rsquo;nızla imzalıyorsanız) pratikte tek makul yol bu, çünkü cihazdaki kök sertifika listesinde sizin CA&rsquo;nız zaten yok.</p>
 <p>Sertifikayı <code>res/raw/api_ca.crt</code> olarak koyuyorsun (PEM ya da DER olabilir), sonra Network Security Config&rsquo;te güven çıpası olarak gösteriyorsun:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;domain-config&gt;</span>
-<span class="w">    </span><span class="nt">&lt;domain</span><span class="w"> </span><span class="na">includeSubdomains=</span><span class="s">&quot;true&quot;</span><span class="nt">&gt;</span>api.example.com<span class="nt">&lt;/domain&gt;</span>
+<span class="w">    </span><span class="nt">&lt;domain</span><span class="w"> </span><span class="na">includeSubdomains=</span><span class="s">"true"</span><span class="nt">&gt;</span>api.example.com<span class="nt">&lt;/domain&gt;</span>
 <span class="w">    </span><span class="nt">&lt;trust-anchors&gt;</span>
-<span class="w">        </span><span class="nt">&lt;certificates</span><span class="w"> </span><span class="na">src=</span><span class="s">&quot;@raw/api_ca&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;certificates</span><span class="w"> </span><span class="na">src=</span><span class="s">"@raw/api_ca"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/trust-anchors&gt;</span>
 <span class="nt">&lt;/domain-config&gt;</span>
 </code></pre></div>
 
 <p>Bu tanım o alan adı için cihazdaki bütün kök sertifika listesini devre dışı bırakıp yerine tek bir otorite koyuyor. Platform CA&rsquo;larını da korumak istiyorsan ikisini birlikte yazabiliyorsun:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;trust-anchors&gt;</span>
-<span class="w">    </span><span class="nt">&lt;certificates</span><span class="w"> </span><span class="na">src=</span><span class="s">&quot;@raw/api_ca&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;certificates</span><span class="w"> </span><span class="na">src=</span><span class="s">&quot;system&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;certificates</span><span class="w"> </span><span class="na">src=</span><span class="s">"@raw/api_ca"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;certificates</span><span class="w"> </span><span class="na">src=</span><span class="s">"system"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/trust-anchors&gt;</span>
 </code></pre></div>
 
 <p>Aynı şeyi kod tarafında kurmak istersen (<code>com.squareup.okhttp3:okhttp-tls</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">ca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">resources</span><span class="p">.</span><span class="na">openRawResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">raw</span><span class="p">.</span><span class="na">api_ca</span><span class="p">).</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">-&gt;</span>
-<span class="w">    </span><span class="n">CertificateFactory</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="s">&quot;X.509&quot;</span><span class="p">).</span><span class="na">generateCertificate</span><span class="p">(</span><span class="n">input</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">X509Certificate</span>
+<span class="w">    </span><span class="n">CertificateFactory</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="s">"X.509"</span><span class="p">).</span><span class="na">generateCertificate</span><span class="p">(</span><span class="n">input</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">X509Certificate</span>
 <span class="p">}</span>
 
 <span class="kd">val</span><span class="w"> </span><span class="nv">certs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HandshakeCertificates</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="na">addTrustedCertificate</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-<span class="w">    </span><span class="c1">// .addPlatformTrustedCertificates()  // genel CA&#39;lar da gerekiyorsa</span>
+<span class="w">    </span><span class="c1">// .addPlatformTrustedCertificates()  // genel CA'lar da gerekiyorsa</span>
 <span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
 
 <span class="kd">val</span><span class="w"> </span><span class="nv">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OkHttpClient</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
@@ -255,7 +255,7 @@
 <div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">client</span><span class="p">.</span><span class="na">newCall</span><span class="p">(</span><span class="n">request</span><span class="p">).</span><span class="na">execute</span><span class="p">()</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">SSLPeerUnverifiedException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">Firebase</span><span class="p">.</span><span class="na">crashlytics</span><span class="p">.</span><span class="na">log</span><span class="p">(</span><span class="s">&quot;pin_failure host=</span><span class="si">${</span><span class="n">request</span><span class="p">.</span><span class="na">url</span><span class="p">.</span><span class="na">host</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Firebase</span><span class="p">.</span><span class="na">crashlytics</span><span class="p">.</span><span class="na">log</span><span class="p">(</span><span class="s">"pin_failure host=</span><span class="si">${</span><span class="n">request</span><span class="p">.</span><span class="na">url</span><span class="p">.</span><span class="na">host</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
 <span class="w">    </span><span class="n">Firebase</span><span class="p">.</span><span class="na">crashlytics</span><span class="p">.</span><span class="na">recordException</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
 <span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span>
 <span class="p">}</span>

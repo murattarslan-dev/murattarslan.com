@@ -102,9 +102,9 @@
 </ul>
 <h2 id="nasl-calsyor">Nasıl çalışıyor?</h2>
 <p>Yazılar <code>content/posts/</code> klasöründe birer markdown dosyası. Küçük bir Python betiği bunları okuyup Jinja2 şablonlarıyla HTML&rsquo;e çeviriyor:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="n">CONTENT</span> <span class="o">/</span> <span class="s2">&quot;posts&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.md&quot;</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="n">CONTENT</span> <span class="o">/</span> <span class="s2">"posts"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.md"</span><span class="p">):</span>
     <span class="n">meta</span><span class="p">,</span> <span class="n">body</span> <span class="o">=</span> <span class="n">parse_front_matter</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
-    <span class="n">html</span> <span class="o">=</span> <span class="n">markdown</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;fenced_code&quot;</span><span class="p">])</span>
+    <span class="n">html</span> <span class="o">=</span> <span class="n">markdown</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">[</span><span class="s2">"fenced_code"</span><span class="p">])</span>
 </code></pre></div>
 
 <p>Çıktı <code>dist/</code> klasörüne gidiyor ve <strong>Cloudflare Workers</strong> static assets olarak yayınlanıyor. Dünyanın her yerinde, uçta (edge) sunuluyor; Türkiye&rsquo;den de, Japonya&rsquo;dan da milisaniyeler içinde açılıyor.</p>

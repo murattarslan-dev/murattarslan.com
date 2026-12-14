@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac'im yok, iOS uygulaması çıkardım · Murat Arslan</title>
+  <meta name="description" content="Mac ve iPhone olmadan Flutter uygulamasını GitHub Actions'ta derleyip imzalamak ve TestFlight'a yüklemek.">
+  <meta name="author" content="Murat Arslan">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101013">
+  <link rel="canonical" href="https://www.murattarslan.com/blog/mac-olmadan-ios-yayini/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Murat Arslan" href="/rss.xml">
+
+  <meta property="og:site_name" content="Murat Arslan">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mac'im yok, iOS uygulaması çıkardım">
+  <meta property="og:description" content="Mac ve iPhone olmadan Flutter uygulamasını GitHub Actions'ta derleyip imzalamak ve TestFlight'a yüklemek.">
+  <meta property="og:url" content="https://www.murattarslan.com/blog/mac-olmadan-ios-yayini/">
+  
+  
+  <meta property="og:image" content="https://www.murattarslan.com/assets/covers/mac-olmadan-ios-yayini.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="655">
+  <meta property="og:image:alt" content="Mac olmadan iOS yayını: GitHub'ın macOS runner'ı, sürüm, imzasız arşiv ve imzalı yükleme adımları, yalnızca son adımda bulunan anahtar, yetki denetimi ve TestFlight'ta dahili test">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mac'im yok, iOS uygulaması çıkardım">
+  <meta name="twitter:description" content="Mac ve iPhone olmadan Flutter uygulamasını GitHub Actions'ta derleyip imzalamak ve TestFlight'a yüklemek.">
+  <meta name="twitter:image" content="https://www.murattarslan.com/assets/covers/mac-olmadan-ios-yayini.jpg">
+  <meta name="twitter:image:alt" content="Mac olmadan iOS yayını: GitHub'ın macOS runner'ı, sürüm, imzasız arşiv ve imzalı yükleme adımları, yalnızca son adımda bulunan anahtar, yetki denetimi ve TestFlight'ta dahili test">
+  
+  
+  <meta property="article:published_time" content="2026-11-16">
+  <meta property="article:modified_time" content="2026-11-16">
+  <meta property="article:author" content="Murat Arslan">
+  <meta property="article:tag" content="ios">
+  <meta property="article:tag" content="ci-cd">
+  <meta property="article:tag" content="mobil">
+  
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"Mac\u0027im yok, iOS uygulamas\u0131 \u00e7\u0131kard\u0131m","datePublished":"2026-11-16","dateModified":"2026-11-16","inLanguage":"tr-TR","image":"https://www.murattarslan.com/assets/covers/mac-olmadan-ios-yayini.jpg","author":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com","sameAs":["https://github.com/murattarslan-dev","https://www.linkedin.com/in/murattarslan"]},"publisher":{"@type":"Person","name":"Murat Arslan","url":"https://www.murattarslan.com"},"description":"Mac ve iPhone olmadan Flutter uygulamas\u0131n\u0131 GitHub Actions\u0027ta derleyip imzalamak ve TestFlight\u0027a y\u00fcklemek.","keywords":"ios, ci-cd, mobil","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.murattarslan.com/blog/mac-olmadan-ios-yayini/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://www.murattarslan.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.murattarslan.com/blog/"},{"@type":"ListItem","position":3,"name":"Mac\u0027im yok, iOS uygulamas\u0131 \u00e7\u0131kard\u0131m","item":"https://www.murattarslan.com/blog/mac-olmadan-ios-yayini/"}]}
+  </script>
+  
+  
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>
+    (function(){
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch(e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a class="logo" href="/">MA<span class="logo-dot">.</span></a>
+      <div class="nav-links">
+        <a href="/blog/">Blog</a>
+        <a href="/projeler/">Projeler</a>
+        <a href="/hakkimda/">Hakkımda</a>
+        <button id="theme-toggle" aria-label="Tema değiştir" title="Tema değiştir">
+          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+  
+<article class="post">
+  
+  <figure class="post-cover">
+    <img src="/assets/covers/mac-olmadan-ios-yayini.jpg" alt="Mac olmadan iOS yayını: GitHub'ın macOS runner'ı, sürüm, imzasız arşiv ve imzalı yükleme adımları, yalnızca son adımda bulunan anahtar, yetki denetimi ve TestFlight'ta dahili test" width="1200" height="655" fetchpriority="high" decoding="async">
+  </figure>
+  
+  <header class="post-head has-cover">
+    <div class="card-meta"><time datetime="2026-11-16">16 Kasım 2026</time> · 3 dk okuma</div>
+    <h1>Mac'im yok, iOS uygulaması çıkardım</h1>
+    <div class="tags"><span class="tag">#ios</span><span class="tag">#ci-cd</span><span class="tag">#mobil</span></div>
+  </header>
+  <div class="prose">
+    <p>Bilgisayarımın başında olmadan sürüm çıkarmayı yazmıştım. Bu kez durum daha da ileri: elimde bir Mac yok, bir iPhone da yok.</p>
+<p>Yine de Tayfam&rsquo;ın iOS sürümü TestFlight&rsquo;ta.</p>
+<h2 id="derleme-yeri-githubn-macos-runner">Derleme yeri: GitHub&rsquo;ın macOS runner&rsquo;ı</h2>
+<p>Xcode yalnızca macOS&rsquo;ta çalışıyor, ama o macOS&rsquo;un benim olması gerekmiyor. GitHub Actions&rsquo;ın macOS runner&rsquo;ları bu iş için yeterli.</p>
+<p>İki şeyi sabitledim: runner imajını ve Xcode sürümünü. İkisi de iş akışında tek bir yerde yazıyor, <code>latest</code> kullanmıyorum. Flutter sürümü de CI&rsquo;dakiyle aynı.</p>
+<p>Bir gün derleme kırılırsa, sebebin benim kodum mu yoksa değişen bir araç mı olduğunu bilmek istiyorum.</p>
+<h2 id="uc-is-tek-anahtar">Üç iş, tek anahtar</h2>
+<p>Yayın iş akışı yalnızca <code>main</code>&lsquo;e birleşmede çalışıyor ve üç ayrı işe bölünüyor:</p>
+<ol>
+<li><strong>surum:</strong> Sürüm adını ve derleme numarasını hesaplıyor. Hiçbir secret görmüyor.</li>
+<li><strong>arsiv:</strong> İmzasız bir <code>.xcarchive</code> üretiyor. Flutter, eklentiler ve bağımlılıklar burada çalışıyor; App Store Connect anahtarını görmüyor.</li>
+<li><strong>yukle:</strong> Kod indirmiyor, bağımlılık kurmuyor. Yalnızca arşivi alıyor, imzalıyor ve TestFlight&rsquo;a yüklüyor.</li>
+</ol>
+<p>Ayrımın sebebi basit. Üçüncü taraf kodunun çalıştığı yerde anahtar yok, anahtarın olduğu yerde üçüncü taraf kodu yok.</p>
+<p>Anahtar yalnızca <code>testflight</code> adlı bir GitHub ortamında duruyor ve o ortam yalnızca <code>main</code> dalına açık.</p>
+<h2 id="derleme-numaras-iki-magazada-ayn">Derleme numarası iki mağazada aynı</h2>
+<p>Derleme numarası, <code>main</code> dalındaki birinci ebeveyn commit sayısına 1000 eklenerek bulunuyor. Android&rsquo;deki <code>versionCode</code> da aynı formülle hesaplanıyor.</p>
+<p>Böylece aynı commit, Play&rsquo;de ve TestFlight&rsquo;ta aynı numarayı taşıyor. Bir hata raporu geldiğinde hangi koddan söz ettiğimi bilmem için tek bir sayı yetiyor.</p>
+<h2 id="fastlane-yok">fastlane yok</h2>
+<p>iOS yayını denince akla ilk fastlane geliyor. Kullanmadım.</p>
+<p>Yalnızca Xcode&rsquo;un kendi araçları var: <code>xcodebuild</code> ve <code>xcrun</code>. Üçüncü taraf bir yükleme Action&rsquo;ı da yok. Her yeni araç, tedarik zincirinde bir halka daha demek.</p>
+<p>İmzayı Xcode&rsquo;un otomatik, bulutta yönetilen dağıtım sertifikasına bıraktım. Sertifika ve profil runner&rsquo;a kalıcı olarak yazılmıyor.</p>
+<h2 id="yetkiler-tuzag">Yetkiler tuzağı</h2>
+<p>En çok vakit aldığım yer burası oldu.</p>
+<p>İmzasız bir arşivde yetkiler (entitlements) yok. Dışa aktarım sırasında da kendiliğinden eklenmiyorlar. Sonuç: imzalı, yüklenmiş, ama Apple ile girişi ya da push&rsquo;u çalışmayan bir uygulama.</p>
+<p>Çözümü iki adıma böldüm. <code>arsiv</code> işi uygulamayı sertifikasız olarak imzalayıp yetki dosyasını arşive işliyor. <code>yukle</code> işi ise yüklemeden önce, imzalı uygulamada beklenen her yetkinin aynı değerle bulunduğunu denetliyor.</p>
+<p>Bir yetki eksikse yükleme yapılmıyor. Yetkisi eksik bir derleme TestFlight&rsquo;a hiç ulaşmıyor.</p>
+<h2 id="anahtarn-rolu">Anahtarın rolü</h2>
+<p>İlk denemede App Manager rolündeki bir anahtarla imzalamaya çalıştım. Bulut imzası buna izin vermedi; Admin rolü gerekiyormuş.</p>
+<p>Admin anahtarı geniş bir yetki. Bu yüzden hasarı sınırlamaya odaklandım: anahtar yalnızca o ortamda, yalnızca <code>main</code>&lsquo;den, yalnızca üçüncü taraf kodu çalıştırmayan işte.</p>
+<h2 id="cihazsz-dogrulama">Cihazsız doğrulama</h2>
+<p>Simülatörde doğrulanabilen her şey CI&rsquo;da. Her PR&rsquo;da imzasız bir simülatör derlemesi alınıyor ve Swift testleri çalışıyor.</p>
+<p>Push, kamera, uygulama bütünlüğü gibi simülatörde tam çalışmayan şeyler yalnızca TestFlight&rsquo;taki gerçek bir cihazda doğrulanabiliyor. Her aşamanın iş kaydında, dahili test kullanıcısının izleyeceği kısa bir kontrol listesi var.</p>
+<p>Çökme kayıtları için ayrı bir paket eklemedim. dSYM dosyaları yüklemeyle App Store Connect&rsquo;e gidiyor; TestFlight&rsquo;ın kendi çökme kayıtları yetiyor.</p>
+<h2 id="asama-asama">Aşama aşama</h2>
+<p>iOS&rsquo;u tek seferde değil, aşamalarla getiriyorum. Önce derlenen ve açılan bir uygulama, sonra yetenekler tek tek: Apple ile giriş, push, Universal Links, uygulama bütünlüğü, uçtan uca şifreleme.</p>
+<p>İlk derlemeler yalnızca dahili test kullanıcılarına gidiyor; onlar Apple incelemesi beklemiyor. Harici test ve App Store için Apple ile girişin hazır olması şart: Apple, üçüncü taraf girişi sunan uygulamalardan kendi girişini de istiyor.</p>
+<h2 id="geriye-kalan">Geriye kalan</h2>
+<p>Mac almam gerekmedi.</p>
+<p>Test için bir iPhone&rsquo;a ihtiyacım var. O da benim cebimde olmak zorunda değil.</p>
+  </div>
+  
+  <div class="post-share">
+    <span class="post-share-label">Bu yazıyı paylaş</span>
+    <div class="share-actions">
+      <a class="share-btn" href="https://x.com/intent/tweet?text=Mac%27im%20yok%2C%20iOS%20uygulamas%C4%B1%20%C3%A7%C4%B1kard%C4%B1m&amp;url=https%3A//www.murattarslan.com/blog/mac-olmadan-ios-yayini/"
+         target="_blank" rel="noopener" aria-label="X'te paylaş" title="X'te paylaş">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.63l-5.2-6.8-5.94 6.8H1.73l7.49-8.57L1.06 2.25h6.8l4.71 6.22 5.67-6.22Zm-1.16 17.52h1.83L7.09 4.13H5.13l11.95 15.64Z"/></svg>
+      </a>
+      <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.murattarslan.com/blog/mac-olmadan-ios-yayini/"
+         target="_blank" rel="noopener" aria-label="LinkedIn'de paylaş" title="LinkedIn'de paylaş">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      </a>
+      <a class="share-btn" href="https://wa.me/?text=Mac%27im%20yok%2C%20iOS%20uygulamas%C4%B1%20%C3%A7%C4%B1kard%C4%B1m%20https%3A//www.murattarslan.com/blog/mac-olmadan-ios-yayini/"
+         target="_blank" rel="noopener" aria-label="WhatsApp'ta paylaş" title="WhatsApp'ta paylaş">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.69 8.21-8.23 8.21z"/><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.13-.42-2.15-1.33-.8-.71-1.33-1.59-1.49-1.89-.15-.3-.02-.46.13-.61.15-.15.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.46 0 1.45 1.06 2.85 1.21 3.05.15.2 2.05 3.13 4.96 4.27 2.42.95 2.91.76 3.44.71.52-.05 1.69-.69 1.93-1.36.24-.67.24-1.24.17-1.36-.07-.12-.27-.19-.57-.34z"/></svg>
+      </a>
+      <button class="share-btn" id="copy-link" type="button" data-url="https://www.murattarslan.com/blog/mac-olmadan-ios-yayini/"
+              aria-label="Bağlantıyı kopyala" title="Bağlantıyı kopyala">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9.7 14.3l4.6-4.6"/><path d="M11.6 7.6l1.7-1.7a3.7 3.7 0 0 1 5.2 5.2l-1.7 1.7"/><path d="M12.4 16.4l-1.7 1.7a3.7 3.7 0 0 1-5.2-5.2l1.7-1.7"/></svg>
+        <span class="copied-tip" aria-hidden="true">Kopyalandı</span>
+      </button>
+    </div>
+  </div>
+
+  <footer class="post-footer">
+    <a class="btn btn-ghost" href="/blog/">← Tüm yazılar</a>
+    <p class="post-cta">Sorusu ya da yorumu olan <a href="mailto:murattarslan.dev@gmail.com">bana yazabilir</a> 📮</p>
+  </footer>
+</article>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Murat Arslan · <a href="/rss.xml">RSS</a></p>
+      <div class="footer-social">
+        <a href="https://github.com/murattarslan-dev" rel="me noopener" target="_blank" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/murattarslan" rel="me noopener" target="_blank" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="mailto:murattarslan.dev@gmail.com" aria-label="E-posta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function(){
+      var dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e) {}
+    });
+
+    var copyBtn = document.getElementById('copy-link');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(){
+        var url = copyBtn.getAttribute('data-url') || location.href;
+        var done = function(){
+          copyBtn.classList.add('copied');
+          setTimeout(function(){ copyBtn.classList.remove('copied'); }, 1800);
+        };
+        var fallback = function(){
+          var ta = document.createElement('textarea');
+          ta.value = url; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch(e) {}
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

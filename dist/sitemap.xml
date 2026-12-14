@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.murattarslan.com/</loc><lastmod>2026-09-01</lastmod></url>
-  <url><loc>https://www.murattarslan.com/blog/</loc><lastmod>2026-09-01</lastmod></url>
+  <url><loc>https://www.murattarslan.com/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://www.murattarslan.com/blog/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://www.murattarslan.com/hakkimda/</loc></url>
   <url><loc>https://www.murattarslan.com/projeler/</loc></url>
+  <url><loc>https://www.murattarslan.com/blog/bu-blogu-claude-yaziyor/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://www.murattarslan.com/blog/mac-olmadan-ios-yayini/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://www.murattarslan.com/blog/kod-acik-sunucu-benim/</loc><lastmod>2026-10-29</lastmod></url>
+  <url><loc>https://www.murattarslan.com/blog/ajanlara-is-vermek-bir-issue-bir-oturum/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://www.murattarslan.com/blog/bilgisayarimin-basinda-olmadan-surum-cikarmak/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://www.murattarslan.com/blog/en-buyuk-model-en-iyi-sonuc-degil/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://www.murattarslan.com/blog/mobil-cicd-mimari/</loc><lastmod>2026-08-15</lastmod></url>
