@@ -164,7 +164,7 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html_out, encoding="utf-8")
 
-    render("index.html", "index.html", posts=posts[:4],
+    render("index.html", "index.html", posts=posts[:3],
            page={"url": "/", "title": None, "description": site["description"]})
     render("blog.html", "blog/index.html", posts=posts, all_tags=all_tags,
            page={"url": "/blog/", "title": "Blog",
