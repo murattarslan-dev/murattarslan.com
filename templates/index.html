@@ -69,8 +69,8 @@
   <p class="section-lead">Tarayıcında çalışan geliştirici araçlarından bazıları. Girdiğin veri cihazından çıkmaz.</p>
   <div class="card-grid tools-home">
     {% for t in tools if t.home %}
-    <a class="card tool-card" href="/araclar/{{ t.slug }}/">
-      <div class="project-icon">{{ tool_icon(t.icon, 20) }}</div>
+    <a class="card tool-card{% if t.cover %} has-cover{% endif %}" href="/araclar/{{ t.slug }}/">
+      {% if t.cover %}<img class="post-card-cover" src="{{ t.cover }}" alt="{{ t.cover_alt }}" width="{{ t.cover_w }}" height="{{ t.cover_h }}" loading="lazy">{% else %}<div class="project-icon">{{ tool_icon(t.icon, 20) }}</div>{% endif %}
       <h3>{{ t.title }}</h3>
       <p>{{ t.summary }}</p>
     </a>

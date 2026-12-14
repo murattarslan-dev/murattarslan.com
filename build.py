@@ -61,22 +61,22 @@ TOOLS = [
      "summary": "Android yoğunlukları ve iOS ölçekleri arasında birim çevirir.",
      "description": "dp, px, sp ve pt değerlerini Android yoğunluk grupları (mdpi ile xxxhdpi) ve iOS "
                     "ölçekleri (@1x, @2x, @3x) arasında çevir; yazı ölçeğini de hesaba kat."},
-    {"slug": "qr-kod", "group": "kod", "icon": "qr",
+    {"slug": "qr-kod", "group": "kod", "home": True, "icon": "qr",
      "title": "QR kod üretici",
      "summary": "Test linkini ya da deep link'i telefona QR kodla aktarır.",
      "description": "Bağlantı, deep link ya da metin için QR kod üret; hata düzeltme seviyesini ve "
                     "renkleri seç, PNG ya da SVG olarak indir."},
-    {"slug": "magaza-gorselleri", "group": "magaza", "home": True, "icon": "crop",
+    {"slug": "magaza-gorselleri", "group": "magaza", "icon": "crop",
      "title": "Mağaza görseli kırpıcı",
      "summary": "Görseli Google Play ve App Store'un her medya alanı için doğru boyuta kırpar.",
      "description": "Ekran görüntülerini ve tanıtım görsellerini Google Play ile App Store'un her medya alanının "
                     "istediği boyuta tarayıcında kırp; telefon, tablet, saat, TV ve öne çıkan görsel dahil."},
-    {"slug": "magaza-metni", "group": "magaza", "home": True, "icon": "text",
+    {"slug": "magaza-metni", "group": "magaza", "icon": "text",
      "title": "Mağaza metni sayacı",
      "summary": "Play ve App Store metin alanlarının karakter sınırlarını denetler.",
      "description": "Google Play ve App Store mağaza metinlerinin karakter sayısını sınırlarla karşılaştır; "
                     "anahtar kelime ve başlık uyarılarını gör."},
-    {"slug": "ikon-uretici", "group": "gorsel", "home": True, "icon": "grid",
+    {"slug": "ikon-uretici", "group": "gorsel", "icon": "grid",
      "title": "Uygulama ikonu üretici",
      "summary": "Tek görselden Android mipmap ve iOS AppIcon boyutlarını zip olarak indirir.",
      "description": "Tek bir görselden Android mipmap, Play Store ve iOS AppIcon boyutlarının hepsini "
@@ -106,7 +106,7 @@ TOOLS = [
      "summary": "İki rengin WCAG kontrast oranını ve Flutter/Android karşılığını verir.",
      "description": "İki rengin WCAG 2 kontrast oranını hesapla, AA ve AAA sonucunu gör; "
                     "Flutter Color ve Android renk karşılığını kopyala."},
-    {"slug": "ssl-pin", "group": "guvenlik", "home": True, "icon": "lock",
+    {"slug": "ssl-pin", "group": "guvenlik", "icon": "lock",
      "title": "SSL pin hesaplayıcı",
      "summary": "Sertifikadan Android ve OkHttp için SHA-256 SPKI pinini üretir.",
      "description": "PEM ya da DER sertifikadan SHA-256 SPKI pin değerini tarayıcında hesapla; "
@@ -248,6 +248,13 @@ def main():
     env.globals["year"] = date.today().year
     env.globals["tools"] = TOOLS
 
+    for t in TOOLS:
+        cov = f"/assets/covers/araclar/{t['slug']}.jpg"
+        size = image_size(cov)
+        t["cover"] = cov if size else ""
+        t["cover_w"], t["cover_h"] = size if size else (None, None)
+        t["cover_alt"] = t["title"] + " aracının akışını anlatan kapak görseli"
+
     posts = load_posts()
     all_tags = sorted({t for p in posts for t in p["tags"]})
 
@@ -291,7 +298,8 @@ def main():
     for t in TOOLS:
         render(f"tools/{t['slug']}.html", f"araclar/{t['slug']}/index.html", tool=t,
                page={"url": f"/araclar/{t['slug']}/", "title": t["title"], "kind": "tool",
-                     "description": t["description"]})
+                     "description": t["description"], "image": t["cover"], "image_alt": t["cover_alt"],
+                     "image_w": t["cover_w"], "image_h": t["cover_h"]})
 
     # --- Arama indeksi (blog sayfasindaki arama kutusu kullanir) ---
     index = [{"t": p["title"], "u": p["url"], "d": p["description"], "g": p["tags"],
