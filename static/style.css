@@ -130,6 +130,8 @@ html.dark #theme-toggle .moon { display: inline; }
   color: var(--accent); border: 1px solid var(--line);
   background: color-mix(in srgb, var(--accent) 7%, var(--card));
 }
+.project-icon.has-logo { padding: 0; border: 0; background: none; overflow: hidden; }
+.project-icon.has-logo img { width: 42px; height: 42px; display: block; border-radius: 12px; }
 .project-link { font-weight: 600; font-size: .92rem; }
 
 /* ---------- tags ---------- */

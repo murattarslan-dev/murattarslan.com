@@ -95,10 +95,12 @@ skill_groups:
 
 projects:
   - name: Hanio
+    logo: /assets/projects/hanio.svg
     description: "Flutter ile geliştirdiğim mobil uygulama. Modüler mimari, tek palet tema sistemi ve nested routing ile kuruldu."
     link: "https://hanio.app"
     tags: [Flutter, Dart]
   - name: murattarslan.com
+    logo: /assets/projects/murattarslan.svg
     description: "Bu site. Markdown tabanlı, elle yazılmış bir statik site üreteci ile oluşturuluyor ve Cloudflare Workers üzerinde yayınlanıyor."
     link: "https://www.murattarslan.com"
     tags: [Python, Cloudflare]
@@ -107,6 +109,7 @@ projects:
     link: ""
     tags: [LLM, NLP, WIP]
   - name: Tayfam
+    logo: /assets/projects/tayfam.svg
     description: "Kulüplerin ve arkadaş gruplarının etkinlik, duyuru, soru cevap ve sohbet uygulaması. Go mikroservisleri, Kubernetes, Flutter istemci ve Signal protokolüyle uçtan uca şifreli mesajlaşma. Kod açık ve MIT lisanslı."
     link: "https://tayfam.app"
     tags: [Flutter, Go, Kubernetes]
