@@ -459,3 +459,8 @@ button.tag:hover, a.tag:hover { color: var(--accent-strong); border-color: var(-
   .flow-steps li + li::before { display: none; }
   .nav-links { gap: 12px; font-size: .88rem; }
 }
+
+/* anasayfa araclar bolumu */
+.section-lead { color: var(--muted); margin: -8px 0 22px; }
+.tools-home { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.tools-home .tool-card p { margin-bottom: 0; }
