@@ -483,3 +483,35 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 36px; 
 #view { display: block; max-width: 100%; cursor: grab; touch-action: none; box-shadow: var(--shadow); }
 #view.dragging { cursor: grabbing; }
 .field-hint.center { text-align: center; }
+
+/* renk secici */
+.picker-top { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: start; }
+.big-swatch { width: 150px; height: 150px; border-radius: 18px; border: 1px solid var(--line-strong);
+  background-clip: padding-box; box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+.picker-inputs #eyedrop { margin-top: 12px; }
+.formats { margin-top: 18px; display: grid; gap: 6px; }
+.fmt-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.fmt-label { color: var(--muted); font-size: .88rem; }
+.fmt-row code { font-family: var(--font-mono); font-size: .85rem; word-break: break-all; }
+.pick-stage { position: relative; display: flex; justify-content: center; padding: 14px;
+  background: repeating-conic-gradient(var(--line) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+  border-radius: 14px; border: 1px solid var(--line); }
+#pic { display: block; max-width: 100%; cursor: crosshair; touch-action: none; }
+#loupe { position: absolute; display: none; width: 120px; height: 120px; border-radius: 50%;
+  border: 3px solid var(--card); box-shadow: var(--shadow-hover); pointer-events: none; image-rendering: pixelated; }
+h3.sub { margin: 22px 0 10px; font-size: 1.05rem; }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pal-item { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; text-align: left;
+  font: inherit; color: var(--ink); cursor: pointer; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; }
+.pal-item:hover { border-color: var(--accent); }
+.pal-sw { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line-strong); }
+.pal-hex { font-family: var(--font-mono); font-size: .82rem; }
+.pal-pct { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .picker-top { grid-template-columns: 1fr; }
+  .big-swatch { width: 100%; height: 110px; }
+  .fmt-row { grid-template-columns: 1fr auto; }
+  .fmt-label { grid-column: 1 / -1; }
+}
