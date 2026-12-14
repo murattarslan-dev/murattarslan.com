@@ -187,31 +187,58 @@
     return { file: classes[0].cls + '.swift', code: 'import Foundation\n\n' + body.join('\n\n') + '\n' };
   }
 
-  function run() {
-    var err = $('#err'), out = $('#out');
-    err.hidden = true; out.textContent = ''; warnings = [];
+  var LANGS = ['dart-js', 'dart-freezed', 'kt-kx', 'kt-moshi', 'swift'];
+
+  /* Saf uretim: hata varsa Error firlatir */
+  function generate(json, rootName, lang, all) {
+    warnings = [];
     var data;
-    try { data = JSON.parse($('#json').value); }
-    catch (e) { err.textContent = 'JSON okunamadı: ' + e.message; err.hidden = false; return; }
+    try { data = typeof json === 'string' ? JSON.parse(json) : json; }
+    catch (e) { throw new Error('JSON okunamadı: ' + e.message); }
     var node = infer(data);
     if (node.k === 'arr') node = node.item;
-    if (node.k !== 'obj') { err.textContent = 'Kökte bir nesne ya da nesne dizisi olmalı.'; err.hidden = false; return; }
-    var rootName = $('#root').value.trim() || 'Model';
-    var classes = collect(node, rootName);
-    var lang = $('#lang').value, all = $('#allNullable').checked, r;
+    if (!node || node.k !== 'obj') throw new Error('Kökte bir nesne ya da nesne dizisi olmalı.');
+    var classes = collect(node, (rootName || '').trim() || 'Model'), r;
     if (lang === 'dart-js') r = genDart(classes, node, false, all);
     else if (lang === 'dart-freezed') r = genDart(classes, node, true, all);
     else if (lang === 'kt-kx') r = genKotlin(classes, false, all);
     else if (lang === 'kt-moshi') r = genKotlin(classes, true, all);
-    else r = genSwift(classes, all);
+    else if (lang === 'swift') r = genSwift(classes, all);
+    else throw new Error('Bilinmeyen dil: ' + lang);
+    return { file: r.file, code: r.code, classes: classes.length,
+             warnings: warnings.filter(function (w, i) { return warnings.indexOf(w) === i; }) };
+  }
+
+  function run() {
+    var err = $('#err'), out = $('#out');
+    err.hidden = true; out.textContent = '';
+    var g;
+    try { g = generate($('#json').value, $('#root').value, $('#lang').value, $('#allNullable').checked); }
+    catch (e) { err.textContent = e.message; err.hidden = false; return; }
     var panel = el('div', { class: 'card tool-panel' }, [
-      el('h3', { text: classes.length + ' sınıf üretildi' }),
-      T.codeBlock(r.file, r.code)
+      el('h3', { text: g.classes + ' sınıf üretildi' }),
+      T.codeBlock(g.file, g.code)
     ]);
-    var uniqWarn = warnings.filter(function (w, i) { return warnings.indexOf(w) === i; });
-    uniqWarn.forEach(function (w) { panel.appendChild(el('p', { class: 'tool-warn', text: w + ' İlgili alanları elle kontrol et.' })); });
+    g.warnings.forEach(function (w) { panel.appendChild(el('p', { class: 'tool-warn', text: w + ' İlgili alanları elle kontrol et.' })); });
     out.appendChild(panel);
   }
+
+  T.agent({
+    name: 'json_to_model',
+    title: 'JSON\'dan model üretici',
+    description: 'Örnek bir JSON yanıtından Dart (json_serializable ya da freezed), Kotlin (kotlinx.serialization ya da Moshi) veya Swift Codable model sınıfları üretir. Dosya adını, kodu ve elle kontrol edilmesi gereken alan uyarılarını döner.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        json: { type: 'string', description: 'Örnek JSON metni. Kökte nesne ya da nesne dizisi olmalı.' },
+        language: { type: 'string', enum: LANGS, description: 'dart-js: json_serializable, dart-freezed: freezed, kt-kx: kotlinx.serialization, kt-moshi: Moshi, swift: Codable. Varsayılan dart-js.' },
+        root_name: { type: 'string', description: 'Kök sınıfın adı. Varsayılan Model.' },
+        all_nullable: { type: 'boolean', description: 'Tüm alanları nullable yap. Varsayılan false.' }
+      },
+      required: ['json']
+    },
+    run: function (i) { return generate(i.json, i.root_name, i.language || 'dart-js', !!i.all_nullable); }
+  });
 
   var timer;
   ['#json', '#root'].forEach(function (s) { $(s).addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 200); }); });

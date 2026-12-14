@@ -118,6 +118,65 @@
     out.classList.add(ok ? 'pass' : 'fail');
   }
 
+  /* Saf imza dogrulama: dogru/yanlis doner, anahtar okunamazsa Error firlatir */
+  async function verifySig(parts, alg, secret, secretB64, pubPem) {
+    var bits = alg.slice(2), hash = 'SHA-' + bits;
+    var data = new TextEncoder().encode(parts[0] + '.' + parts[1]);
+    var sig = b64urlToBytes(parts[2]);
+    if (alg.indexOf('HS') === 0) {
+      if (!secret) throw new Error('Gizli anahtar gerekli.');
+      var keyBytes = secretB64 ? T.b64ToBytes(secret.replace(/-/g, '+').replace(/_/g, '/')) : new TextEncoder().encode(secret);
+      var key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: hash }, false, ['verify']);
+      return crypto.subtle.verify('HMAC', key, sig, data);
+    }
+    var der = pemToDer(pubPem || ''), params, algo;
+    if (alg.indexOf('RS') === 0) { params = { name: 'RSASSA-PKCS1-v1_5', hash: hash }; algo = params; }
+    else if (alg.indexOf('PS') === 0) { params = { name: 'RSA-PSS', hash: hash }; algo = { name: 'RSA-PSS', saltLength: +bits / 8 }; }
+    else { params = { name: 'ECDSA', namedCurve: { '256': 'P-256', '384': 'P-384', '512': 'P-521' }[bits] }; algo = { name: 'ECDSA', hash: hash }; }
+    var pk = await crypto.subtle.importKey('spki', der, params, false, ['verify']);
+    return crypto.subtle.verify(algo, pk, sig, data);
+  }
+
+  T.agent({
+    name: 'jwt_decode',
+    title: 'JWT çözücü',
+    description: 'Bir JWT\'nin header ve payload kısmını çözer, exp/nbf/iat alanlarını ISO tarihe çevirir, süre ve alg: none uyarılarını verir. Gizli anahtar (HS) ya da PEM açık anahtar (RS/PS/ES) verilirse imzayı Web Crypto ile doğrular.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        token: { type: 'string', description: 'JWT metni. Başındaki "Bearer " kabul edilir.' },
+        secret: { type: 'string', description: 'İsteğe bağlı. HS256/384/512 imzası için gizli anahtar.' },
+        secret_is_base64: { type: 'boolean', description: 'Gizli anahtar Base64 ya da Base64url ise true.' },
+        public_key_pem: { type: 'string', description: 'İsteğe bağlı. RS/PS/ES imzası için -----BEGIN PUBLIC KEY----- bloğu.' }
+      },
+      required: ['token']
+    },
+    run: async function (i) {
+      var parts = String(i.token || '').trim().replace(/^Bearer\s+/i, '').split('.');
+      if (parts.length === 5) throw new Error('Bu bir JWE (şifreli token). İçeriği anahtar olmadan çözülemez.');
+      if (parts.length !== 3) throw new Error('Geçerli bir JWT üç parçadan oluşur: header.payload.imza');
+      var header, payload;
+      try { header = decodePart(parts[0]); payload = decodePart(parts[1]); }
+      catch (e) { throw new Error('Token çözülemedi. Kopyalarken eksik kalmış olabilir.'); }
+      var alg = String(header.alg || ''), warnings = [], times = {};
+      if (!alg || alg.toLowerCase() === 'none') warnings.push('alg: none. Bu token imzasız; hiçbir sistem bunu kabul etmemeli.');
+      ['exp', 'nbf', 'iat'].forEach(function (k) {
+        if (typeof payload[k] !== 'number') return;
+        var d = new Date(payload[k] * 1000);
+        times[k] = d.toISOString();
+        if (k === 'exp' && d < new Date()) warnings.push('Token\'ın süresi dolmuş: ' + T.relTime(d) + '.');
+        if (k === 'nbf' && d > new Date()) warnings.push('Token henüz geçerli değil.');
+      });
+      if (payload.exp === undefined) warnings.push('exp alanı yok. Bu token hiçbir zaman sona ermiyor.');
+      var signature = 'not_checked';
+      if (i.secret || i.public_key_pem) {
+        if (!/^(HS|RS|PS|ES)(256|384|512)$/.test(alg)) throw new Error('Bu algoritmanın imzası doğrulanamıyor: ' + alg);
+        signature = (await verifySig(parts, alg, i.secret, !!i.secret_is_base64, i.public_key_pem)) ? 'valid' : 'invalid';
+      }
+      return { header: header, payload: payload, times: times, signature: signature, warnings: warnings };
+    }
+  });
+
   $('#token').addEventListener('input', render);
   $('#verifyBtn').addEventListener('click', verify);
 })();

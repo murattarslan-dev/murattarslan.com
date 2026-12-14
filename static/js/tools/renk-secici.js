@@ -40,6 +40,37 @@
     return [Math.round(h), Math.round(s * 100), Math.round(l * 100)];
   }
 
+  function formats(c) {
+    var hex = toHex(c), a = c[3] === undefined ? 1 : c[3];
+    var aHex = hex2(Math.round(a * 255)), hsl = toHsl(c);
+    return [
+      ['HEX', a < 1 ? hex + aHex : hex],
+      ['RGB', a < 1 ? 'rgba(' + c[0] + ', ' + c[1] + ', ' + c[2] + ', ' + (+a.toFixed(2)) + ')' : 'rgb(' + c[0] + ', ' + c[1] + ', ' + c[2] + ')'],
+      ['HSL', 'hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%)'],
+      ['Flutter / Compose', 'Color(0x' + aHex + hex.slice(1) + ')'],
+      ['Android XML', '#' + aHex + hex.slice(1)],
+      ['SwiftUI', 'Color(red: ' + (c[0] / 255).toFixed(3) + ', green: ' + (c[1] / 255).toFixed(3) + ', blue: ' + (c[2] / 255).toFixed(3) + (a < 1 ? ', opacity: ' + (+a.toFixed(2)) : '') + ')']
+    ];
+  }
+
+  T.agent({
+    name: 'color_convert',
+    title: 'Renk seçici',
+    description: 'Bir renk kodunu HEX, RGB, HSL, Flutter/Compose Color, Android XML ve SwiftUI biçimlerine çevirir. #RRGGBB, 0xAARRGGBB, rgb(), hsl() ve CSS renk adlarını (ör. teal) okur.',
+    inputSchema: {
+      type: 'object',
+      properties: { color: { type: 'string', description: 'Renk kodu ya da CSS renk adı.' } },
+      required: ['color']
+    },
+    run: function (i) {
+      var c = parse(i.color);
+      if (!c) throw new Error('Renk okunamadı: ' + i.color + '. Örnek: #1A2B3C, rgb(26, 43, 60) ya da teal');
+      var out = {};
+      formats(c).forEach(function (r) { out[r[0]] = r[1]; });
+      return out;
+    }
+  });
+
   function show(c, source) {
     var err = $('#err');
     if (!c) { err.textContent = 'Renk okunamadı. Örnek: #1A2B3C, rgb(26, 43, 60) ya da teal'; err.hidden = false; return; }
@@ -49,15 +80,7 @@
     $('#swatch').style.background = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
     $('#native').value = hex.toLowerCase();
     if (source !== 'code') $('#code').value = a < 1 ? '#' + aHex + hex.slice(1) : hex;
-    var hsl = toHsl(c);
-    var rows = [
-      ['HEX', a < 1 ? hex + aHex : hex],
-      ['RGB', a < 1 ? 'rgba(' + c[0] + ', ' + c[1] + ', ' + c[2] + ', ' + (+a.toFixed(2)) + ')' : 'rgb(' + c[0] + ', ' + c[1] + ', ' + c[2] + ')'],
-      ['HSL', 'hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%)'],
-      ['Flutter / Compose', 'Color(0x' + aHex + hex.slice(1) + ')'],
-      ['Android XML', '#' + aHex + hex.slice(1)],
-      ['SwiftUI', 'Color(red: ' + (c[0] / 255).toFixed(3) + ', green: ' + (c[1] / 255).toFixed(3) + ', blue: ' + (c[2] / 255).toFixed(3) + (a < 1 ? ', opacity: ' + (+a.toFixed(2)) : '') + ')']
-    ];
+    var rows = formats(c);
     var box = $('#formats');
     box.textContent = '';
     rows.forEach(function (r) {

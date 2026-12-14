@@ -123,6 +123,24 @@
     return new Blob(parts, { type: 'image/png' });
   }
 
-  w.Tools = { rgbPng: rgbPng, canRgbPng: canRgbPng, $: $, el: el, copyText: copyText, codeBlock: codeBlock, b64ToBytes: b64ToBytes,
+  /* WebMCP: araci sayfadaki tarayici ajanina cagrilabilir bir arac olarak acar.
+     Destek yoksa hicbir sey yapmaz. Arac yine bu sayfada, ziyaretcinin tarayicisinda calisir. */
+  function agent(def) {
+    var mc = document.modelContext || navigator.modelContext;
+    if (!mc || typeof mc.registerTool !== 'function') return;
+    try {
+      var p = mc.registerTool({
+        name: def.name,
+        title: def.title,
+        description: def.description + ' Tüm işlem bu sayfada, tarayıcıda yapılır; girdi hiçbir sunucuya gönderilmez.',
+        inputSchema: def.inputSchema,
+        annotations: { readOnlyHint: true },
+        execute: async function (input) { return def.run(input || {}); }
+      });
+      if (p && p.catch) p.catch(function (e) { console.warn('WebMCP', def.name, e); });
+    } catch (e) { console.warn('WebMCP', def.name, e); }
+  }
+
+  w.Tools = { agent: agent, rgbPng: rgbPng, canRgbPng: canRgbPng, $: $, el: el, copyText: copyText, codeBlock: codeBlock, b64ToBytes: b64ToBytes,
               bytesToB64: bytesToB64, fmtDate: fmtDate, relTime: relTime };
 })(window);

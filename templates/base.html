@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
+  {% if page and page.kind == "tool" and site.webmcp_origin_trial %}<meta http-equiv="origin-trial" content="{{ site.webmcp_origin_trial }}">{% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} — {{ site.tagline }}{% endif %}</title>
   <meta name="description" content="{{ page.description }}">

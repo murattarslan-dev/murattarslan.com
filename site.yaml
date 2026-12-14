@@ -113,3 +113,6 @@ projects:
     description: "Tek bir alanda uzmanlaşmış, CPU üzerinde milisaniyeler içinde yanıt verebilen niyet tespiti ve parametre doldurma modeli. Hedef: fonksiyon çağrılarıyla aksiyon alabilen bir agent."
     link: ""
     tags: [LLM, NLP, WIP]
+
+# Chrome WebMCP origin trial anahtari (developer.chrome.com/origintrials). Bos ise yalniz bayrakli Chrome ve destekleyen tarayicilar araclari gorur.
+webmcp_origin_trial: ""

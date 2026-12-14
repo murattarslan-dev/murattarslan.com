@@ -89,25 +89,46 @@
     // Kod
     var code = $('#code');
     code.textContent = '';
-    if ($('#lang').value === 'flutter') {
-      [['Açık tema', light.colors, 'light'], ['Koyu tema', dark.colors, 'dark']].forEach(function (x) {
-        var c = x[1];
-        var body = 'const ' + x[2] + 'Scheme = ColorScheme(\n  brightness: Brightness.' + x[2] + ',\n' +
+    codeFor($('#lang').value, seed, light.colors, dark.colors).forEach(function (x) { code.appendChild(T.codeBlock(x.label, x.code)); });
+    if ($('#lang').value === 'flutter') code.appendChild(el('p', { class: 'field-hint', text: 'Kısa yol: ColorScheme.fromSeed(seedColor: Color(' + argbHex(seed) + ')) aynı şemayı üretir. Elle tanımlamak, Flutter sürümü değişse de renklerin sabit kalmasını sağlar.' }));
+  }
+
+  function codeFor(lang, seed, light, dark) {
+    return [['Açık tema', light, 'light'], ['Koyu tema', dark, 'dark']].map(function (x) {
+      var c = x[1], body;
+      if (lang === 'flutter') {
+        body = 'const ' + x[2] + 'Scheme = ColorScheme(\n  brightness: Brightness.' + x[2] + ',\n' +
           ROLES.map(function (r) { return '  ' + r + ': Color(' + argbHex(c[r]) + '),'; }).join('\n') +
           '\n  onInverseSurface: Color(' + argbHex(c.inverseOnSurface) + '),\n);';
-        code.appendChild(T.codeBlock(x[0], body));
-      });
-      code.appendChild(el('p', { class: 'field-hint', text: 'Kısa yol: ColorScheme.fromSeed(seedColor: Color(' + argbHex(seed) + ')) aynı şemayı üretir. Elle tanımlamak, Flutter sürümü değişse de renklerin sabit kalmasını sağlar.' }));
-    } else {
-      [['Açık tema', light.colors, 'light'], ['Koyu tema', dark.colors, 'dark']].forEach(function (x) {
-        var c = x[1];
-        var body = 'val ' + x[2] + 'Scheme = ' + x[2] + 'ColorScheme(\n' +
+      } else {
+        body = 'val ' + x[2] + 'Scheme = ' + x[2] + 'ColorScheme(\n' +
           ROLES.filter(function (r) { return r !== 'shadow'; }).map(function (r) { return '    ' + r + ' = Color(' + argbHex(c[r]) + '),'; }).join('\n') +
           '\n    inverseOnSurface = Color(' + argbHex(c.inverseOnSurface) + '),\n)';
-        code.appendChild(T.codeBlock(x[0], body));
-      });
-    }
+      }
+      return { label: x[0], code: body };
+    });
   }
+
+  T.agent({
+    name: 'material3_color_scheme',
+    title: 'Material 3 renk şeması',
+    description: 'Tek bir ana renkten (seed) Material Color Utilities (tonal spot) ile açık ve koyu Material 3 renk şemasını üretir. Tüm rol renklerini ve Flutter ColorScheme ya da Jetpack Compose kodunu döner.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        seed: { type: 'string', description: 'Ana renk, #RRGGBB ya da 0xFFRRGGBB.' },
+        language: { type: 'string', enum: ['flutter', 'compose'], description: 'Üretilecek kod. Varsayılan flutter.' }
+      },
+      required: ['seed']
+    },
+    run: function (i) {
+      var seed = normHex(i.seed);
+      if (!seed) throw new Error('Renk okunamadı: ' + i.seed + '. Örnek: #5B2BE0');
+      var light = scheme(seed, false).colors, dark = scheme(seed, true).colors;
+      var code = codeFor(i.language === 'compose' ? 'compose' : 'flutter', seed, light, dark);
+      return { seed: seed, light: light, dark: dark, light_code: code[0].code, dark_code: code[1].code };
+    }
+  });
 
   document.querySelectorAll('[data-theme]').forEach(function (b) {
     b.addEventListener('click', function () {

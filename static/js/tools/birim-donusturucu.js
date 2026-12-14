@@ -45,6 +45,38 @@
     IOS.forEach(function (d) { i.appendChild(cell(d[0], dp * d[1], 'px')); });
   }
 
+  var DENS = {};
+  ANDROID.forEach(function (d) { DENS[d[0]] = d[1]; });
+  IOS.forEach(function (d) { DENS[d[0]] = d[1]; });
+  function r2(n) { return Math.round(n * 100) / 100; }
+
+  T.agent({
+    name: 'unit_convert',
+    title: 'dp / sp / px dönüştürücü',
+    description: 'Android dp, sp ve px ile iOS pt ve px arasında dönüşüm yapar. Değeri dp\'ye çevirip her Android yoğunluğu (ldpi..xxxhdpi) ve iOS ölçeği (@1x..@3x) için piksel karşılıklarını döner.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        value: { type: 'number', description: 'Dönüştürülecek değer.' },
+        unit: { type: 'string', enum: ['dp', 'sp', 'px', 'pt'], description: 'Değerin birimi.' },
+        density: { type: 'string', enum: Object.keys(DENS), description: 'Birim px ise pikselin ait olduğu yoğunluk. Varsayılan xxhdpi.' },
+        font_scale: { type: 'number', description: 'sp için kullanıcının yazı ölçeği. Varsayılan 1.' }
+      },
+      required: ['value', 'unit']
+    },
+    run: function (i) {
+      var v = Number(i.value), scale = Number(i.font_scale) || 1;
+      if (!isFinite(v)) throw new Error('value bir sayı olmalı.');
+      var dens = i.density || 'xxhdpi';
+      if (!(dens in DENS)) throw new Error('Bilinmeyen yoğunluk: ' + dens);
+      var dp = i.unit === 'px' ? v / DENS[dens] : i.unit === 'sp' ? v * scale : v;
+      var android = { dp: r2(dp), sp: r2(dp / scale), px: {} }, ios = { pt: r2(dp), px: {} };
+      ANDROID.forEach(function (d) { android.px[d[0]] = r2(dp * d[1]); });
+      IOS.forEach(function (d) { ios.px[d[0]] = r2(dp * d[1]); });
+      return { android: android, ios: ios };
+    }
+  });
+
   ['#val', '#unit', '#dens', '#scale'].forEach(function (s) { $(s).addEventListener('input', render); $(s).addEventListener('change', render); });
   render();
 })();

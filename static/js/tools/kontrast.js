@@ -51,7 +51,7 @@
 
     var checks = $('#checks');
     checks.textContent = '';
-    [['AA normal metin', 4.5], ['AA büyük metin', 3], ['AAA normal metin', 7], ['AAA büyük metin', 4.5], ['Arayüz öğeleri', 3]]
+    LEVELS
       .forEach(function (c) {
         var pass = r >= c[1];
         checks.appendChild(el('div', { class: 'check-item ' + (pass ? 'pass' : 'fail') }, [
@@ -80,6 +80,36 @@
     codes.appendChild(T.codeBlock('Flutter / Compose', 'Color(0xFF' + hex(fg) + ') // metin\nColor(0xFF' + hex(bg) + ') // arka plan'));
     codes.appendChild(T.codeBlock('Android XML / CSS', '#' + hex(fg) + '\n#' + hex(bg)));
   }
+
+  var LEVELS = [['AA normal metin', 4.5], ['AA büyük metin', 3], ['AAA normal metin', 7], ['AAA büyük metin', 4.5], ['Arayüz öğeleri', 3]];
+
+  T.agent({
+    name: 'contrast_check',
+    title: 'Kontrast denetleyici',
+    description: 'Metin ve arka plan rengi arasındaki WCAG 2 kontrast oranını hesaplar; AA ve AAA seviyelerini denetler. AA normal metni geçmiyorsa geçen en yakın metin rengini önerir. Flutter, Compose ve Android karşılıklarını döner.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        foreground: { type: 'string', description: 'Metin rengi: #RGB, #RRGGBB, 0xAARRGGBB ya da rgb(r, g, b).' },
+        background: { type: 'string', description: 'Arka plan rengi, aynı biçimlerde.' }
+      },
+      required: ['foreground', 'background']
+    },
+    run: function (i) {
+      var fg = parseColor(i.foreground), bg = parseColor(i.background);
+      if (!fg) throw new Error('Metin rengi okunamadı: ' + i.foreground);
+      if (!bg) throw new Error('Arka plan rengi okunamadı: ' + i.background);
+      var r = ratio(fg, bg), checks = {};
+      LEVELS.forEach(function (c) { checks[c[0] + ' (' + c[1] + ':1)'] = r >= c[1]; });
+      var sug = r < 4.5 ? nearestPassing(fg, bg, 4.5) : null;
+      return {
+        ratio: Math.floor(r * 100) / 100, checks: checks,
+        suggested_foreground_for_aa: sug ? '#' + hex(sug) : null,
+        foreground: { hex: '#' + hex(fg), flutter: 'Color(0xFF' + hex(fg) + ')' },
+        background: { hex: '#' + hex(bg), flutter: 'Color(0xFF' + hex(bg) + ')' }
+      };
+    }
+  });
 
   $('#fg').addEventListener('input', function () { $('#fgText').value = this.value.toUpperCase(); update(); });
   $('#bg').addEventListener('input', function () { $('#bgText').value = this.value.toUpperCase(); update(); });

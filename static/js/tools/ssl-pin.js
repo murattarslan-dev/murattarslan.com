@@ -185,6 +185,48 @@
     ]));
   }
 
+  T.agent({
+    name: 'ssl_pin',
+    title: 'SSL pin hesaplayıcı',
+    description: 'PEM sertifika zincirinden ya da açık anahtardan SPKI SHA-256 pinlerini (Base64) hesaplar. Her sertifikanın konusunu, vereni ve geçerlilik tarihlerini; OkHttp CertificatePinner ve Android network_security_config.xml çıktısını döner.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        pem: { type: 'string', description: 'Bir ya da daha fazla -----BEGIN CERTIFICATE----- veya -----BEGIN PUBLIC KEY----- bloğu.' },
+        host: { type: 'string', description: 'Pinlenecek alan adı. Varsayılan api.example.com.' }
+      },
+      required: ['pem']
+    },
+    run: async function (i) {
+      var items = parseInput(String(i.pem || ''), null);
+      if (!items.length) throw new Error('Sertifika bulunamadı. BEGIN CERTIFICATE ile başlayan bir blok gönder.');
+      var host = String(i.host || 'api.example.com').trim(), certs = [], pins = [], expiry = null;
+      for (var k = 0; k < items.length; k++) {
+        var it = items[k], info;
+        if (it.type === 'PUBLIC KEY') info = { alg: keyAlg(it.der, readTLV(it.der, 0)), spki: it.der };
+        else if (it.type === 'CERTIFICATE' || it.type === 'TRUSTED CERTIFICATE') {
+          try { info = parseCert(it.der); } catch (e) { throw new Error((k + 1) + '. blok çözümlenemedi.'); }
+        } else throw new Error('"' + it.type + '" bloğu desteklenmiyor.');
+        var pin = await sha256b64(info.spki);
+        pins.push(pin);
+        if (info.notAfter && (!expiry || info.notAfter < expiry)) expiry = info.notAfter;
+        certs.push({ subject: info.subject ? (info.subject.CN || info.subject.O || null) : null,
+                     issuer: info.issuer ? (info.issuer.CN || info.issuer.O || null) : null, key: info.alg,
+                     not_before: info.notBefore ? info.notBefore.toISOString() : null,
+                     not_after: info.notAfter ? info.notAfter.toISOString() : null,
+                     expired: info.notAfter ? info.notAfter < new Date() : null, pin: 'sha256/' + pin });
+      }
+      var exp = expiry ? ' expiration="' + expiry.toISOString().slice(0, 10) + '"' : '';
+      return {
+        certificates: certs,
+        okhttp: 'val certificatePinner = CertificatePinner.Builder()\n' + pins.map(function (p) { return '    .add("' + host + '", "sha256/' + p + '")'; }).join('\n') + '\n    .build()',
+        network_security_config: '<network-security-config>\n    <domain-config>\n        <domain includeSubdomains="true">' + host + '</domain>\n        <pin-set' + exp + '>\n' +
+          pins.map(function (p) { return '            <pin digest="SHA-256">' + p + '</pin>'; }).join('\n') + '\n        </pin-set>\n    </domain-config>\n</network-security-config>',
+        warnings: pins.length < 2 ? ['Tek pin var. Android en az bir yedek pin önerir; ara sertifikayı ya da yedek anahtarı da ekle.'] : []
+      };
+    }
+  });
+
   $('#run').addEventListener('click', function () { run(null); });
   $('#file').addEventListener('change', function (e) {
     var f = e.target.files[0];

@@ -31,7 +31,7 @@
   function load(id) { try { return localStorage.getItem('magaza-metni:' + id) || ''; } catch (e) { return ''; } }
   function save(id, v) { try { localStorage.setItem('magaza-metni:' + id, v); } catch (e) { /* yoksay */ } }
 
-  function checkField(f, v) {
+  function checkField(f, v, nameSub) {
     var w = [];
     if (f.title && v) {
       var lv = lower(v);
@@ -51,7 +51,7 @@
       if (dup.length) w.push('Tekrar eden anahtar kelimeler: ' + dup.join(', '));
       var short = list.filter(function (k) { return chars(k) <= 2; });
       if (short.length) w.push('İki karakterden kısa kelimeler dikkate alınmaz: ' + short.join(', '));
-      var nameWords = lower(($('#f-a-name') || {}).value + ' ' + ($('#f-a-sub') || {}).value).split(/[^\p{L}\d]+/u).filter(function (x) { return x.length > 2; });
+      var nameWords = lower(nameSub === undefined ? (($('#f-a-name') || {}).value + ' ' + ($('#f-a-sub') || {}).value) : nameSub).split(/[^\p{L}\d]+/u).filter(function (x) { return x.length > 2; });
       var overlap = list.filter(function (k) { return nameWords.indexOf(k) >= 0; });
       if (overlap.length) w.push('Ad ya da alt başlıkta zaten geçen kelimeler: ' + overlap.join(', ') + '. Bunlar aranabilir durumda, burada yer kaplamasına gerek yok.');
       var tr = (v.match(/[çğıöşüÇĞİÖŞÜ]/g) || []).length;
@@ -94,10 +94,76 @@
     FIELDS[store].forEach(update);
   }
 
+  /* Ajan icin alan anahtarlari */
+  var KEYS = { play: { title: 'p-title', short_description: 'p-short', full_description: 'p-full', release_notes: 'p-notes' },
+               apple: { name: 'a-name', subtitle: 'a-sub', keywords: 'a-kw', promotional_text: 'a-promo', description: 'a-desc', whats_new: 'a-new' } };
+
+  T.agent({
+    name: 'store_listing_check',
+    title: 'Mağaza metni denetleyici',
+    description: 'Google Play ya da App Store mağaza metinlerini karakter ve bayt sınırlarına göre sayar. Play başlık politikası (ücretsiz, en iyi gibi ifadeler, emoji, tamamı büyük harf) ve App Store anahtar kelime sorunlarını (100 bayt, tekrar, boşluk, ad ile çakışma) denetler.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        store: { type: 'string', enum: ['play', 'apple'] },
+        fields: { type: 'object', description: 'play için: title, short_description, full_description, release_notes. apple için: name, subtitle, keywords, promotional_text, description, whats_new. Yalnız denetlenecek alanları gönder.',
+                  additionalProperties: { type: 'string' } }
+      },
+      required: ['store', 'fields']
+    },
+    run: function (i) {
+      var st = i.store === 'apple' ? 'apple' : 'play', keys = KEYS[st], given = i.fields || {}, out = {};
+      Object.keys(given).forEach(function (k) {
+        if (!keys[k]) throw new Error('Bilinmeyen alan: ' + k + '. Geçerli alanlar: ' + Object.keys(keys).join(', '));
+      });
+      var nameSub = (given.name || '') + ' ' + (given.subtitle || '');
+      FIELDS[st].forEach(function (f) {
+        var key = Object.keys(keys).filter(function (k) { return keys[k] === f.id; })[0];
+        if (given[key] === undefined) return;
+        var v = String(given[key]), n = f.bytes ? bytes(v) : chars(v);
+        out[key] = { length: n, limit: f.max, unit: f.bytes ? 'bayt' : 'karakter', over: n > f.max, warnings: checkField(f, v, nameSub) };
+      });
+      return { store: st, fields: out };
+    }
+  });
+
   document.querySelectorAll('[data-store]').forEach(function (b) {
     b.addEventListener('click', function () {
       store = b.dataset.store;
-      document.querySelectorAll('[data-store]').forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+      /* Ajan icin alan anahtarlari */
+  var KEYS = { play: { title: 'p-title', short_description: 'p-short', full_description: 'p-full', release_notes: 'p-notes' },
+               apple: { name: 'a-name', subtitle: 'a-sub', keywords: 'a-kw', promotional_text: 'a-promo', description: 'a-desc', whats_new: 'a-new' } };
+
+  T.agent({
+    name: 'store_listing_check',
+    title: 'Mağaza metni denetleyici',
+    description: 'Google Play ya da App Store mağaza metinlerini karakter ve bayt sınırlarına göre sayar. Play başlık politikası (ücretsiz, en iyi gibi ifadeler, emoji, tamamı büyük harf) ve App Store anahtar kelime sorunlarını (100 bayt, tekrar, boşluk, ad ile çakışma) denetler.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        store: { type: 'string', enum: ['play', 'apple'] },
+        fields: { type: 'object', description: 'play için: title, short_description, full_description, release_notes. apple için: name, subtitle, keywords, promotional_text, description, whats_new. Yalnız denetlenecek alanları gönder.',
+                  additionalProperties: { type: 'string' } }
+      },
+      required: ['store', 'fields']
+    },
+    run: function (i) {
+      var st = i.store === 'apple' ? 'apple' : 'play', keys = KEYS[st], given = i.fields || {}, out = {};
+      Object.keys(given).forEach(function (k) {
+        if (!keys[k]) throw new Error('Bilinmeyen alan: ' + k + '. Geçerli alanlar: ' + Object.keys(keys).join(', '));
+      });
+      var nameSub = (given.name || '') + ' ' + (given.subtitle || '');
+      FIELDS[st].forEach(function (f) {
+        var key = Object.keys(keys).filter(function (k) { return keys[k] === f.id; })[0];
+        if (given[key] === undefined) return;
+        var v = String(given[key]), n = f.bytes ? bytes(v) : chars(v);
+        out[key] = { length: n, limit: f.max, unit: f.bytes ? 'bayt' : 'karakter', over: n > f.max, warnings: checkField(f, v, nameSub) };
+      });
+      return { store: st, fields: out };
+    }
+  });
+
+  document.querySelectorAll('[data-store]').forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
       render();
     });
   });

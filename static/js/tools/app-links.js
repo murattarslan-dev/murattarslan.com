@@ -30,10 +30,10 @@
     validate();
   }
 
-  function validateAndroid(data, res) {
+  function validateAndroid(data, res, want) {
     if (!Array.isArray(data)) { res.err.push('Kök bir dizi ([ ... ]) olmalı.'); return; }
     if (!data.length) { res.err.push('Dizi boş.'); return; }
-    var wantPkg = $('#pkg').value.trim(), wantSha = $('#sha').value.split(/\n+/).map(normSha).filter(Boolean);
+    var wantPkg = want.pkg, wantSha = want.sha;
     var foundPkg = false, foundSha = {};
     data.forEach(function (st, i) {
       var p = (i + 1) + '. kayıt: ';
@@ -59,7 +59,7 @@
     if (wantSha.length === 1) res.warn.push('Tek parmak izi var. Play App Signing kullanıyorsan hem yükleme anahtarının hem Play imza anahtarının parmak izini ekle.');
   }
 
-  function validateIos(data, res) {
+  function validateIos(data, res, want) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) { res.err.push('Kök bir nesne ({ ... }) olmalı.'); return; }
     var al = data.applinks;
     if (!al) res.warn.push('applinks bölümü yok; Universal Links çalışmaz.');
@@ -76,7 +76,7 @@
           var m = /^([^.]+)\.(.+)$/.exec(id || '');
           if (!m || !TEAM_RE.test(m[1])) res.err.push(p + 'appID "TEAMID.bundle.id" biçiminde olmalı, Team ID 10 karakter büyük harf ve rakam: ' + id);
           else res.ok.push(p + id);
-          var wantT = $('#team').value.trim().toUpperCase(), wantB = $('#bundle').value.trim();
+          var wantT = want.team, wantB = want.bundle;
           if (wantT && wantB && id !== wantT + '.' + wantB) res.warn.push(p + 'girdiğin Team ID ve Bundle ID (' + wantT + '.' + wantB + ') ile eşleşmiyor: ' + id);
         });
         if (d.components) {
@@ -98,18 +98,52 @@
     }
   }
 
-  function validate() {
-    var out = $('#out'), txt = $('#json').value.trim();
-    out.textContent = '';
-    if (!txt) return;
+  /* Saf denetim: { res: {ok, warn, err}, data } */
+  function check(k, txt, want) {
     var res = { ok: [], warn: [], err: [] }, data;
     try { data = JSON.parse(txt); }
     catch (e) { res.err.push('JSON okunamadı: ' + e.message); }
     if (data !== undefined) {
-      if (kind === 'android') validateAndroid(data, res); else validateIos(data, res);
-      var size = new TextEncoder().encode(txt).length;
-      if (kind === 'ios' && size > 128 * 1024) res.err.push('Dosya 128 KB sınırını aşıyor.');
+      if (k === 'android') validateAndroid(data, res, want); else validateIos(data, res, want);
+      if (k === 'ios' && new TextEncoder().encode(txt).length > 128 * 1024) res.err.push('Dosya 128 KB sınırını aşıyor.');
     }
+    return { res: res, data: data };
+  }
+
+  T.agent({
+    name: 'app_links_check',
+    title: 'App Links ve Universal Links denetleyici',
+    description: 'Android assetlinks.json ya da iOS apple-app-site-association dosyasının içeriğini denetler: relation, paket adı, SHA-256 parmak izi biçimi, appIDs, Team ID, components ve eski biçimler. Beklenen paket, parmak izi, Team ID ve Bundle ID verilirse dosyayla eşleşmesini de kontrol eder. Dosyayı kendisi indirmez; içeriği göndermelisin.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        platform: { type: 'string', enum: ['android', 'ios'] },
+        file_content: { type: 'string', description: 'Dosyanın JSON içeriği.' },
+        expected_package: { type: 'string', description: 'Android: beklenen paket adı.' },
+        expected_sha256: { type: 'array', items: { type: 'string' }, description: 'Android: beklenen SHA-256 imza parmak izleri.' },
+        expected_team_id: { type: 'string', description: 'iOS: beklenen Team ID.' },
+        expected_bundle_id: { type: 'string', description: 'iOS: beklenen Bundle ID.' }
+      },
+      required: ['platform', 'file_content']
+    },
+    run: function (i) {
+      var r = check(i.platform === 'ios' ? 'ios' : 'android', String(i.file_content || ''), {
+        pkg: (i.expected_package || '').trim(), sha: (i.expected_sha256 || []).map(function (x) { return normSha(String(x)); }).filter(Boolean),
+        team: (i.expected_team_id || '').trim().toUpperCase(), bundle: (i.expected_bundle_id || '').trim()
+      });
+      return { valid: !r.res.err.length, errors: r.res.err, warnings: r.res.warn, passed: r.res.ok };
+    }
+  });
+
+  function validate() {
+    var out = $('#out'), txt = $('#json').value.trim();
+    out.textContent = '';
+    if (!txt) return;
+    var r = check(kind, txt, {
+      pkg: $('#pkg').value.trim(), sha: $('#sha').value.split(/\n+/).map(normSha).filter(Boolean),
+      team: $('#team').value.trim().toUpperCase(), bundle: $('#bundle').value.trim()
+    });
+    var res = r.res, data = r.data;
     var panel = el('div', { class: 'card tool-panel' }, [el('h3', { text: res.err.length ? 'Sorunlar var' : 'Dosya geçerli görünüyor' })]);
     var list = el('ul', { class: 'check-list' });
     res.err.forEach(function (x) { list.appendChild(el('li', { class: 'fail', text: x })); });

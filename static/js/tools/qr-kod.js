@@ -77,6 +77,42 @@
       '<rect width="100%" height="100%" fill="' + hex('#bgText', '#FFFFFF') + '"/><path fill="' + hex('#fgText', '#16151A') + '" d="' + d + '"/></svg>';
     save(new Blob([svg], { type: 'image/svg+xml' }), 'qr-kod.svg');
   });
+  function hexArg(v, fb) {
+    v = String(v || '').trim().replace(/^#/, '');
+    return /^[0-9a-f]{6}$/i.test(v) ? '#' + v.toUpperCase() : fb;
+  }
+
+  T.agent({
+    name: 'qr_code',
+    title: 'QR kod üretici',
+    description: 'Metni, test linkini ya da deep link adresini QR koda çevirir. Türkçe karakterler UTF-8 olarak kodlanır. SVG metni, QR sürümü, modül sayısı ve renk uyarıları döner.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        text: { type: 'string', description: 'QR koda çevrilecek metin ya da adres, örneğin ornekapp://siparis/42.' },
+        error_correction: { type: 'string', enum: ['L', 'M', 'Q', 'H'], description: 'Hata düzeltme seviyesi. Varsayılan M.' },
+        foreground: { type: 'string', description: 'Kod rengi, #RRGGBB. Varsayılan #16151A.' },
+        background: { type: 'string', description: 'Arka plan rengi, #RRGGBB. Varsayılan #FFFFFF.' }
+      },
+      required: ['text']
+    },
+    run: function (i) {
+      if (!i.text) throw new Error('text boş olamaz.');
+      var q = window.qrcode(0, i.error_correction || 'M');
+      try { q.addData(String(i.text), 'Byte'); q.make(); }
+      catch (e) { throw new Error('Metin bu hata düzeltme seviyesi için çok uzun. Metni kısalt ya da seviyeyi düşür.'); }
+      var fg = hexArg(i.foreground, '#16151A'), bg = hexArg(i.background, '#FFFFFF');
+      var n = q.getModuleCount(), qz = 4, t = n + qz * 2, d = '';
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + qz) + ' ' + (r + qz) + 'h1v1h-1z';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + ' ' + t + '" shape-rendering="crispEdges">' +
+        '<rect width="100%" height="100%" fill="' + bg + '"/><path fill="' + fg + '" d="' + d + '"/></svg>';
+      var l1 = lum(fg), l2 = lum(bg), ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05), warnings = [];
+      if (l1 > l2) warnings.push('Kod rengi arka plandan açık; bazı okuyucular ters renkli kodu tanımaz.');
+      else if (ratio < 3) warnings.push('Renkler arasındaki kontrast düşük; kod okunmayabilir.');
+      return { svg: svg, version: (n - 17) / 4, modules: n, bytes: new TextEncoder().encode(String(i.text)).length, warnings: warnings };
+    }
+  });
+
   [['#fg', '#fgText'], ['#bg', '#bgText']].forEach(function (p) {
     $(p[0]).addEventListener('input', function () { $(p[1]).value = this.value.toUpperCase(); render(); });
     $(p[1]).addEventListener('input', render);
