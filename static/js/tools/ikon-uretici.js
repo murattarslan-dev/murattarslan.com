@@ -39,6 +39,12 @@
     return c;
   }
 
+  /* iOS ikonlari alfa kanali tasiyamaz: tarayici destekliyorsa 24 bit PNG uret. */
+  function toOpaquePng(canvas) {
+    if (!T.canRgbPng()) return toPng(canvas);
+    return T.rgbPng(canvas).then(function (b) { return b.arrayBuffer(); }).then(function (a) { return new Uint8Array(a); });
+  }
+
   function toPng(canvas) {
     return new Promise(function (res) {
       canvas.toBlob(function (b) { b.arrayBuffer().then(function (a) { res(new Uint8Array(a)); }); }, 'image/png');
@@ -106,7 +112,7 @@
       var it = IOS[k], px = Math.round(it[1] * it[2]);
       var fname = 'icon-' + px + '.png';
       if (!done[fname]) {
-        files.push({ name: 'ios/AppIcon.appiconset/' + fname, data: await toPng(draw(px, { fill: true, bg: o.bg, pad: o.pad })) });
+        files.push({ name: 'ios/AppIcon.appiconset/' + fname, data: await toOpaquePng(draw(px, { fill: true, bg: o.bg, pad: o.pad })) });
         done[fname] = true;
       }
       images.push({ size: it[1] + 'x' + it[1], idiom: it[0], filename: fname, scale: it[2] + 'x' });

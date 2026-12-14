@@ -52,6 +52,11 @@ TOOLS = [
      "description": "JWT token'ın header ve payload kısmını tarayıcında çöz; son kullanma tarihini gör, "
                     "HMAC (HS) ve açık anahtarlı (RS, PS, ES) imzaları doğrula.",
      "icon": "key"},
+    {"slug": "magaza-gorselleri", "title": "Mağaza görseli kırpıcı",
+     "summary": "Görseli Google Play ve App Store'un her medya alanı için doğru boyuta kırpar.",
+     "description": "Ekran görüntülerini ve tanıtım görsellerini Google Play ile App Store'un her medya alanının "
+                    "istediği boyuta tarayıcında kırp; telefon, tablet, saat, TV ve öne çıkan görsel dahil.",
+     "icon": "crop"},
     {"slug": "kontrast", "title": "Renk kontrastı denetleyici",
      "summary": "İki rengin WCAG kontrast oranını ve Flutter/Android karşılığını verir.",
      "description": "İki rengin WCAG 2 kontrast oranını hesapla, AA ve AAA sonucunu gör; "
@@ -222,7 +227,8 @@ def main():
     render("araclar.html", "araclar/index.html", tools=TOOLS,
            page={"url": "/araclar/", "title": "Araçlar", "kind": "tools",
                  "description": "Tarayıcıda çalışan geliştirici araçları: SSL pin hesaplayıcı, uygulama ikonu "
-                                "üretici, JWT çözücü ve renk kontrastı denetleyici. Verin cihazından çıkmaz."})
+                                "üretici, JWT çözücü, mağaza görseli kırpıcı ve renk kontrastı denetleyici. "
+                                "Verin cihazından çıkmaz."})
     for t in TOOLS:
         render(f"tools/{t['slug']}.html", f"araclar/{t['slug']}/index.html", tool=t,
                page={"url": f"/araclar/{t['slug']}/", "title": t["title"], "kind": "tool",

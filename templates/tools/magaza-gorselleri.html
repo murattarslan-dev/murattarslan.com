@@ -1,0 +1,89 @@
+{% extends "_tool.html" %}
+{% block tool %}
+<div class="card tool-panel">
+  <div class="field-row store-pick">
+    <div class="field-inline">
+      <span class="field-label">Mağaza</span>
+      <div class="segmented" role="radiogroup" aria-label="Mağaza">
+        <button type="button" class="seg active" data-store="play" role="radio" aria-checked="true">Google Play</button>
+        <button type="button" class="seg" data-store="apple" role="radio" aria-checked="false">App Store</button>
+      </div>
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="field">Medya alanı</label>
+      <select id="field" class="field"></select>
+    </div>
+    <div class="field-inline">
+      <label class="field-label" for="size">Boyut</label>
+      <select id="size" class="field"></select>
+    </div>
+  </div>
+  <p id="fieldNote" class="field-hint"></p>
+</div>
+
+<div class="card tool-panel">
+  <div class="drop" id="drop">
+    <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <p><strong>Görseli buraya sürükle</strong> ya da <label for="file" class="link-like">dosya seç</label></p>
+    <p class="field-hint">Ekran görüntüsü, tasarım çıktısı ya da tanıtım görseli olabilir.</p>
+  </div>
+
+  <div id="editor" hidden>
+    <div class="crop-stage" id="stage">
+      <canvas id="view" aria-label="Kırpma önizlemesi. Sürükleyerek konumlandır."></canvas>
+    </div>
+    <p class="field-hint center">Görseli sürükleyerek konumlandır, kaydırıcıyla yakınlaştır.</p>
+
+    <div class="field-row">
+      <div class="field-inline">
+        <span class="field-label">Yerleşim</span>
+        <div class="segmented" role="radiogroup" aria-label="Yerleşim">
+          <button type="button" class="seg active" data-mode="cover" role="radio" aria-checked="true">Kırp (doldur)</button>
+          <button type="button" class="seg" data-mode="contain" role="radio" aria-checked="false">Sığdır (kenar boşluklu)</button>
+        </div>
+      </div>
+      <div class="field-inline">
+        <label class="field-label" for="zoom">Yakınlaştırma: <span id="zoomVal">%100</span></label>
+        <input id="zoom" type="range" min="100" max="400" value="100">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-inline">
+        <label class="field-label" for="bgText">Arka plan rengi</label>
+        <div class="color-pair">
+          <input id="bg" type="color" value="#ffffff" aria-label="Arka plan rengi seç">
+          <input id="bgText" class="field mono" type="text" value="#FFFFFF" spellcheck="false">
+        </div>
+      </div>
+      <div class="field-inline">
+        <label class="field-label" for="fmt">Dosya biçimi</label>
+        <select id="fmt" class="field">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG (daha küçük dosya)</option>
+        </select>
+      </div>
+      <button id="center" type="button" class="btn btn-ghost">Ortala</button>
+    </div>
+    <p id="warn" class="tool-warn" hidden></p>
+    <div class="field-row">
+      <button id="download" type="button" class="btn btn-primary">İndir</button>
+      <span id="outInfo" class="field-hint"></span>
+    </div>
+  </div>
+  <p id="err" class="tool-error" role="alert" hidden></p>
+</div>
+
+<div class="prose tool-notes">
+  <h2>Bilmekte fayda var</h2>
+  <ul>
+    <li>App Store saydamlık kabul etmez. Google Play'de de yalnızca uygulama ikonu saydam olabilir. Araç, saydam alanları ve kenar boşluklarını seçtiğin arka plan rengiyle doldurur.</li>
+    <li>App Store'da arayüz farklı ekranlarda aynı görünüyorsa yalnızca en büyük zorunlu boyutu yüklemen yeter; App Store Connect küçük ekranlar için ölçekler.</li>
+    <li>Tanıtım videoları (App Store app preview, Google Play YouTube videosu) bu aracın kapsamında değil.</li>
+  </ul>
+  <p>Ölçüler <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications" rel="noopener" target="_blank">App Store Connect</a> ve <a href="https://support.google.com/googleplay/android-developer/answer/9866151" rel="noopener" target="_blank">Google Play Console</a> yardım sayfalarından alındı (Aralık 2026).</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/tools/common.js" defer></script>
+<script src="/assets/js/tools/magaza-gorselleri.js" defer></script>
+{% endblock %}

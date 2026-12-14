@@ -84,6 +84,45 @@
     return diff > 0 ? 'birazdan' : 'az önce';
   }
 
-  w.Tools = { $: $, el: el, copyText: copyText, codeBlock: codeBlock, b64ToBytes: b64ToBytes,
+  /* --- Alfa kanalsiz (24 bit RGB) PNG kodlayici ---
+     canvas.toBlob her zaman RGBA PNG uretir; App Store ve Play ekran goruntulerinde alfa kanalini kabul etmez. */
+  var CRC = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(parts) {
+    var c = 0xFFFFFFFF;
+    parts.forEach(function (b) { for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); });
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function chunk(type, data) {
+    var len = new Uint8Array(4), tb = new TextEncoder().encode(type), crc = new Uint8Array(4);
+    new DataView(len.buffer).setUint32(0, data.length);
+    new DataView(crc.buffer).setUint32(0, crc32([tb, data]));
+    return [len, tb, data, crc];
+  }
+  function canRgbPng() { return typeof CompressionStream !== 'undefined'; }
+  async function rgbPng(canvas) {
+    var W = canvas.width, H = canvas.height;
+    var px = canvas.getContext('2d').getImageData(0, 0, W, H).data;
+    var raw = new Uint8Array((W * 3 + 1) * H);
+    for (var y = 0, o = 0; y < H; y++) {
+      raw[o++] = 0; // filtre yok
+      for (var x = 0, i = y * W * 4; x < W; x++, i += 4) { raw[o++] = px[i]; raw[o++] = px[i + 1]; raw[o++] = px[i + 2]; }
+    }
+    var z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+    var ihdr = new Uint8Array(13), dv = new DataView(ihdr.buffer);
+    dv.setUint32(0, W); dv.setUint32(4, H); ihdr[8] = 8; ihdr[9] = 2; // 8 bit, RGB
+    var sig = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+    var parts = [sig].concat(chunk('IHDR', ihdr), chunk('IDAT', z), chunk('IEND', new Uint8Array(0)));
+    return new Blob(parts, { type: 'image/png' });
+  }
+
+  w.Tools = { rgbPng: rgbPng, canRgbPng: canRgbPng, $: $, el: el, copyText: copyText, codeBlock: codeBlock, b64ToBytes: b64ToBytes,
               bytesToB64: bytesToB64, fmtDate: fmtDate, relTime: relTime };
 })(window);
